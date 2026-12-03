@@ -1,0 +1,1302 @@
+[
+  {
+    "id": 1,
+    "question": "Which index type does PostgreSQL use by default when you create an index without specifying a USING clause?",
+    "options": [
+      "B-tree",
+      "Hash",
+      "GIN",
+      "BRIN"
+    ],
+    "answer": "B-tree",
+    "explanation": "B-tree is the default access method and handles equality, range, sorting, and uniqueness on sortable scalar data. Hash, GIN, and BRIN must be requested explicitly with USING.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 2,
+    "question": "Which index type is best suited for accelerating jsonb containment queries that use the @> operator?",
+    "options": [
+      "BRIN",
+      "GIN",
+      "Hash",
+      "SP-GiST"
+    ],
+    "answer": "GIN",
+    "explanation": "GIN (Generalized Inverted Index) is designed for composite values queried by their elements, such as jsonb containment, array membership, and full-text search. B-tree and BRIN cannot serve element-level predicates.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 3,
+    "question": "Which index type is typically used for geometric data such as PostGIS geometries and for range type overlap queries?",
+    "options": [
+      "Hash",
+      "GiST",
+      "B-tree",
+      "BRIN"
+    ],
+    "answer": "GiST",
+    "explanation": "GiST is a framework for overlapping, geometric, and nearest-neighbor data, including range types and exclusion constraints. B-tree only supports sortable scalar ordering, and Hash supports only equality.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 4,
+    "question": "Which index type stores minimum and maximum values per block range, making it ideal for very large, naturally clustered append-only tables?",
+    "options": [
+      "GiST",
+      "GIN",
+      "BRIN",
+      "Hash"
+    ],
+    "answer": "BRIN",
+    "explanation": "BRIN (Block Range Index) keeps tiny min/max summaries per block range instead of per-row entries. It is extremely small and effective when physical row order correlates with the indexed column, such as timestamps in event logs.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 5,
+    "question": "Which query predicate type can a Hash index in PostgreSQL accelerate?",
+    "options": [
+      "Range predicates such as BETWEEN",
+      "Equality comparisons",
+      "Pattern matching with LIKE",
+      "Sorting in ORDER BY"
+    ],
+    "answer": "Equality comparisons",
+    "explanation": "Hash indexes support only equality lookups; they cannot serve range scans or provide sorted output. Since PostgreSQL 10 they are WAL-logged and crash-safe, but B-tree usually remains the better choice.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 6,
+    "question": "What does MVCC (Multi-Version Concurrency Control) allow in PostgreSQL?",
+    "options": [
+      "Share a single global lock on every table",
+      "Read consistent snapshots without blocking writers",
+      "Bypass the WAL for faster commits",
+      "Run only one query at a time per database"
+    ],
+    "answer": "Read consistent snapshots without blocking writers",
+    "explanation": "MVCC keeps multiple row versions so readers see a consistent snapshot while writers proceed, with isolation strength tuned by the isolation level. This avoids traditional reader-writer locking.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 7,
+    "question": "What is the default transaction isolation level in PostgreSQL?",
+    "options": [
+      "SERIALIZABLE",
+      "REPEATABLE READ",
+      "READ UNCOMMITTED",
+      "READ COMMITTED"
+    ],
+    "answer": "READ COMMITTED",
+    "explanation": "PostgreSQL defaults to READ COMMITTED, where each statement sees a fresh snapshot of committed data. Note that READ UNCOMMITTED is accepted as a name but behaves like READ COMMITTED in PostgreSQL.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 8,
+    "question": "In ACID, which property guarantees that once a transaction commits, its changes survive a crash?",
+    "options": [
+      "Isolation",
+      "Durability",
+      "Consistency",
+      "Atomicity"
+    ],
+    "answer": "Durability",
+    "explanation": "Durability is provided by fsyncing the WAL to disk before COMMIT returns, so committed data survives crashes. Atomicity and Isolation address all-or-nothing execution and concurrent interference respectively.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 9,
+    "question": "Which ACID property ensures a transaction is all-or-nothing, so partial effects never persist?",
+    "options": [
+      "Durability",
+      "Consistency",
+      "Atomicity",
+      "Isolation"
+    ],
+    "answer": "Atomicity",
+    "explanation": "Atomicity means the transaction either fully commits or fully aborts; on ROLLBACK or crash, uncommitted changes are never applied. This is implemented via WAL and transaction abort mechanisms.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 10,
+    "question": "What is the primary purpose of the VACUUM command in PostgreSQL?",
+    "options": [
+      "To back up table data to disk",
+      "To remove dead row versions left behind by updates and deletes",
+      "To rebuild all indexes from scratch",
+      "To compact the WAL files"
+    ],
+    "answer": "To remove dead row versions left behind by updates and deletes",
+    "explanation": "MVCC leaves old row versions (dead tuples) after updates and deletes; VACUUM reclaims that space and maintains the visibility map. REINDEX, not VACUUM, rebuilds indexes.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 11,
+    "question": "What does the autovacuum daemon do in PostgreSQL?",
+    "options": [
+      "Automatically replicates tables to standby servers",
+      "Automatically runs VACUUM and ANALYZE on tables that need maintenance",
+      "Automatically archives WAL files to remote storage",
+      "Automatically creates indexes on foreign keys"
+    ],
+    "answer": "Automatically runs VACUUM and ANALYZE on tables that need maintenance",
+    "explanation": "Autovacuum monitors table activity and launches VACUUM and ANALYZE when dead tuples or statistics drift exceed thresholds. WAL archiving and replication are separate processes.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 12,
+    "question": "What is the main purpose of the Write-Ahead Log (WAL) in PostgreSQL?",
+    "options": [
+      "To cache query results in memory",
+      "To log changes before they hit data files, enabling crash recovery and replication",
+      "To store table statistics for the query planner",
+      "To hold temporary tables for the current session"
+    ],
+    "answer": "To log changes before they hit data files, enabling crash recovery and replication",
+    "explanation": "WAL records every modification before the corresponding data pages are written, so the database can replay the log after a crash. Streaming replication also ships these WAL records to standbys.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 13,
+    "question": "Which default TCP port does PostgreSQL listen on?",
+    "options": [
+      "3306",
+      "1521",
+      "5432",
+      "6379"
+    ],
+    "answer": "5432",
+    "explanation": "PostgreSQL's default port is 5432, configurable via the port GUC. 3306 is MySQL, 1521 is Oracle, and 6379 is Redis.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 14,
+    "question": "What extra information does EXPLAIN ANALYZE provide beyond a plain EXPLAIN?",
+    "options": [
+      "Estimated row counts only",
+      "Actual execution times and row counts from running the query",
+      "Recommended index definitions",
+      "A list of missing foreign keys"
+    ],
+    "answer": "Actual execution times and row counts from running the query",
+    "explanation": "EXPLAIN shows the planner's estimates; adding ANALYZE actually executes the statement and reports real timings and row counts per plan node. PostgreSQL does not produce automatic index recommendations.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 15,
+    "question": "The INSERT ... ON CONFLICT DO UPDATE statement in PostgreSQL implements which common operation?",
+    "options": [
+      "Truncate",
+      "UPSERT (insert or update)",
+      "Rollback",
+      "Materialized view refresh"
+    ],
+    "answer": "UPSERT (insert or update)",
+    "explanation": "ON CONFLICT DO UPDATE inserts a row or, if a unique constraint conflict occurs, updates the existing row instead. This is the standard PostgreSQL upsert mechanism.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 16,
+    "question": "What does the RETURNING clause of an INSERT, UPDATE, or DELETE statement do?",
+    "options": [
+      "Returns the rows affected by the statement",
+      "Rolls back the statement if an error occurs",
+      "Returns the query execution plan",
+      "Locks the returned rows exclusively"
+    ],
+    "answer": "Returns the rows affected by the statement",
+    "explanation": "RETURNING outputs the actual rows the DML statement inserted, updated, or deleted, useful for retrieving generated keys without a second query. It does not affect plan display or locking.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 17,
+    "question": "Which SQL keyword introduces a Common Table Expression (CTE) in PostgreSQL?",
+    "options": [
+      "AS VIEW",
+      "WITH",
+      "DECLARE",
+      "DEFINE"
+    ],
+    "answer": "WITH",
+    "explanation": "CTEs are defined using the WITH clause, optionally as non-recursive or RECURSIVE, giving a named temporary result set for the duration of one statement. DECLARE defines cursors, not CTEs.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 18,
+    "question": "What is a key advantage of the jsonb type over the json type in PostgreSQL?",
+    "options": [
+      "jsonb stores data as parsed binary, enabling indexing and faster processing",
+      "jsonb preserves exact key order and whitespace",
+      "jsonb enforces JSON schema validation",
+      "jsonb supports only numeric values"
+    ],
+    "answer": "jsonb stores data as parsed binary, enabling indexing and faster processing",
+    "explanation": "jsonb decomposes input into a binary format that supports GIN indexing and efficient operators like @>. It does not preserve key order, whitespace, or duplicate keys, and neither type performs schema validation.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 19,
+    "question": "What does the @> operator mean when used on jsonb values?",
+    "options": [
+      "Containment: the left value contains the right one",
+      "Equality check between two JSON documents",
+      "Key existence in a JSON object",
+      "Concatenation of two JSON documents"
+    ],
+    "answer": "Containment: the left value contains the right one",
+    "explanation": "On jsonb, @> tests whether the left-hand document contains the right-hand document's structure and values. Equality is =, key existence uses ?, and concatenation is ||.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 20,
+    "question": "How does PostgreSQL store values of the timestamptz (timestamp with time zone) type internally?",
+    "options": [
+      "As a UTC-based instant; the display converts to the session's time zone",
+      "As the original input string including its timezone suffix",
+      "As local time only, discarding offset information",
+      "As separate date, time, and zone columns"
+    ],
+    "answer": "As a UTC-based instant; the display converts to the session's time zone",
+    "explanation": "timestamptz stores an absolute point in time normalized to UTC; no original offset is preserved. Output rendering depends on the session TimeZone setting.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 21,
+    "question": "What is the COPY command in PostgreSQL primarily used for?",
+    "options": [
+      "Creating table copies with indexes",
+      "Bulk loading or exporting table data to/from files at high speed",
+      "Copying database roles between servers",
+      "Duplicating a running cluster's data directory"
+    ],
+    "answer": "Bulk loading or exporting table data to/from files at high speed",
+    "explanation": "COPY moves large volumes of data between tables and files (text or CSV format) far faster than row-by-row INSERT. Server-side COPY requires appropriate filesystem access or privileges.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 22,
+    "question": "Which schema holds PostgreSQL's system catalogs such as pg_class and pg_attribute?",
+    "options": [
+      "public",
+      "information_schema",
+      "pg_catalog",
+      "sys"
+    ],
+    "answer": "pg_catalog",
+    "explanation": "pg_catalog contains the core system catalogs that describe tables, columns, indexes, and functions. information_schema is the SQL-standard metadata view layer, and public is the default user schema.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 23,
+    "question": "What happens automatically when you define a PRIMARY KEY constraint on a PostgreSQL table?",
+    "options": [
+      "A unique B-tree index is created on the key columns",
+      "A GIN index is created on the key columns",
+      "A BRIN index is created on the key columns",
+      "The table is converted to a partitioned table"
+    ],
+    "answer": "A unique B-tree index is created on the key columns",
+    "explanation": "Primary key enforcement requires a unique constraint backed by an implicit B-tree index; the columns also become NOT NULL. GIN and BRIN cannot enforce uniqueness.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 24,
+    "question": "When is a multicolumn B-tree index most efficient?",
+    "options": [
+      "When queries constrain the leading (leftmost) columns of the index",
+      "When queries constrain only the trailing columns",
+      "When the index columns are all of type jsonb",
+      "When queries filter with OR across unrelated tables"
+    ],
+    "answer": "When queries constrain the leading (leftmost) columns of the index",
+    "explanation": "A multicolumn B-tree can serve conditions on any column subset but is most efficient when the leftmost columns are constrained. PostgreSQL 18's skip scan relaxes this, but leading-column constraints remain faster.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 25,
+    "question": "What does the INCLUDE clause in CREATE INDEX do?",
+    "options": [
+      "Adds non-key columns to the index so queries can be served by index-only scans",
+      "Includes the index in every query plan automatically",
+      "Creates a copy of the index on each replica",
+      "Adds the index to the system catalog pg_include"
+    ],
+    "answer": "Adds non-key columns to the index so queries can be served by index-only scans",
+    "explanation": "INCLUDE (available since PG11) stores extra payload columns in the index without adding them to the key, enabling covering index-only scans. The stored columns are not usable for search predicates.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 26,
+    "question": "What is a partial index in PostgreSQL?",
+    "options": [
+      "An index built with a WHERE clause that covers only rows matching a predicate",
+      "An index that stores only half of each key",
+      "An index created on a subset of table columns' data types",
+      "An index usable only for equality queries"
+    ],
+    "answer": "An index built with a WHERE clause that covers only rows matching a predicate",
+    "explanation": "A partial index is defined with CREATE INDEX ... WHERE and indexes only rows satisfying that predicate, saving space and write cost when queries target a predictable subset, such as active rows.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 27,
+    "question": "What must be up to date for PostgreSQL to use an index-only scan?",
+    "options": [
+      "The visibility map",
+      "The TOAST table",
+      "The WAL archive",
+      "The query planner statistics only"
+    ],
+    "answer": "The visibility map",
+    "explanation": "Index-only scans skip heap fetches only for pages marked all-visible in the visibility map; otherwise the heap must be consulted, negating the benefit. Regular VACUUM keeps the map current.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 28,
+    "question": "How does TRUNCATE differ from an unqualified DELETE on a table?",
+    "options": [
+      "TRUNCATE removes all rows quickly without scanning the table row by row",
+      "TRUNCATE keeps rows but drops all indexes",
+      "TRUNCATE fires a row-level trigger for each deleted row",
+      "TRUNCATE can only be run by the superuser"
+    ],
+    "answer": "TRUNCATE removes all rows quickly without scanning the table row by row",
+    "explanation": "TRUNCATE deallocates the table's storage as a whole, making it much faster than DELETE for removing all rows, and it does not fire row-level ON DELETE triggers. It is transactional in PostgreSQL, so it can be rolled back.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 29,
+    "question": "What does streaming replication in PostgreSQL send from primary to standby?",
+    "options": [
+      "WAL records as they are generated, keeping the standby's physical copy in sync",
+      "Only rows changed since the last backup",
+      "Only schema definitions, not data",
+      "Index structures but not table data"
+    ],
+    "answer": "WAL records as they are generated, keeping the standby's physical copy in sync",
+    "explanation": "Streaming replication continuously ships WAL records so the standby's physical block-level copy stays current. Logical replication instead decodes WAL into row-level changes for publications and subscriptions.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 30,
+    "question": "What kind of backup does pg_dump produce?",
+    "options": [
+      "A logical backup of a database as SQL commands or an archive file",
+      "A byte-for-byte copy of the data directory",
+      "A snapshot of the WAL archive only",
+      "An image of shared memory buffers"
+    ],
+    "answer": "A logical backup of a database as SQL commands or an archive file",
+    "explanation": "pg_dump reads catalog metadata and table contents to emit a database-consistent logical backup, restorable via psql or pg_restore. Physical copies of the data directory require filesystem-level tools like pg_basebackup.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 31,
+    "question": "Which two components does Point-In-Time Recovery (PITR) require?",
+    "options": [
+      "A base backup plus archived WAL segments",
+      "Two standby servers plus a load balancer",
+      "A full VACUUM plus a REINDEX",
+      "A snapshot of pg_stat_activity plus server logs"
+    ],
+    "answer": "A base backup plus archived WAL segments",
+    "explanation": "PITR restores a base backup (taken with pg_basebackup or similar) and then replays archived WAL up to a chosen recovery target time or point. Replicas and VACUUM are unrelated to the recovery mechanism.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 32,
+    "question": "What does defining a column as SERIAL do in PostgreSQL?",
+    "options": [
+      "Creates an integer column backed by a sequence default for auto-increment",
+      "Marks the column as the primary key automatically",
+      "Creates a B-tree index with text_pattern_ops",
+      "Makes the column read-only to non-superusers"
+    ],
+    "answer": "Creates an integer column backed by a sequence default for auto-increment",
+    "explanation": "SERIAL is shorthand that creates an integer/ bigint column with a sequence-owned DEFAULT nextval, giving auto-increment behavior. It does not add a primary key or index; those need explicit declarations.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 33,
+    "question": "What is psql?",
+    "options": [
+      "PostgreSQL's interactive terminal-based client",
+      "The background writer process",
+      "A graphical administration tool bundled with the server",
+      "The name of the WAL archiver process"
+    ],
+    "answer": "PostgreSQL's interactive terminal-based client",
+    "explanation": "psql is the command-line front end for issuing SQL and meta-commands (like \\d) to a PostgreSQL server. The background writer and WAL archiver are server processes named bgwriter and archiver.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 34,
+    "question": "What does a sequential (seq) scan mean in a query plan?",
+    "options": [
+      "Reading every row of the table in physical order",
+      "Following B-tree pointers to matching rows",
+      "Reading only the index without touching the table",
+      "Scanning pages in random order to warm the cache"
+    ],
+    "answer": "Reading every row of the table in physical order",
+    "explanation": "A seq scan reads the table's pages end to end, which is often optimal for small tables or queries matching a large fraction of rows. Index scans follow index entries, and index-only scans avoid the heap entirely.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 35,
+    "question": "Which isolation level provides the strictest transaction isolation in PostgreSQL?",
+    "options": [
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE",
+      "READ UNCOMMITTED"
+    ],
+    "answer": "SERIALIZABLE",
+    "explanation": "SERIALIZABLE guarantees transactions execute as if run one at a time, aborting with serialization failures when conflicts threaten that guarantee. It uses predicate locking (SSI) on top of MVCC snapshots.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 36,
+    "question": "When is a multicolumn B-tree index most efficient?",
+    "options": [
+      "When query conditions constrain the leading (leftmost) columns of the index",
+      "When query conditions constrain only the trailing (rightmost) columns of the index",
+      "When columns are queried in any order, since the planner optimizes all column permutations equally",
+      "Only when a query constrains every single column of the index"
+    ],
+    "answer": "When query conditions constrain the leading (leftmost) columns of the index",
+    "explanation": "A multicolumn B-tree can serve queries on any subset of its columns, but it is most efficient when constraints exist on the leading columns. PostgreSQL 18's skip scan relaxes this, but placing high-selectivity columns first remains faster.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 37,
+    "question": "What prerequisite allows the PostgreSQL planner to choose an index-only scan?",
+    "options": [
+      "The table must have been created with UNLOGGED storage",
+      "The visibility map must be sufficiently up-to-date to confirm pages are all-visible",
+      "Every column in the query must be part of the primary key",
+      "The table must be declaratively partitioned"
+    ],
+    "answer": "The visibility map must be sufficiently up-to-date to confirm pages are all-visible",
+    "explanation": "An index-only scan avoids heap fetches by relying on the visibility map to confirm tuples are known-good on all-visible pages. If VACUUM has not maintained the map, the planner still requires heap visits, negating the benefit.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 38,
+    "question": "A query uses LIKE 'prefix%' on a text column and the database uses a non-C collation. Which index correctly accelerates this pattern?",
+    "options": [
+      "A default B-tree index using the standard text operator class",
+      "A B-tree index built with the text_pattern_ops operator class",
+      "A BRIN index on the text column",
+      "A Hash index on the text column"
+    ],
+    "answer": "A B-tree index built with the text_pattern_ops operator class",
+    "explanation": "Under non-C collations, default B-tree ordering is based on locale-aware comparison, which cannot serve LIKE prefix matching. The text_pattern_ops operator class compares by byte-prefix ordering, enabling the planner to use the index for such patterns.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 39,
+    "question": "How does the GIN fastupdate option mitigate GIN indexes' heavy write overhead?",
+    "options": [
+      "By accumulating index updates in a pending list that is flushed to the index in batches later",
+      "By compressing index entries with LZ4 before inserting them",
+      "By routing GIN writes through an unlogged temporary table",
+      "By automatically converting the GIN index to GiST under write load"
+    ],
+    "answer": "By accumulating index updates in a pending list that is flushed to the index in batches later",
+    "explanation": "With fastupdate enabled, new entries go into a per-index pending list instead of the main GIN structure. The list is merged in bulk when it exceeds gin_pending_list_limit, amortizing the cost of many individual updates.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 40,
+    "question": "What is the trade-off when creating a GIN index with jsonb_path_ops instead of the default jsonb_ops?",
+    "options": [
+      "It supports only containment (@>) queries but produces a significantly smaller index",
+      "It supports all jsonb operators but builds much more slowly",
+      "It indexes only top-level keys, reducing query flexibility",
+      "It stores full values for exact equality but cannot serve containment queries"
+    ],
+    "answer": "It supports only containment (@>) queries but produces a significantly smaller index",
+    "explanation": "jsonb_path_ops indexes a hash of each value and its path rather than each key and value separately, shrinking index size. The cost is that only the @> containment operator can be served; existence checks via ? are unsupported.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 41,
+    "question": "For which workload is a BRIN index the appropriate choice?",
+    "options": [
+      "A small, heavily updated lookup table with random access patterns",
+      "A huge append-only table whose physical row order correlates with an indexed column such as a timestamp",
+      "A table requiring uniqueness enforcement on a UUID column",
+      "A JSONB column queried with containment operators"
+    ],
+    "answer": "A huge append-only table whose physical row order correlates with an indexed column such as a timestamp",
+    "explanation": "BRIN stores only min/max summaries per block range, making it tiny and cheap to maintain. It is effective only when column values are strongly correlated with physical storage order, as in append-only event or log tables.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 42,
+    "question": "What changed about PostgreSQL Hash indexes in version 10?",
+    "options": [
+      "They were removed from core and moved to a contrib extension",
+      "They became WAL-logged and crash-safe, making them viable in replication setups",
+      "They gained support for range and inequality queries",
+      "They became the default index type for equality predicates"
+    ],
+    "answer": "They became WAL-logged and crash-safe, making them viable in replication setups",
+    "explanation": "Before PostgreSQL 10, Hash indexes were not written to WAL, so they could not be replicated and could be corrupted by a crash. Version 10 made them WAL-logged and crash-safe, though B-tree remains the preferred choice in most cases.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 43,
+    "question": "Which capability set distinguishes GiST indexes in PostgreSQL?",
+    "options": [
+      "Support for exclusion constraints, range overlap operators such as &&, and KNN nearest-neighbor ordering",
+      "Support only for exact equality matching on scalar columns",
+      "Support for deferring writes into a pending list like GIN fastupdate",
+      "Support exclusively for enforcing primary key constraints"
+    ],
+    "answer": "Support for exclusion constraints, range overlap operators such as &&, and KNN nearest-neighbor ordering",
+    "explanation": "GiST is a generalized index framework supporting lossy predicates for geometry (PostGIS), range types with && overlap, and distance-based KNN ordering via operators like <->. It also powers EXCLUDE constraints using non-btree operators.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 44,
+    "question": "SP-GiST indexes are best suited for which class of data?",
+    "options": [
+      "Naturally balanced data requiring standard balanced-tree traversal",
+      "Space-partitioning structures over non-balanced data, such as quadtrees, radix trees, and IP prefix lookups",
+      "Very large tables with physically clustered append-only rows",
+      "Composite values queried by individual element membership"
+    ],
+    "answer": "Space-partitioning structures over non-balanced data, such as quadtrees, radix trees, and IP prefix lookups",
+    "explanation": "SP-GiST (space-partitioned GiST) supports trees that partition space into non-overlapping regions, producing unbalanced structures like quadtrees and tries. Typical uses include IP prefix routing, phone number prefixes, and point clustering.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 45,
+    "question": "Under PostgreSQL MVCC, what is the core concurrency guarantee?",
+    "options": [
+      "Readers do not block writers, and writers do not block readers",
+      "All reads acquire row-level exclusive locks held until transaction commit",
+      "All writes serialize through a single global database lock",
+      "Readers block writers, but writers never block readers"
+    ],
+    "answer": "Readers do not block writers, and writers do not block readers",
+    "explanation": "MVCC gives each transaction a consistent snapshot by keeping multiple row versions tagged with xmin/xmax, so queries read a consistent view without taking blocking locks. Only conflicting writes (e.g., concurrent updates to the same row) wait.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 46,
+    "question": "What does a plain VACUUM (without FULL) do with dead-tuple space?",
+    "options": [
+      "It returns the space to the operating system, shrinking table files immediately",
+      "It reclaims dead-tuple space for reuse within the table but does not normally shrink the table's disk file",
+      "It rewrites the entire table into a new file without blocking reads",
+      "It marks the table read-only until autovacuum completes"
+    ],
+    "answer": "It reclaims dead-tuple space for reuse within the table but does not normally shrink the table's disk file",
+    "explanation": "Plain VACUUM scans for dead tuples and marks their space as reusable in the free space map, running concurrently with normal traffic. It only truncates the file at the very end and only if trailing pages are entirely empty; otherwise the file size is unchanged.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 47,
+    "question": "Which statement about VACUUM FULL is correct?",
+    "options": [
+      "It compacts the table while allowing concurrent reads and writes",
+      "It rewrites the entire table and requires an ACCESS EXCLUSIVE lock, blocking all access",
+      "It only updates the visibility map and planner statistics without reclaiming space",
+      "It uses the same locking model as plain VACUUM but runs faster"
+    ],
+    "answer": "It rewrites the entire table and requires an ACCESS EXCLUSIVE lock, blocking all access",
+    "explanation": "VACUUM FULL rebuilds the table and its indexes into new storage, compacting rows to return space to the OS. Because it must hold an ACCESS EXCLUSIVE lock for the duration, it is unsuitable for routine maintenance on live systems.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 48,
+    "question": "What primarily triggers autovacuum to run VACUUM on a specific table?",
+    "options": [
+      "A fixed timer of one run per table per day",
+      "The number of dead tuples exceeding autovacuum_vacuum_threshold plus autovacuum_vacuum_scale_factor multiplied by the table's estimated row count",
+      "Every transaction commit that touched the table",
+      "The table file growing beyond a fixed 2 GB size"
+    ],
+    "answer": "The number of dead tuples exceeding autovacuum_vacuum_threshold plus autovacuum_vacuum_scale_factor multiplied by the table's estimated row count",
+    "explanation": "The autovacuum launcher compares each table's dead-tuple count against a per-table threshold: autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor * reltuples. For very large tables, a smaller scale factor is often set to avoid excessively delayed vacuuming.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 49,
+    "question": "Why does PostgreSQL aggressively freeze old rows via VACUUM and autovacuum?",
+    "options": [
+      "To prevent transaction ID wraparound, since 32-bit XIDs are eventually reused and old rows could appear to be 'in the future'",
+      "To compress old rows into TOAST storage automatically",
+      "To rebuild B-tree indexes that have become unbalanced",
+      "To flush dirty pages from shared buffers to disk"
+    ],
+    "answer": "To prevent transaction ID wraparound, since 32-bit XIDs are eventually reused and old rows could appear to be 'in the future'",
+    "explanation": "Transaction IDs are 32-bit and compare modulo wraparound, so unbounded XID aging would eventually make old committed rows invisible or visible incorrectly. Freezing marks rows as permanently committed, and failure to do so leads to the database refusing to assign new XIDs.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 50,
+    "question": "How does PostgreSQL's write-ahead log (WAL) provide transaction durability?",
+    "options": [
+      "Changes are applied directly to data files and fsynced before COMMIT returns",
+      "WAL records are flushed to durable storage before COMMIT returns, enabling recovery to replay committed changes after a crash",
+      "Each commit takes a table-level lock until the disk write completes",
+      "Commit acknowledgements are stored only in shared memory buffers"
+    ],
+    "answer": "WAL records are flushed to durable storage before COMMIT returns, enabling recovery to replay committed changes after a crash",
+    "explanation": "At COMMIT, WAL entries describing the changes are fsynced to disk before the client receives acknowledgement. After a crash, PostgreSQL replays WAL from the last checkpoint to reconstruct committed state, even though data files themselves may not yet contain the changes.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 51,
+    "question": "What is the effect of setting synchronous_commit = off?",
+    "options": [
+      "On a crash, the database may lose recent committed transactions, but data file corruption cannot result",
+      "Committed transactions are never acknowledged to the client",
+      "WAL generation is disabled entirely for that session",
+      "The database automatically switches to asynchronous replication"
+    ],
+    "answer": "On a crash, the database may lose recent committed transactions, but data file corruption cannot result",
+    "explanation": "With synchronous_commit off, COMMIT returns before WAL is flushed, so a crash can discard the last few milliseconds of committed transactions. Because WAL order and full-page images are preserved, this trades a small durability window for throughput without risking corruption.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 52,
+    "question": "What problem does the full_page_writes setting protect against?",
+    "options": [
+      "Torn (partially written) pages on disk after a crash, by logging the entire first-modified page after each checkpoint",
+      "Loss of archived WAL segments due to storage failure",
+      "Transaction ID wraparound on busy systems",
+      "Deadlocks between concurrent VACUUM and INSERT transactions"
+    ],
+    "answer": "Torn (partially written) pages on disk after a crash, by logging the entire first-modified page after each checkpoint",
+    "explanation": "A crash can leave a data page half-written on disk because pages are larger than the atomic write unit of the storage device. With full_page_writes on, the first modification of each page after a checkpoint writes the complete page into WAL, so recovery can restore a valid page image.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 53,
+    "question": "What does PostgreSQL's TOAST mechanism do with large column values?",
+    "options": [
+      "It compresses them and/or moves them out-of-line into a per-table TOAST storage when they exceed a size threshold",
+      "It automatically splits large tables into declarative partitions",
+      "It stores them in pg_largeobject by default for every oversized value",
+      "It rejects any value that exceeds the 8 KB page size"
+    ],
+    "answer": "It compresses them and/or moves them out-of-line into a per-table TOAST storage when they exceed a size threshold",
+    "explanation": "TOAST (The Oversized-Attribute Storage Technique) compresses large values and, if still too large, stores them out-of-line in an associated TOAST table referenced by a pointer. This lets variable-width columns exceed the page size limit while keeping regular rows compact.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 54,
+    "question": "Which partitioning strategies does PostgreSQL declarative partitioning natively support?",
+    "options": [
+      "Range, list, and hash",
+      "Only range and list",
+      "Range, list, hash, and bitmap",
+      "Only list, via explicit row-routing triggers"
+    ],
+    "answer": "Range, list, and hash",
+    "explanation": "Declarative partitioning (CREATE TABLE ... PARTITION BY) supports range, list, and hash strategies; hash was added in PostgreSQL 11. Composite (multi-level) partitioning combines these, and a DEFAULT partition catches rows matching no partition bound.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 55,
+    "question": "What is partition pruning in PostgreSQL?",
+    "options": [
+      "The planner's ability to exclude partitions from the plan when their bounds cannot match the query's WHERE constraints",
+      "A maintenance command that drops empty partitions automatically",
+      "The automatic archiving of old partitions to cold storage",
+      "A method of merging multiple small partitions into one larger partition"
+    ],
+    "answer": "The planner's ability to exclude partitions from the plan when their bounds cannot match the query's WHERE constraints",
+    "explanation": "When a query's predicates contradict a partition's bounds, the planner removes that partition from consideration, reducing scan work. Runtime pruning can additionally eliminate partitions when values are only known at execution time, such as parameterized prepared statements.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 56,
+    "question": "How does logical replication differ from physical (streaming) replication?",
+    "options": [
+      "Logical replication transfers decoded row changes at the database/table level and works across different major PostgreSQL versions",
+      "Logical replication copies data files block-by-block and requires identical major versions",
+      "Logical replication makes the standby read-only at the storage level like a hot standby",
+      "Logical replication can only replicate an entire cluster and never individual tables"
+    ],
+    "answer": "Logical replication transfers decoded row changes at the database/table level and works across different major PostgreSQL versions",
+    "explanation": "Logical replication uses publications and subscriptions with a logical decoding of WAL, replicating individual tables' INSERT/UPDATE/DELETE changes. Because it operates on decoded rows rather than physical blocks, it supports cross-major-version upgrades and selective, table-level replication.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 57,
+    "question": "What does pg_basebackup produce?",
+    "options": [
+      "A physical copy (base backup) of the cluster's data directory, usable as the starting point for streaming replication or PITR",
+      "A logical dump of selected tables in plain SQL format",
+      "An archive of WAL segments only, without any data files",
+      "A compressed export of individual schema definitions"
+    ],
+    "answer": "A physical copy (base backup) of the cluster's data directory, usable as the starting point for streaming replication or PITR",
+    "explanation": "pg_basebackup creates a consistent physical copy of the entire cluster's data files, optionally including required WAL for self-contained recovery. It is the standard mechanism for provisioning streaming replication standbys and for base backups used in point-in-time recovery.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 58,
+    "question": "Which combination enables point-in-time recovery (PITR)?",
+    "options": [
+      "Restoring a base backup and then replaying archived WAL segments up to a target time or LSN",
+      "Running VACUUM FULL up to the desired timestamp",
+      "Replaying only the most recent WAL segment without any base backup",
+      "Advancing a logical replication slot to a target timestamp"
+    ],
+    "answer": "Restoring a base backup and then replaying archived WAL segments up to a target time or LSN",
+    "explanation": "PITR starts from a physical base backup and continuously replays archived WAL until reaching recovery_target_time, recovery_target_xid, or recovery_target_lsn. This allows restoring the cluster to any moment covered by the backup plus WAL archive.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 59,
+    "question": "In PgBouncer's transaction pooling mode, how are server connections assigned?",
+    "options": [
+      "A server connection is assigned to a client for the client's entire session",
+      "A server connection is assigned to the client only for the duration of each transaction",
+      "Each client receives a dedicated backend process for its entire lifetime",
+      "Connections are shared only between clients executing identical queries"
+    ],
+    "answer": "A server connection is assigned to the client only for the duration of each transaction",
+    "explanation": "In transaction mode, PgBouncer hands a backend server connection to a client at transaction start and reclaims it at commit or rollback. Session-level state such as SET parameters and advisory locks does not survive across transactions, which is the mode's main caveat.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 60,
+    "question": "How does EXPLAIN ANALYZE differ from plain EXPLAIN?",
+    "options": [
+      "EXPLAIN ANALYZE actually executes the statement and reports real row counts and timings for each plan node",
+      "EXPLAIN ANALYZE estimates costs without touching data, while plain EXPLAIN runs the query",
+      "EXPLAIN ANALYZE works only on SELECT statements",
+      "EXPLAIN ANALYZE rewrites the query into a faster form before executing it"
+    ],
+    "answer": "EXPLAIN ANALYZE actually executes the statement and reports real row counts and timings for each plan node",
+    "explanation": "Plain EXPLAIN shows only the planner's estimated plan and costs; EXPLAIN ANALYZE runs the query and instruments each node with actual time and rows. Because it executes the statement, DML is applied unless wrapped in a transaction that is rolled back.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 61,
+    "question": "When does the planner typically choose a Bitmap Heap Scan over a plain Index Scan?",
+    "options": [
+      "When many rows must be fetched, so visiting heap pages in sequential order via a bitmap reduces random I/O",
+      "When the query is expected to return exactly one row",
+      "When no index exists on the queried columns",
+      "When the table occupies fewer pages than shared_buffers"
+    ],
+    "answer": "When many rows must be fetched, so visiting heap pages in sequential order via a bitmap reduces random I/O",
+    "explanation": "A Bitmap Index Scan builds an in-memory bitmap of matching tuple locations, and the heap is then visited page-by-page in physical order once. This avoids the repeated random page reads of a plain Index Scan when a large fraction of rows qualifies, and supports combining multiple indexes with BitmapAnd/BitmapOr.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 62,
+    "question": "In a PostgreSQL row security policy, what is the difference between USING and WITH CHECK?",
+    "options": [
+      "USING filters which existing rows are visible to queries; WITH CHECK controls which new or modified rows are permitted to be written",
+      "USING applies to SELECT only; WITH CHECK applies to UPDATE only",
+      "USING encrypts row values; WITH CHECK validates column constraints",
+      "USING defines the policy owner; WITH CHECK defines the policy's target table"
+    ],
+    "answer": "USING filters which existing rows are visible to queries; WITH CHECK controls which new or modified rows are permitted to be written",
+    "explanation": "The USING expression is applied to rows read from the table (SELECT, UPDATE/DELETE targets), silently hiding non-matching rows. WITH CHECK is applied to rows being inserted or updated; if omitted, USING is used for the check as well.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 63,
+    "question": "What does the EXCLUDED pseudo-table reference in an INSERT ... ON CONFLICT DO UPDATE statement?",
+    "options": [
+      "The values that were proposed for insertion in the conflicting row",
+      "The existing row values currently stored in the table",
+      "Rows that were skipped due to other constraint violations",
+      "The conflict target columns before any modification"
+    ],
+    "answer": "The values that were proposed for insertion in the conflicting row",
+    "explanation": "EXCLUDED exposes the row values the INSERT attempted to add, letting the DO UPDATE clause copy them into the existing row, e.g., SET counter = EXCLUDED.counter. To reference the current stored values, the table name itself is used.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 64,
+    "question": "What is the purpose of the RETURNING clause in INSERT, UPDATE, or DELETE?",
+    "options": [
+      "It returns the affected rows' data (such as generated keys) to the client without a separate SELECT",
+      "It rolls back the statement automatically if no rows match",
+      "It commits the transaction immediately after the DML statement",
+      "It returns the query's execution plan alongside the modified rows"
+    ],
+    "answer": "It returns the affected rows' data (such as generated keys) to the client without a separate SELECT",
+    "explanation": "RETURNING projects an output row for each row actually inserted, updated, or deleted, commonly used to fetch SERIAL/identity values or computed columns. It eliminates a round-trip for a follow-up SELECT and works with expressions and joins to other tables.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 65,
+    "question": "What does SELECT DISTINCT ON (expression) ... do, and what requirement does it impose?",
+    "options": [
+      "It keeps the first row for each distinct expression value according to the leading ORDER BY expressions, which must begin with the DISTINCT ON list",
+      "It removes duplicate columns from the result set",
+      "It requires a GROUP BY clause on the same expressions",
+      "It returns all rows per group but with distinct column names"
+    ],
+    "answer": "It keeps the first row for each distinct expression value according to the leading ORDER BY expressions, which must begin with the DISTINCT ON list",
+    "explanation": "DISTINCT ON (expr) reduces the result to one row per distinct value of expr, chosen as the first row under the ORDER BY. The ORDER BY clause must start with the same expressions, with additional terms deciding which row 'wins' within each group.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 66,
+    "question": "What capability does the LATERAL keyword add to a subquery in the FROM clause?",
+    "options": [
+      "The subquery can reference columns of FROM items that appear before it, enabling per-row computation like a correlated join",
+      "The subquery's results are cached across all statements in the session",
+      "The join is executed in parallel across all worker processes",
+      "The subquery can only reference tables, never set-returning functions"
+    ],
+    "answer": "The subquery can reference columns of FROM items that appear before it, enabling per-row computation like a correlated join",
+    "explanation": "LATERAL lets the right-hand subquery or function refer to columns of preceding FROM items, evaluating once per left row. This is the standard idiom for top-N-per-group queries, e.g., joining to LATERAL (SELECT ... ORDER BY ... LIMIT n).",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 67,
+    "question": "What does GROUPING SETS provide in aggregate queries?",
+    "options": [
+      "Multiple grouping specifications computed in one pass, equivalent to a UNION ALL of several GROUP BY results",
+      "Automatic detection of grouping columns from the ORDER BY clause",
+      "Aggregation that ignores NULL grouping values entirely",
+      "Hierarchical rollup output only, without arbitrary group combinations"
+    ],
+    "answer": "Multiple grouping specifications computed in one pass, equivalent to a UNION ALL of several GROUP BY results",
+    "explanation": "GROUPING SETS defines several subsets of grouping columns in a single query, producing one result set as if multiple GROUP BY queries were UNION ALLed. The GROUPING() function distinguishes rows by indicating which columns were aggregated out; CUBE and ROLLUP are shorthands built on it.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 68,
+    "question": "Which statement accurately compares jsonb to json in PostgreSQL?",
+    "options": [
+      "jsonb stores a decomposed binary representation, does not preserve duplicate keys or key order, and supports indexing; json preserves the exact input text",
+      "jsonb preserves whitespace and duplicate keys, while json normalizes them",
+      "jsonb supports only string values, while json supports all JSON types",
+      "json is stored in a binary form while jsonb is stored as text"
+    ],
+    "answer": "jsonb stores a decomposed binary representation, does not preserve duplicate keys or key order, and supports indexing; json preserves the exact input text",
+    "explanation": "The json type stores an exact copy of the input text, retaining duplicates, order, and whitespace, and re-parses on every access. jsonb parses input into a binary representation: faster to query, indexable with GIN, but with duplicate keys collapsed (last wins) and object key order not preserved.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 69,
+    "question": "Which index type is the standard choice to accelerate full-text search using the @@ operator on tsvector columns?",
+    "options": [
+      "GIN with the default tsvector operator class",
+      "BRIN on the tsvector column",
+      "Hash on the original text column",
+      "SP-GiST with text_pattern_ops"
+    ],
+    "answer": "GIN with the default tsvector operator class",
+    "explanation": "GIN indexes the individual lexemes within each tsvector, making @@ (tsvector @@ tsquery) lookups efficient even with large documents. GiST with tsvector_ops is an alternative with faster updates but slower lookups; BRIN and Hash cannot serve lexeme containment.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 70,
+    "question": "Since which major version is gen_random_uuid() available without installing an extension?",
+    "options": [
+      "PostgreSQL 13",
+      "PostgreSQL 9.4",
+      "PostgreSQL 11",
+      "PostgreSQL 16"
+    ],
+    "answer": "PostgreSQL 13",
+    "explanation": "PostgreSQL 13 moved gen_random_uuid() into core, so no pgcrypto extension is needed to generate random (version 4) UUIDs. Prior versions required pgcrypto or alternative functions from extensions such as uuid-ossp.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 71,
+    "question": "A BRIN index on a created_at column provides no benefit after a batch job backfills historical rows out of chronological order. What is the root cause?",
+    "options": [
+      "BRIN stores only min/max summaries per block range, and out-of-order inserts widen those ranges so most range queries match nearly every range",
+      "BRIN indexes are corrupted by concurrent writes and must be rebuilt after any non-append insert",
+      "BRIN requires an explicit maintenance window and disables itself after bulk inserts",
+      "BRIN cannot store timestamptz values and silently degrades to a sequential scan"
+    ],
+    "answer": "BRIN stores only min/max summaries per block range, and out-of-order inserts widen those ranges so most range queries match nearly every range",
+    "explanation": "BRIN compresses to per-block-range (default 128 pages) min/max boundaries; interleaved inserts destroy physical correlation, making each range span the whole value domain. It only works when physical row order matches the indexed column's order.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 72,
+    "question": "What tradeoff does a GIN index built with jsonb_path_ops offer over the default jsonb_ops?",
+    "options": [
+      "It indexes only values reachable by containment/path operators (@>, @@, @?), yielding smaller faster indexes, but it does not support the key-existence ? operator",
+      "It indexes only top-level keys, halving index size but preventing nested object lookups",
+      "It converts jsonb internally to tsvector, enabling relevance ranking at the cost of exact-match support",
+      "It stores the full document inline, enabling index-only scans but tripling index size"
+    ],
+    "answer": "It indexes only values reachable by containment/path operators (@>, @@, @?), yielding smaller faster indexes, but it does not support the key-existence ? operator",
+    "explanation": "jsonb_path_ops stores a hash of each value and its path, which is compact and efficient for containment queries. It sacrifices operators like ? that ask about key existence independent of value paths.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 73,
+    "question": "EXPLAIN ANALYZE reports an Index Only Scan with Heap Fetches far larger than the number of rows returned. What does this indicate?",
+    "options": [
+      "The visibility map is stale, so the executor must recheck heap pages to confirm tuple visibility",
+      "The index is corrupt and returning stale entries that must be verified",
+      "The planner chose the wrong index because table statistics are outdated",
+      "The table contains more dead tuples than live tuples"
+    ],
+    "answer": "The visibility map is stale, so the executor must recheck heap pages to confirm tuple visibility",
+    "explanation": "Index-only scans can skip the heap only for pages marked all-visible in the visibility map; after heavy writes without VACUUM, most pages require heap fetches. Keeping VACUUM healthy drives Heap Fetches toward zero.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 74,
+    "question": "Under a database clustered with a non-C collation such as en_US.UTF-8, why can LIKE 'abc%' fail to use a default B-tree index on a text column?",
+    "options": [
+      "Locale-aware sort order differs from byte order, so the index cannot serve prefix matching without a text_pattern_ops operator class",
+      "LIKE predicates can never be satisfied by B-tree indexes in PostgreSQL",
+      "The planner refuses index scans on pattern-matching predicates for security reasons",
+      "B-tree pattern matching only works when lc_collate matches the encoding's byte order at server start"
+    ],
+    "answer": "Locale-aware sort order differs from byte order, so the index cannot serve prefix matching without a text_pattern_ops operator class",
+    "explanation": "LIKE prefix matching requires an index ordered by simple byte comparison, which text_pattern_ops provides. Under the C collation the default opclass order coincides with byte order, so the default index works there without the special opclass.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 75,
+    "question": "What is the operational consequence of GIN's fastupdate pending list mechanism?",
+    "options": [
+      "Inserts stay fast until the pending list exceeds gin_pending_list_limit, then the list is flushed during an insert or scan, absorbing the backlog and causing latency spikes",
+      "Entries beyond the pending limit are discarded, silently corrupting query results",
+      "The pending list is flushed after every insert, making GIN writes always slower than B-tree",
+      "The pending list grows unbounded and eventually triggers an out-of-memory failure"
+    ],
+    "answer": "Inserts stay fast until the pending list exceeds gin_pending_list_limit, then the list is flushed during an insert or scan, absorbing the backlog and causing latency spikes",
+    "explanation": "fastupdate defers merging new keys into the main GIN structure, accumulating them in a per-index pending list. The flush that occurs when the limit is hit pays for the entire deferred work at once, producing occasional long operations.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 76,
+    "question": "What condition triggers an anti-wraparound (aggressive) autovacuum run on a table?",
+    "options": [
+      "The table's relfrozenxid age exceeding autovacuum_freeze_max_age",
+      "Dead tuples exceeding autovacuum_vacuum_threshold plus the scale factor",
+      "A session exceeding idle_in_transaction_session_timeout",
+      "WAL accumulated since the last checkpoint exceeding max_wal_size"
+    ],
+    "answer": "The table's relfrozenxid age exceeding autovacuum_freeze_max_age",
+    "explanation": "Aggressive vacuum is scheduled when a table's oldest unfrozen XID (relfrozenxid) approaches the wraparound limit, and it forcibly freezes all eligible tuples. Regular autovacuum, by contrast, is triggered by dead tuple accumulation.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 77,
+    "question": "How does VACUUM FULL differ from plain VACUUM in space reclamation?",
+    "options": [
+      "VACUUM FULL rewrites the entire table into a new file, returning space to the OS, but requires an ACCESS EXCLUSIVE lock; plain VACUUM only marks dead space for reuse within the existing files",
+      "VACUUM FULL defragments pages in place under a shared lock, while plain VACUUM copies the table",
+      "VACUUM FULL only truncates trailing empty pages, while plain VACUUM rebuilds all indexes",
+      "They are equivalent; VACUUM FULL is merely an alias for VACUUM with the TRUNCATE option"
+    ],
+    "answer": "VACUUM FULL rewrites the entire table into a new file, returning space to the OS, but requires an ACCESS EXCLUSIVE lock; plain VACUUM only marks dead space for reuse within the existing files",
+    "explanation": "Standard VACUUM compacts nothing and cannot return space except by truncating fully empty pages at the file end. VACUUM FULL produces a compact copy of the table and indexes, at the cost of a full table-exclusive lock and roughly double disk usage during the rewrite.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 78,
+    "question": "Which condition prevents PostgreSQL from performing a Heap-Only Tuple (HOT) update?",
+    "options": [
+      "The update modified a column covered by any index on the table",
+      "The update modified only a column not covered by any index",
+      "The table's fillfactor was configured below 90",
+      "The session's isolation level was above READ COMMITTED"
+    ],
+    "answer": "The update modified a column covered by any index on the table",
+    "explanation": "HOT updates require that no indexed column changed and that the new tuple version fits on the same page as the old one. A low fillfactor actually helps HOT by leaving free page space for updated versions.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 79,
+    "question": "What additional information does wal_level = logical write to the WAL compared to wal_level = replica?",
+    "options": [
+      "Information sufficient for logical decoding, such as tuple identity honoring REPLICA IDENTITY, enabling logical replication and publications",
+      "Full page images for every modification rather than only the first after a checkpoint",
+      "The parsed SQL text of every statement for auditing purposes",
+      "Row-level lock acquisition records for every updated tuple"
+    ],
+    "answer": "Information sufficient for logical decoding, such as tuple identity honoring REPLICA IDENTITY, enabling logical replication and publications",
+    "explanation": "logical level adds enough detail (old row versions per REPLICA IDENTITY settings) for logical decoding plugins to reconstruct row-level changes. replica level suffices for physical streaming but not for decoding row changes.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 80,
+    "question": "What is the precise risk introduced by setting synchronous_commit = off?",
+    "options": [
+      "Committed transactions acknowledged within the last few milliseconds may be lost if the server crashes, without any database corruption",
+      "WAL files become corrupted on crash, requiring restoration from a base backup",
+      "Transactions bypass the WAL entirely, so a crash loses the complete transaction stream",
+      "Physical standbys fall permanently behind and must be re-cloned from the primary"
+    ],
+    "answer": "Committed transactions acknowledged within the last few milliseconds may be lost if the server crashes, without any database corruption",
+    "explanation": "With synchronous_commit off, COMMIT returns before the WAL record is flushed, so a crash can lose recently acknowledged commits while retaining a consistent cluster. This is distinct from fsync = off, which disables fsync calls entirely and risks real corruption.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 81,
+    "question": "Why does PostgreSQL refuse new transactions and force aggressive freezing as XID wraparound approaches?",
+    "options": [
+      "If unfrozen old XIDs were overwritten by wraparound, past rows would suddenly appear to be from the future, risking silent data loss, so freezing is enforced",
+      "The 32-bit XID counter exhausts WAL address space and must be recycled before more writes",
+      "Shared memory for lock structures cannot hold more than 2^32 transaction identifiers",
+      "Transaction IDs are 64-bit, and the limit applies only to prepared two-phase transactions"
+    ],
+    "answer": "If unfrozen old XIDs were overwritten by wraparound, past rows would suddenly appear to be from the future, risking silent data loss, so freezing is enforced",
+    "explanation": "MVCC visibility depends on comparing XIDs modulo 2^32; if a table's oldest unfrozen XID laps the counter, tuples could flip from visible-with-old-data to hidden or vice versa. The system protects correctness by forcing freezing and eventually refusing writes.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 82,
+    "question": "What is required to perform point-in-time recovery to an arbitrary point within the retention window?",
+    "options": [
+      "A base backup taken before the target point, plus all WAL segments from the backup's start through the target time",
+      "A filesystem snapshot taken after the target point, plus replay of WAL generated before it",
+      "A full logical dump restored up to the target timestamp using COPY streams",
+      "A physical replica promoted after manually copying its pg_wal directory to the primary"
+    ],
+    "answer": "A base backup taken before the target point, plus all WAL segments from the backup's start through the target time",
+    "explanation": "PITR starts from a physical base backup (pg_basebackup or equivalent) and replays archived WAL with recovery_target_time or recovery_target_lsn. The base backup must precede the recovery target, and no WAL gap may exist between backup start and target.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 83,
+    "question": "Regarding logical replication, what is not replicated by default, and what is required on a table for its UPDATE/DELETE operations to be replicated?",
+    "options": [
+      "DDL is not replicated, and the published table needs a REPLICA IDENTITY (typically its primary key) for UPDATE/DELETE to be replicated",
+      "INSERTs are not replicated without a replica identity, and DDL is replicated through internal pg_catalog queues",
+      "TRUNCATE is not replicated, and both nodes must use identical partitioning definitions",
+      "Foreign key enforcement is not replicated, and subscribers must disable all triggers on target tables"
+    ],
+    "answer": "DDL is not replicated, and the published table needs a REPLICA IDENTITY (typically its primary key) for UPDATE/DELETE to be replicated",
+    "explanation": "Logical replication streams row changes, not schema changes, so DDL must be applied manually on both sides. Without a replica identity, the decoded change stream lacks the old row key needed to locate and apply UPDATE/DELETE on the subscriber.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 84,
+    "question": "With synchronous_standby_names configured to require one standby, what happens to commits if the sole synchronous standby stops responding?",
+    "options": [
+      "Commits hang waiting for the standby's WAL acknowledgement until the standby recovers or is removed from the synchronous list",
+      "Commits proceed immediately because the primary automatically falls back to asynchronous mode",
+      "The primary auto-promotes the standby and continues in synchronous mode",
+      "The primary performs a clean shutdown to preserve the durability contract"
+    ],
+    "answer": "Commits hang waiting for the standby's WAL acknowledgement until the standby recovers or is removed from the synchronous list",
+    "explanation": "The primary blocks commit acknowledgement until the required number of standbys confirm WAL flush; there is no automatic demotion to asynchronous. Availability is restored by fixing the standby or reconfiguring synchronous_standby_names.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 85,
+    "question": "Which client behavior breaks under pgBouncer's transaction pooling mode?",
+    "options": [
+      "Session-level state such as SET session GUCs, session advisory locks, and named prepared statements (without protocol-level prepared statement support)",
+      "Simple single-statement SELECT queries executed inside explicit transactions",
+      "Multiple concurrent connections from one client to different databases",
+      "Use of the extended query protocol's unnamed prepared statements"
+    ],
+    "answer": "Session-level state such as SET session GUCs, session advisory locks, and named prepared statements (without protocol-level prepared statement support)",
+    "explanation": "In transaction mode, a server connection is reassigned to a different client after each transaction, so anything tied to the session (SET, session locks, session-level prepared statements) leaks or breaks. Transaction-scoped constructs such as SET LOCAL and transaction advisory locks remain safe.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 86,
+    "question": "Where do the 'rows' estimates displayed by EXPLAIN originate?",
+    "options": [
+      "Sampling statistics stored in pg_statistic, refreshed by ANALYZE, combined with per-operator selectivity functions",
+      "A quick scan of the first heap pages of each table performed at plan time",
+      "Cached exact row counts recorded by autovacuum after its most recent pass",
+      "A syntactic count of WHERE clause predicates in the parsed query tree"
+    ],
+    "answer": "Sampling statistics stored in pg_statistic, refreshed by ANALYZE, combined with per-operator selectivity functions",
+    "explanation": "The planner uses collected statistics (most-common values, histograms, correlations, distinct counts) plus operator-specific selectivity estimators. Large plan/actual row mismatches usually indicate stale or insufficiently sampled statistics.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 87,
+    "question": "Under which condition does the planner most often favor a nested loop join with an inner index scan?",
+    "options": [
+      "The outer relation is small or highly selective after filtering, so only a few probes into an indexed inner relation are required",
+      "Both inputs are large, unsorted, and no usable index exists on the inner relation",
+      "The join requires a full sort-merge of both inputs on the equality keys",
+      "The outer relation is the largest table in the query with no filtering predicates"
+    ],
+    "answer": "The outer relation is small or highly selective after filtering, so only a few probes into an indexed inner relation are required",
+    "explanation": "Nested loops cost O(outer_rows × inner_probe); with a cheap indexed inner lookup and few outer rows this beats hashing both large inputs. When both inputs are large and unindexed, the planner prefers hash or merge joins.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 88,
+    "question": "What is the operational danger of leaving a logical replication slot idle on the primary?",
+    "options": [
+      "The slot pins the WAL restart LSN, so the primary retains every WAL segment since the slot's last consumption, potentially filling the disk",
+      "The slot blocks all VACUUM progress on the primary until it is consumed",
+      "The slot duplicates its output to every standby, doubling network traffic",
+      "An idle slot prevents the primary from accepting new client connections"
+    ],
+    "answer": "The slot pins the WAL restart LSN, so the primary retains every WAL segment since the slot's last consumption, potentially filling the disk",
+    "explanation": "A logical slot must preserve WAL so the consumer can resume decoding from its confirmed position; an abandoned slot accumulates WAL indefinitely. Monitoring should alert on slot lag, and max_slot_wal_keep_size can cap retention.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 89,
+    "question": "In a row security policy, what does the WITH CHECK clause govern that USING does not?",
+    "options": [
+      "Whether the new row version produced by INSERT or UPDATE is permitted to exist after the command",
+      "Which existing rows are visible to SELECT queries",
+      "Which rows a DELETE statement is allowed to target",
+      "Whether the policy is bypassed by the table owner"
+    ],
+    "answer": "Whether the new row version produced by INSERT or UPDATE is permitted to exist after the command",
+    "explanation": "USING filters which existing tuples are visible or modifiable; WITH CHECK validates the tuple resulting from INSERT or UPDATE. For UPDATE, USING selects eligible source rows while WITH CHECK constrains the new versions.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 90,
+    "question": "When does PostgreSQL move a large column value out of line into the TOAST mechanism?",
+    "options": [
+      "When the row width exceeds roughly 2,000 bytes (about a quarter of an 8 KB page), eligible varlena attributes are compressed or moved out of line",
+      "Only when a value exceeds the entire 8 KB page size exactly",
+      "Whenever the column was declared with STORAGE EXTERNAL, regardless of value size",
+      "When the table accumulates more than 1,000 rows and autovacuum next runs"
+    ],
+    "answer": "When the row width exceeds roughly 2,000 bytes (about a quarter of an 8 KB page), eligible varlena attributes are compressed or moved out of line",
+    "explanation": "TOAST activates when a tuple cannot fit comfortably on a page, attempting compression first (if allowed) then out-of-line chunked storage. Column-level storage strategies (PLAIN, EXTERNAL, EXTENDED, MAIN) tune this behavior per column.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 91,
+    "question": "For the planner to consider using a partial index for a query, which condition must hold?",
+    "options": [
+      "The query's WHERE conditions must imply the index's predicate, guaranteeing any rows returned match the partial index's restriction",
+      "The query must filter on every column present in the index definition",
+      "The partial index predicate must match the query's WHERE clause textually, character for character",
+      "The table must have been vacuumed within the most recent autovacuum_naptime interval"
+    ],
+    "answer": "The query's WHERE conditions must imply the index's predicate, guaranteeing any rows returned match the partial index's restriction",
+    "explanation": "The planner proves via its implication logic that every row satisfying the query necessarily satisfies the index predicate. Exact textual match is not required; a stronger query condition over the same columns suffices.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 92,
+    "question": "What distinguishes INCLUDE columns in a B-tree index from key columns?",
+    "options": [
+      "INCLUDE columns are stored in leaf tuples to enable index-only scans but are not used for search ordering, uniqueness enforcement, or operator class matching",
+      "INCLUDE columns participate in uniqueness checks but cannot be used for index-only scans",
+      "INCLUDE columns are stored only in upper B-tree levels to accelerate tree descent",
+      "INCLUDE columns are automatically mirrored as generated columns on the table"
+    ],
+    "answer": "INCLUDE columns are stored in leaf tuples to enable index-only scans but are not used for search ordering, uniqueness enforcement, or operator class matching",
+    "explanation": "INCLUDE (PG11+) pads leaf entries with payload columns so queries can be satisfied from the index alone. Because they are excluded from the key, a UNIQUE index's constraint applies only to its actual key columns.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 93,
+    "question": "Which index access method is required to back an EXCLUDE constraint preventing overlapping date ranges (e.g., double-booked rooms)?",
+    "options": [
+      "GiST, because exclusion requires an index access method supporting the exclusion operator such as && for range types",
+      "B-tree, because the constraint must enforce ordering between the range bounds",
+      "Hash, because equality of the complete range value is the only check required",
+      "BRIN, because range overlap can be decided from page-level min/max summaries"
+    ],
+    "answer": "GiST, because exclusion requires an index access method supporting the exclusion operator such as && for range types",
+    "explanation": "EXCLUDE constraints forbid rows whose indexed values conflict under the specified operator, which requires an access method indexing that operator's semantics. GiST provides the && overlap operator for range types, and btree_gist extends exclusion to scalar columns for composite constraints.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 94,
+    "question": "Why does column order matter in a multicolumn B-tree index?",
+    "options": [
+      "Constraints on the leading columns allow efficient tree descent; later columns only filter within the entries already reached via earlier columns",
+      "PostgreSQL reorders key columns alphabetically at build time, making the declared order irrelevant",
+      "Later columns determine the physical page layout of the heap, affecting correlation statistics",
+      "The first column is compressed while subsequent columns are stored as INCLUDE attributes"
+    ],
+    "answer": "Constraints on the leading columns allow efficient tree descent; later columns only filter within the entries already reached via earlier columns",
+    "explanation": "A multicolumn B-tree is sorted lexicographically, so an index scan can only constrain a prefix range efficiently. Without predicates on the leading (leftmost) columns, the index degenerates toward a full scan of all entries (partially mitigated by skip scan in recent versions, still slower than proper column order).",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 95,
+    "question": "How does READ COMMITTED differ from REPEATABLE READ regarding snapshot usage?",
+    "options": [
+      "READ COMMITTED takes a fresh snapshot per statement, so each statement sees rows committed before it began; REPEATABLE READ uses one snapshot for the entire transaction",
+      "READ COMMITTED takes one snapshot per transaction, while REPEATABLE READ refreshes its snapshot per statement",
+      "Both use per-statement snapshots and differ only in row lock acquisition strategy",
+      "Neither uses MVCC snapshots; both rely exclusively on row-level locking"
+    ],
+    "answer": "READ COMMITTED takes a fresh snapshot per statement, so each statement sees rows committed before it began; REPEATABLE READ uses one snapshot for the entire transaction",
+    "explanation": "Snapshot scope is the core difference: READ COMMITTED re-snapshots at each statement start, permitting non-repeatable reads, while REPEATABLE READ holds one snapshot, exposing repeatable reads but risking serialization failures on concurrent updates.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 96,
+    "question": "Under SERIALIZABLE isolation, what error can a transaction receive even when no deadlock or lock wait has occurred?",
+    "options": [
+      "A serialization failure raised by SSI when a read-write antidependency cycle among concurrent transactions is detected",
+      "A 'tuple concurrently updated' error caused by two UPDATEs racing on the same row",
+      "A lock timeout from lock_timeout because predicate locks expire after deadlock_timeout",
+      "A unique violation caused by a deferred constraint trigger firing twice"
+    ],
+    "answer": "A serialization failure raised by SSI when a read-write antidependency cycle among concurrent transactions is detected",
+    "explanation": "Serializable Snapshot Isolation tracks rw-antidependencies via predicate locking and aborts transactions whose commit would close a dangerous cycle, reporting 'could not serialize access'. Applications must retry such transactions.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 97,
+    "question": "How does pg_advisory_xact_lock differ from pg_advisory_lock?",
+    "options": [
+      "It releases automatically at transaction end (commit or rollback), while pg_advisory_lock is held until explicitly unlocked or the session ends",
+      "It acquires the lock only if free, returning false immediately instead of waiting",
+      "It accepts only 64-bit keys, while pg_advisory_lock accepts only 32-bit key pairs",
+      "It registers in pg_locks with a lock tag that conflicts with regular row locks"
+    ],
+    "answer": "It releases automatically at transaction end (commit or rollback), while pg_advisory_lock is held until explicitly unlocked or the session ends",
+    "explanation": "The xact variant ties the lock lifetime to the transaction, preventing leaks from forgotten unlocks, while the session variant persists until pg_advisory_unlock or disconnect. The non-blocking variant is pg_try_advisory_lock/pg_try_advisory_xact_lock, which return boolean.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 98,
+    "question": "What must the conflict target of INSERT ... ON CONFLICT DO UPDATE successfully infer?",
+    "options": [
+      "A unique or exclusion index whose columns and predicate cover the inserted row, identifying the arbiter index for conflict detection",
+      "A foreign key constraint on the same table guaranteeing a referential match",
+      "Any index on the table; the executor picks the cheapest candidate at runtime",
+      "A trigger-based upsert mechanism previously registered in pg_trigger"
+    ],
+    "answer": "A unique or exclusion index whose columns and predicate cover the inserted row, identifying the arbiter index for conflict detection",
+    "explanation": "ON CONFLICT requires inference of an arbiter — a unique or exclusion index matching the given columns (optionally with a WHERE clause matching a partial index). Without a resolvable arbiter, the statement fails with a uniqueness-inference error.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 99,
+    "question": "What precondition must hold before REFRESH MATERIALIZED VIEW CONCURRENTLY can be used on a materialized view?",
+    "options": [
+      "The materialized view must have a unique index on columns that uniquely identify every row",
+      "All underlying base tables must declare primary keys",
+      "The materialized view must have been created using WITH NO DATA",
+      "The refresh must execute inside a SERIALIZABLE transaction"
+    ],
+    "answer": "The materialized view must have a unique index on columns that uniquely identify every row",
+    "explanation": "CONCURRENTLY refresh computes a diff against the existing contents and applies per-row updates without blocking reads, which requires a unique index to map rows precisely. A plain REFRESH rebuilds the whole view under exclusive access and has no such requirement.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 100,
+    "question": "Why does PostgreSQL write a full page image to WAL on the first modification of a page after each checkpoint?",
+    "options": [
+      "To protect crash recovery against torn pages, where a partial page write on disk leaves the page inconsistent with its WAL record",
+      "To allow logical decoding to reconstruct row images without reading the heap",
+      "To warm the operating system page cache after checkpoint-driven I/O storms",
+      "To compress the WAL by replacing many per-tuple records with a single page delta"
+    ],
+    "answer": "To protect crash recovery against torn pages, where a partial page write on disk leaves the page inconsistent with its WAL record",
+    "explanation": "Because page sizes exceed typical disk sector sizes, a crash mid-write can leave a partially written page. Replay overwrites such pages wholesale from the recorded full-page image (fpw), restoring consistency before applying subsequent records.",
+    "difficulty": "Advanced"
+  }
+]
