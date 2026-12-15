@@ -1,0 +1,1302 @@
+[
+  {
+    "id": 1,
+    "question": "What is the primary function of the Global Interpreter Lock (GIL) in CPython?",
+    "options": [
+      "To compress Python bytecode files for faster loading",
+      "To prevent multiple threads from executing Python bytecodes simultaneously",
+      "To allocate memory for Python objects on the heap",
+      "To compile Python source code into machine code"
+    ],
+    "answer": "To prevent multiple threads from executing Python bytecodes simultaneously",
+    "explanation": "The GIL is a mutex that allows only one thread to execute Python bytecode at a time, protecting interpreter-internal state. This limits CPU-bound parallelism in multithreaded programs but does not block I/O-bound concurrency.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 2,
+    "question": "Which built-in Python data structure is immutable?",
+    "options": [
+      "list",
+      "dict",
+      "tuple",
+      "set"
+    ],
+    "answer": "tuple",
+    "explanation": "Tuples cannot be modified after creation, making them hashable and usable as dictionary keys. Lists, dicts, and sets are all mutable.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 3,
+    "question": "What does the `with open(\"data.txt\") as f:` construct guarantee?",
+    "options": [
+      "The file is automatically closed when the block exits, even if an exception occurs",
+      "The file is opened in append mode by default",
+      "The file contents are loaded into memory lazily",
+      "The file is locked against access by other processes"
+    ],
+    "answer": "The file is automatically closed when the block exits, even if an exception occurs",
+    "explanation": "The `with` statement uses a context manager whose `__exit__` method guarantees cleanup (closing the file) runs regardless of exceptions. This is the standard Pythonic idiom for resource management.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 4,
+    "question": "Which keyword converts a regular function into a generator function?",
+    "options": [
+      "return",
+      "lambda",
+      "async",
+      "yield"
+    ],
+    "answer": "yield",
+    "explanation": "A function containing `yield` returns a generator that produces values lazily, one at a time, preserving its state between calls. Generators are memory-efficient because values are computed on demand rather than stored in a list.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 5,
+    "question": "How are Python type hints (e.g., `def greet(name: str) -> str:`) enforced?",
+    "options": [
+      "The interpreter raises a TypeError if arguments have the wrong type at runtime",
+      "They are not enforced at runtime; tools like mypy check them statically",
+      "The bytecode compiler converts them into runtime assertions",
+      "They are enforced only when the function is called with keyword arguments"
+    ],
+    "answer": "They are not enforced at runtime; tools like mypy check them statically",
+    "explanation": "Type hints are metadata used by static analysis tools (mypy, pyright), IDEs, and documentation. CPython ignores them during execution, so a wrong type will not raise an error by itself.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 6,
+    "question": "Which methods does the `@dataclass` decorator automatically generate by default?",
+    "options": [
+      "__enter__, __exit__, and __iter__",
+      "__init__, __repr__, and __eq__",
+      "__call__, __len__, and __getitem__",
+      "__getattr__, __setattr__, and __del__"
+    ],
+    "answer": "__init__, __repr__, and __eq__",
+    "explanation": "Per PEP 557, @dataclass auto-generates __init__, __repr__, and __eq__ from the annotated class attributes. This eliminates boilerplate class definitions for data-holding structures.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 7,
+    "question": "Which type of workloads benefit most from Python's async/await (asyncio)?",
+    "options": [
+      "CPU-bound numerical computation",
+      "I/O-bound tasks such as network requests and file operations",
+      "Multithreaded image rendering",
+      "Compiled C extension execution"
+    ],
+    "answer": "I/O-bound tasks such as network requests and file operations",
+    "explanation": "asyncio provides cooperative multitasking on a single thread, where coroutines yield control at `await` points while waiting for I/O. CPU-bound work does not benefit because it cannot yield during computation.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 8,
+    "question": "What is the primary purpose of a decorator in Python?",
+    "options": [
+      "To compile a function into faster bytecode",
+      "To wrap a function and add behavior without modifying its core logic",
+      "To automatically generate documentation strings",
+      "To enforce static type checking on function parameters"
+    ],
+    "answer": "To wrap a function and add behavior without modifying its core logic",
+    "explanation": "A decorator is a higher-order function that takes a function and returns a wrapped version, enabling reusable cross-cutting concerns like logging, authentication, and retries. The decorated function keeps only its core logic.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 9,
+    "question": "Why is `@functools.wraps(func)` commonly applied to the wrapper inside a decorator?",
+    "options": [
+      "It speeds up the execution of the wrapped function",
+      "It preserves the original function's __name__ and __doc__ attributes",
+      "It makes the decorator accept positional and keyword arguments",
+      "It converts the wrapper into a generator"
+    ],
+    "answer": "It preserves the original function's __name__ and __doc__ attributes",
+    "explanation": "Without functools.wraps, the wrapper function's identity replaces the original's, so func.__name__ becomes \"wrapper\". functools.wraps copies metadata like __name__ and __doc__ from the original function.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 10,
+    "question": "What requirement must dictionary keys satisfy in Python?",
+    "options": [
+      "They must be numeric or string types only",
+      "They must be hashable (immutable in practice)",
+      "They must be declared before insertion using the keys() method",
+      "They must be unique across all dictionaries in the program"
+    ],
+    "answer": "They must be hashable (immutable in practice)",
+    "explanation": "Dictionaries are hash tables, so keys must be hashable — which is why tuples work as keys but lists do not. Values can be of any type, and keys must be unique within a single dictionary.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 11,
+    "question": "What is the difference between `list.append(x)` and `list.extend(iterable)`?",
+    "options": [
+      "append adds elements at the front; extend adds them at the end",
+      "append adds a single element as one item; extend adds each element of the iterable individually",
+      "append returns a new list; extend modifies the list in place",
+      "append works only on strings; extend works only on numbers"
+    ],
+    "answer": "append adds a single element as one item; extend adds each element of the iterable individually",
+    "explanation": "`append([1,2])` adds the whole list as a single nested element, while `extend([1,2])` adds 1 and 2 as separate elements. Both modify the list in place and return None.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 12,
+    "question": "What does a shallow copy (`copy.copy`) of a nested list do?",
+    "options": [
+      "Creates a fully independent duplicate including all nested objects",
+      "Creates a new top-level object but inserts references to the same nested objects",
+      "Creates only a reference to the original object with no new memory allocated",
+      "Raises a TypeError when the list contains mutable elements"
+    ],
+    "answer": "Creates a new top-level object but inserts references to the same nested objects",
+    "explanation": "A shallow copy duplicates only the outermost container; inner objects are shared between the original and the copy. Mutating a nested list through the copy affects the original — use `copy.deepcopy` for full independence.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 13,
+    "question": "What is the pitfall of a mutable default argument such as `def add(item, items=[])`?",
+    "options": [
+      "The default list is re-created on every call, causing memory leaks",
+      "The default list is evaluated once at function definition, so it persists across calls",
+      "Python raises a SyntaxError for mutable defaults",
+      "The default argument becomes read-only inside the function"
+    ],
+    "answer": "The default list is evaluated once at function definition, so it persists across calls",
+    "explanation": "Default arguments are evaluated a single time when `def` executes, so all calls share the same list object. Mutations made in one call are visible in later calls; the standard fix is to use `None` as the default and create a new list inside the function.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 14,
+    "question": "What happens when you concatenate two strings with `+` in Python?",
+    "options": [
+      "The first string is modified in place to include the second",
+      "A new string object is created because strings are immutable",
+      "Python appends the second string's characters into the first string's buffer",
+      "Both strings are converted into a list of characters"
+    ],
+    "answer": "A new string object is created because strings are immutable",
+    "explanation": "Strings in Python are immutable, so `+` always produces a brand-new string object rather than modifying the operands. Repeated concatenation in a loop is inefficient for this reason.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 15,
+    "question": "What is the difference between the `is` operator and the `==` operator?",
+    "options": [
+      "is compares values; == compares memory addresses",
+      "is checks object identity (same object in memory); == checks value equality",
+      "is works only on numbers; == works only on strings",
+      "There is no difference; they are interchangeable"
+    ],
+    "answer": "is checks object identity (same object in memory); == checks value equality",
+    "explanation": "`is` returns True only when both operands refer to the same object (same id), while `==` invokes `__eq__` to compare values. This is why `x is None` is the idiomatic singleton check.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 16,
+    "question": "What is the role of the `__init__` method in a Python class?",
+    "options": [
+      "It allocates memory for the new object",
+      "It initializes the instance's attributes after the object is created",
+      "It destroys the object when it is no longer referenced",
+      "It makes the class instance callable like a function"
+    ],
+    "answer": "It initializes the instance's attributes after the object is created",
+    "explanation": "`__init__` is the initializer called automatically after object creation to set up instance state. Memory allocation is handled by `__new__`, which runs before `__init__`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 17,
+    "question": "What does the expression `[x * 2 for x in range(3)]` evaluate to?",
+    "options": [
+      "[0, 2, 4]",
+      "[2, 4, 6]",
+      "range(0, 6)",
+      "[0, 1, 2, 2, 4, 6]"
+    ],
+    "answer": "[0, 2, 4]",
+    "explanation": "range(3) yields 0, 1, 2; multiplying each by 2 gives 0, 2, 4. A list comprehension builds the resulting list in a single readable expression.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 18,
+    "question": "What does the built-in `enumerate()` function provide when iterating a sequence?",
+    "options": [
+      "The elements sorted in ascending order",
+      "A count of duplicate elements in the sequence",
+      "An index and the corresponding element for each item",
+      "The memory address of each element"
+    ],
+    "answer": "An index and the corresponding element for each item",
+    "explanation": "`enumerate([\"a\", \"b\"])` yields (0, \"a\") and (1, \"b\"), removing the need for manual counter variables. An optional `start` argument changes the initial index.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 19,
+    "question": "What does the built-in `zip()` function do?",
+    "options": [
+      "Compresses a list into a smaller binary representation",
+      "Combines multiple iterables element-by-element into tuples",
+      "Serializes objects into a byte stream for storage",
+      "Merges two dictionaries into one"
+    ],
+    "answer": "Combines multiple iterables element-by-element into tuples",
+    "explanation": "`zip([1, 2], [\"a\", \"b\"])` yields (1, \"a\") and (2, \"b\"), pairing elements at matching positions. Iteration stops at the length of the shortest input iterable.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 20,
+    "question": "Which statement about Python sets is correct?",
+    "options": [
+      "Sets maintain insertion order and allow duplicates",
+      "Sets are unordered collections of unique, hashable elements",
+      "Sets are ordered collections that allow duplicates",
+      "Sets can contain lists and dictionaries as elements"
+    ],
+    "answer": "Sets are unordered collections of unique, hashable elements",
+    "explanation": "Sets automatically remove duplicates and support fast membership tests via hashing. Because they are unordered and their elements must be hashable, lists and dicts cannot be set members.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 21,
+    "question": "When does the `finally` block of a try/except/finally statement execute?",
+    "options": [
+      "Only when no exception is raised in the try block",
+      "Only when an exception is caught by the except block",
+      "Always, regardless of whether an exception occurred",
+      "Only when the exception is re-raised with the raise statement"
+    ],
+    "answer": "Always, regardless of whether an exception occurred",
+    "explanation": "The finally block runs whether the try block succeeds, an exception is caught, or an exception propagates. This makes it suitable for guaranteed cleanup logic such as releasing resources.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 22,
+    "question": "What happens when Pydantic validates data that violates a field constraint such as `Field(gt=0)`?",
+    "options": [
+      "The invalid value is silently coerced to the nearest valid value",
+      "A ValidationError is raised",
+      "The program prints a warning and continues execution",
+      "The field is set to its default value"
+    ],
+    "answer": "A ValidationError is raised",
+    "explanation": "Unlike plain dataclasses, Pydantic models (BaseModel) validate data at runtime, so invalid input raises a ValidationError. This makes Pydantic the standard for external input validation, notably in FastAPI.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 23,
+    "question": "What does the `@contextmanager` decorator from the `contextlib` module do?",
+    "options": [
+      "Turns a generator function into a context manager for use with the with statement",
+      "Automatically closes all open files in a program",
+      "Creates a new thread for executing the decorated function",
+      "Converts a regular function into an asynchronous coroutine"
+    ],
+    "answer": "Turns a generator function into a context manager for use with the with statement",
+    "explanation": "Code before `yield` runs at block entry (like __enter__), and code after `yield` runs at exit (like __exit__). This allows implementing context managers without writing a full class.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 24,
+    "question": "Which two dunder methods define the context manager protocol used by the `with` statement?",
+    "options": [
+      "__open__ and __close__",
+      "__start__ and __stop__",
+      "__enter__ and __exit__",
+      "__init__ and __del__"
+    ],
+    "answer": "__enter__ and __exit__",
+    "explanation": "The with statement calls __enter__ when entering the block and __exit__ when leaving it, passing any exception information to __exit__. This protocol guarantees cleanup even when exceptions occur.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 25,
+    "question": "What is the purpose of the `pass` statement in Python?",
+    "options": [
+      "It exits the current loop immediately",
+      "It raises a NotImplementedError at runtime",
+      "It skips the current loop iteration and continues with the next",
+      "It acts as a placeholder that does nothing where syntax requires a statement"
+    ],
+    "answer": "It acts as a placeholder that does nothing where syntax requires a statement",
+    "explanation": "Python requires at least one statement in blocks like function bodies or class definitions, so `pass` provides a syntactically valid no-op. Exiting a loop uses `break`; skipping an iteration uses `continue`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 26,
+    "question": "Which is the idiomatic way to test whether a variable x holds None?",
+    "options": [
+      "x == None",
+      "x is None",
+      "x.type() == NoneType",
+      "not x"
+    ],
+    "answer": "x is None",
+    "explanation": "None is a singleton object, so identity comparison with `is` is both faster and the accepted convention (per PEP 8). `not x` is incorrect because it is also True for 0, empty strings, and empty lists.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 27,
+    "question": "In a function definition, what do `*args` and `**kwargs` collect?",
+    "options": [
+      "*args collects keyword arguments into a dict; **kwargs collects positional arguments into a tuple",
+      "*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dict",
+      "*args collects a single list; **kwargs collects a single dictionary passed explicitly",
+      "Both collect only arguments with default values"
+    ],
+    "answer": "*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dict",
+    "explanation": "A parameter named *args receives surplus positional arguments as a tuple, and **kwargs receives surplus keyword arguments as a dict. The asterisks are what matter; the names args and kwargs are conventions.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 28,
+    "question": "What is a lambda function in Python?",
+    "options": [
+      "A function that can only be called asynchronously",
+      "An anonymous, single-expression function defined with the lambda keyword",
+      "A generator that yields values lazily",
+      "A class with a single automatically generated method"
+    ],
+    "answer": "An anonymous, single-expression function defined with the lambda keyword",
+    "explanation": "lambda creates an unnamed function restricted to a single expression, commonly used inline for sort keys and callbacks. For any nontrivial logic, a regular def function is preferred for readability.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 29,
+    "question": "During which type of operation does CPython release the GIL, allowing other threads to run?",
+    "options": [
+      "During pure Python arithmetic on integers",
+      "During blocking I/O operations such as network and file access",
+      "During list comprehension evaluation",
+      "During function calls between two pure Python functions"
+    ],
+    "answer": "During blocking I/O operations such as network and file access",
+    "explanation": "The GIL is released while a thread waits on I/O, letting other threads execute — which is why multithreading still helps I/O-bound work. Some C extensions like NumPy also release the GIL during heavy computation.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 30,
+    "question": "Which Python feature, introduced in version 3.10, enables structural pattern matching with the `case` keyword?",
+    "options": [
+      "if/elif branching",
+      "try/except handlers",
+      "match/case statements",
+      "switch/return blocks"
+    ],
+    "answer": "match/case statements",
+    "explanation": "PEP 634 introduced match/case in Python 3.10, supporting structural pattern matching against data shapes, not just values. It can destructure sequences, mappings, and class instances within patterns.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 31,
+    "question": "Why is `for i in range(1000000)` more memory-efficient than `for i in list(range(1000000))`?",
+    "options": [
+      "range stores its values in compressed binary form on disk",
+      "range computes values on demand and stores only start, stop, and step",
+      "range caches the sequence in RAM across all loops in the program",
+      "There is no difference; both build the full list in memory"
+    ],
+    "answer": "range computes values on demand and stores only start, stop, and step",
+    "explanation": "range is a lazy sequence object that generates each integer on demand, using constant memory regardless of length. Wrapping it in list() materializes all million integers into memory at once.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 32,
+    "question": "What does `d.get(key, default)` do when `key` is not present in dictionary `d`?",
+    "options": [
+      "Raises a KeyError exception",
+      "Inserts the key with the default value and returns it",
+      "Returns None always, ignoring the default argument",
+      "Returns the provided default value without modifying the dictionary"
+    ],
+    "answer": "Returns the provided default value without modifying the dictionary",
+    "explanation": "dict.get returns the default (or None if omitted) instead of raising KeyError like `d[key]` would. It is a read-only lookup, unlike `d.setdefault(key, default)`, which also inserts the key.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 33,
+    "question": "What is the difference between `sorted(my_list)` and `my_list.sort()`?",
+    "options": [
+      "sorted works only on numbers; sort works on any comparable elements",
+      "sorted returns a new sorted list; sort sorts the list in place and returns None",
+      "sorted sorts in place; sort returns a new list",
+      "There is no difference; both return a new list"
+    ],
+    "answer": "sorted returns a new sorted list; sort sorts the list in place and returns None",
+    "explanation": "`sorted()` is a built-in that accepts any iterable and produces a new list, leaving the original untouched. `list.sort()` modifies the list itself and returns None, a common source of bugs when its result is assigned.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 34,
+    "question": "What does the built-in function `isinstance(obj, MyClass)` do?",
+    "options": [
+      "Checks whether obj is exactly the class MyClass, excluding subclasses",
+      "Returns True if obj is an instance of MyClass or a subclass of it",
+      "Converts obj into an instance of MyClass",
+      "Compares the memory addresses of obj and MyClass"
+    ],
+    "answer": "Returns True if obj is an instance of MyClass or a subclass of it",
+    "explanation": "isinstance performs a type check that accounts for inheritance, so subclass instances pass. It also accepts a tuple of types, such as isinstance(x, (int, float)).",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 35,
+    "question": "What is an f-string in Python, as used in `f\"Hello, {name}\"`?",
+    "options": [
+      "A string that is automatically encrypted at runtime",
+      "A frozen string that cannot be concatenated with other strings",
+      "A fixed-length string optimized by the interpreter",
+      "A formatted string literal that evaluates expressions inside curly braces at runtime"
+    ],
+    "answer": "A formatted string literal that evaluates expressions inside curly braces at runtime",
+    "explanation": "Introduced in Python 3.6 (PEP 498), f-strings embed expressions in {} placeholders that are evaluated when the string is built. They are the modern, readable replacement for str.format and % formatting.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 36,
+    "question": "What is the primary purpose of the @functools.wraps decorator when defining custom decorators?",
+    "options": [
+      "It speeds up execution of the decorated function by caching bytecode",
+      "It preserves the wrapped function's metadata such as __name__, __doc__, and __module__",
+      "It automatically handles exceptions raised inside the decorated function",
+      "It converts the decorated function into a generator"
+    ],
+    "answer": "It preserves the wrapped function's metadata such as __name__, __doc__, and __module__",
+    "explanation": "Without @functools.wraps, the wrapper function overwrites the original function's metadata, so func.__name__ becomes 'wrapper'. Wraps copies __name__, __doc__, __module__, __qualname__, and __dict__ from the original function.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 37,
+    "question": "How is a decorator that accepts arguments (e.g., @retry(max_retries=5)) structurally different from a plain decorator?",
+    "options": [
+      "It must be defined as a class implementing __call__",
+      "It requires an extra nesting layer: the outer function takes the arguments and returns the actual decorator",
+      "It uses a special @decorator语法 syntax instead of nested functions",
+      "It cannot decorate async functions"
+    ],
+    "answer": "It requires an extra nesting layer: the outer function takes the arguments and returns the actual decorator",
+    "explanation": "retry(max_retries=5) is evaluated first: the outer function receives the arguments and returns the real decorator, which then wraps the function. This creates a three-level structure: argument layer, decorator layer, wrapper layer.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 38,
+    "question": "Under which condition does the Global Interpreter Lock (GIL) have minimal impact on Python threading performance?",
+    "options": [
+      "When threads are executing CPU-bound pure Python bytecode",
+      "When threads perform I/O-bound work, because the GIL is released during blocking I/O",
+      "When threads run concurrently in the multiprocessing module",
+      "When threads use mutable shared dictionaries without locks"
+    ],
+    "answer": "When threads perform I/O-bound work, because the GIL is released during blocking I/O",
+    "explanation": "The GIL serializes bytecode execution but is released during blocking I/O operations (network, disk), letting other threads run. CPU-bound work gains no benefit from threads under the GIL; multiprocessing bypasses it by using separate processes.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 39,
+    "question": "What is the core mechanism of the Global Interpreter Lock in CPython?",
+    "options": [
+      "A per-object read-write lock that guards each Python object",
+      "A mutex that allows only one thread to execute Python bytecode at a time within a process",
+      "A lock-free algorithm used to synchronize all coroutines",
+      "A compile-time check that forbids shared mutable state"
+    ],
+    "answer": "A mutex that allows only one thread to execute Python bytecode at a time within a process",
+    "explanation": "The GIL is a mutex protecting CPython's interpreter state, so only one thread executes bytecode at any instant. It simplifies memory management but prevents true parallel execution of threads for CPU-bound Python code.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 40,
+    "question": "Why is a generator preferable to returning a list when processing a very large dataset?",
+    "options": [
+      "Generators execute the entire computation in C for better speed",
+      "Generators yield values lazily one at a time, keeping only one item in memory at any moment",
+      "Generators automatically parallelize across all CPU cores",
+      "Generators store the full dataset but compress it in memory"
+    ],
+    "answer": "Generators yield values lazily one at a time, keeping only one item in memory at any moment",
+    "explanation": "A generator produces each value on demand via yield and retains only its execution frame, so memory usage is O(1) regardless of dataset size. A returned list materializes every element in memory at once.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 41,
+    "question": "Which pair of dunder methods must a class implement to act as a context manager for the with statement?",
+    "options": [
+      "__enter__ and __exit__",
+      "__open__ and __close__",
+      "__begin__ and __end__",
+      "__init__ and __del__"
+    ],
+    "answer": "__enter__ and __exit__",
+    "explanation": "The with statement calls __enter__ when entering the block and __exit__ when leaving it, even if an exception occurs. __exit__ receives exception details and its return value controls exception suppression.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 42,
+    "question": "How does @contextlib.contextmanager convert a generator into a context manager?",
+    "options": [
+      "It wraps a generator function so that code before yield runs at __enter__ and code after yield runs at __exit__",
+      "It converts the generator into a coroutine managed by the event loop",
+      "It caches generator output so the context can be re-entered multiple times",
+      "It replaces the generator's yield with a return statement"
+    ],
+    "answer": "It wraps a generator function so that code before yield runs at __enter__ and code after yield runs at __exit__",
+    "explanation": "@contextmanager wraps a one-shot generator: everything before yield executes on entry, the yielded value is bound via as, and everything after yield runs on exit. An exception thrown into the generator at the yield point enables cleanup handling.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 43,
+    "question": "Since Python 3.10, what is the modern equivalent of typing.Optional[str]?",
+    "options": [
+      "str && None",
+      "str | None",
+      "str or None",
+      "Nullable[str]"
+    ],
+    "answer": "str | None",
+    "explanation": "PEP 604 introduced the union type operator |, so str | None is equivalent to Optional[str] and Union[str, None]. This syntax works natively at runtime in annotations from Python 3.10 onward.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 44,
+    "question": "Starting with which Python version can you write list[int] directly in type annotations instead of typing.List[int]?",
+    "options": [
+      "Python 3.7",
+      "Python 3.8",
+      "Python 3.9",
+      "Python 3.11"
+    ],
+    "answer": "Python 3.9",
+    "explanation": "PEP 585 made built-in collection types (list, dict, tuple, set) usable as generic types in annotations from Python 3.9 onward, eliminating the need for typing.List. From 3.9 you write list[int]; from 3.10 the | union operator also applies.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 45,
+    "question": "What does typing.Protocol provide in Python's type system?",
+    "options": [
+      "Nominal inheritance requiring explicit subclassing of the protocol class",
+      "Structural subtyping, where compatibility is determined by matching method signatures rather than inheritance",
+      "Runtime enforcement of method contracts via metaclasses",
+      "Automatic serialization of objects for IPC"
+    ],
+    "answer": "Structural subtyping, where compatibility is determined by matching method signatures rather than inheritance",
+    "explanation": "Protocol implements static duck typing: any class is considered a subtype if it provides the required members with compatible signatures, regardless of inheritance. This lets type checkers accept unrelated classes that share the same shape.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 46,
+    "question": "By default, which methods does the @dataclass decorator automatically generate?",
+    "options": [
+      "__init__, __repr__, and __eq__",
+      "__init__, __iter__, and __next__",
+      "__init__, __len__, and __hash__",
+      "__init__, __enter__, and __exit__"
+    ],
+    "answer": "__init__, __repr__, and __eq__",
+    "explanation": "@dataclass (PEP 557) generates __init__, __repr__, and __eq__ from the declared fields. __hash__ is set to None by default (making instances unhashable) unless frozen=True and eq=True produce an __hash__.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 47,
+    "question": "What effect does passing order=True to the @dataclass decorator have?",
+    "options": [
+      "It sorts the class's fields alphabetically during __init__",
+      "It generates comparison methods __lt__, __le__, __gt__, and __ge__ based on field order",
+      "It makes the dataclass iterate over its fields in sorted order",
+      "It validates that field values are given in the correct sequence"
+    ],
+    "answer": "It generates comparison methods __lt__, __le__, __gt__, and __ge__ based on field order",
+    "explanation": "With order=True, dataclasses add rich comparison methods that compare instances field by field in declaration order. This makes instances sortable with sorted() and comparable with <, <=, >, >=.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 48,
+    "question": "What happens when you attempt to assign to a field of a dataclass created with frozen=True?",
+    "options": [
+      "The assignment silently succeeds but a warning is logged",
+      "The assignment creates a shallow copy of the instance",
+      "It raises dataclasses.FrozenInstanceError",
+      "It raises TypeError: object does not support item assignment"
+    ],
+    "answer": "It raises dataclasses.FrozenInstanceError",
+    "explanation": "frozen=True replaces __setattr__ and __delattr__ with implementations that raise FrozenInstanceError (a subclass of AttributeError) on any mutation. Frozen dataclasses with eq=True also gain a usable __hash__.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 49,
+    "question": "What exception does Pydantic raise when input data fails validation against a BaseModel?",
+    "options": [
+      "ValueError",
+      "TypeError",
+      "pydantic.ValidationError",
+      "AssertionError"
+    ],
+    "answer": "pydantic.ValidationError",
+    "explanation": "Pydantic validates data at model instantiation time and raises ValidationError containing a structured list of all failures. This differs from dataclasses, which perform no runtime validation, and is why FastAPI uses Pydantic for API input.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 50,
+    "question": "In Pydantic, what does age: int = Field(gt=0) enforce?",
+    "options": [
+      "The field is optional and defaults to zero if missing",
+      "The field must be an integer greater than 0, otherwise validation fails",
+      "The field accepts any numeric type but stores it as 0 if invalid",
+      "The field's value must be serialized before zero conversions"
+    ],
+    "answer": "The field must be an integer greater than 0, otherwise validation fails",
+    "explanation": "Field(gt=0) attaches a 'greater than' numeric constraint checked at runtime during model construction. A value of 0 or negative, or a non-integer type that cannot coerce, triggers a ValidationError.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 51,
+    "question": "In which Python version was structural pattern matching (match/case) introduced?",
+    "options": [
+      "Python 3.8",
+      "Python 3.9",
+      "Python 3.10",
+      "Python 3.12"
+    ],
+    "answer": "Python 3.10",
+    "explanation": "PEP 634 introduced match/case structural pattern matching in Python 3.10. It supports literal, capture, sequence, mapping, class, and OR patterns, with _ as the wildcard case.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 52,
+    "question": "What is the behavior of asyncio.gather(*awaitables) when awaited without return_exceptions=True?",
+    "options": [
+      "It runs awaitables sequentially and returns a list of results",
+      "It runs awaitables concurrently and returns results in argument order, raising the first exception that occurs",
+      "It runs awaitables concurrently and never raises, returning exceptions as result values",
+      "It schedules awaitables but returns immediately without waiting"
+    ],
+    "answer": "It runs awaitables concurrently and returns results in argument order, raising the first exception that occurs",
+    "explanation": "gather schedules all awaitables on the event loop concurrently and preserves the input order in the results list regardless of completion order. By default the first raised exception propagates; return_exceptions=True collects exceptions as values instead.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 53,
+    "question": "What happens at an await expression inside a coroutine?",
+    "options": [
+      "The coroutine blocks its thread with a busy-wait until the awaitable completes",
+      "The coroutine suspends and yields control back to the event loop, which may run other tasks",
+      "The coroutine spawns a new OS thread to execute the awaitable",
+      "The coroutine releases the GIL permanently until resumed"
+    ],
+    "answer": "The coroutine suspends and yields control back to the event loop, which may run other tasks",
+    "explanation": "await is a cooperative suspension point: the coroutine returns control to the event loop along with the awaited future. The event loop then schedules other ready tasks, which is why async achieves concurrency on a single thread.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 54,
+    "question": "When you call an async def function without awaiting it, what does the call return?",
+    "options": [
+      "The function's final result, computed synchronously",
+      "A coroutine object that must be awaited or scheduled on the event loop",
+      "A running Task already managed by asyncio",
+      "A Future that resolves without an event loop"
+    ],
+    "answer": "A coroutine object that must be awaited or scheduled on the event loop",
+    "explanation": "Calling an async def function executes nothing; it returns a coroutine object. The body only runs when the coroutine is awaited, wrapped in asyncio.run, or scheduled via create_task; failing to await it also triggers a RuntimeWarning.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 55,
+    "question": "What is the role of the asyncio event loop in a single-threaded async application?",
+    "options": [
+      "It creates and manages multiple OS threads for each coroutine",
+      "It schedules and interleaves the execution of coroutines, callbacks, and I/O completions on one thread",
+      "It compiles coroutines into machine code for parallel execution",
+      "It acquires the GIL on behalf of all running tasks"
+    ],
+    "answer": "It schedules and interleaves the execution of coroutines, callbacks, and I/O completions on one thread",
+    "explanation": "The event loop is the scheduler: it polls I/O readiness (via selectors), dispatches callbacks, and resumes suspended coroutines. Because everything runs on one thread, tasks must yield at await points to avoid blocking the loop.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 56,
+    "question": "What is the purpose of typing.TypeVar in generic function and class definitions?",
+    "options": [
+      "It declares a variable that can hold values of any type at runtime",
+      "It defines a placeholder type variable linking input and output types so they are inferred consistently",
+      "It converts a type into a concrete runtime object",
+      "It restricts a function to a single call signature"
+    ],
+    "answer": "It defines a placeholder type variable linking input and output types so they are inferred consistently",
+    "explanation": "T = TypeVar('T') lets you express relationships like def first(items: list[T]) -> T, where the return type matches the element type. Type checkers solve for T per call site; TypeVar bounds or constraints can limit the allowed types.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 57,
+    "question": "How does mypy treat type annotations during program execution?",
+    "options": [
+      "It checks annotations statically before runtime; annotations are not enforced when the code executes",
+      "It injects runtime validators that raise TypeError on mismatched arguments",
+      "It rewrites bytecode to dispatch calls based on declared types",
+      "It runs the program once to record actual types, then patches annotations"
+    ],
+    "answer": "It checks annotations statically before runtime; annotations are not enforced when the code executes",
+    "explanation": "mypy is a static analyzer: it reports type errors without executing the program. CPython ignores annotation semantics at runtime, which is why libraries like Pydantic exist to add runtime validation.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 58,
+    "question": "What is the well-known pitfall of defining a function with a mutable default argument, such as def f(items=[])?",
+    "options": [
+      "The default is evaluated at each call, causing a fresh list every time",
+      "The default object is created once at definition time and shared across all calls that use it",
+      "Python raises an error because lists cannot be default values",
+      "The list default is automatically deep-copied on each call"
+    ],
+    "answer": "The default object is created once at definition time and shared across all calls that use it",
+    "explanation": "Default arguments are evaluated once when the def statement executes, so mutations persist between calls that rely on the default. The idiom is to default to None and create a new list inside the function.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 59,
+    "question": "What is the effect of defining __slots__ on a class?",
+    "options": [
+      "It enables multiple inheritance from built-in types",
+      "It replaces the per-instance __dict__ with fixed storage, reducing memory and preventing creation of undeclared attributes",
+      "It preallocates a fixed number of thread-local storage slots",
+      "It makes all attributes private to the class namespace"
+    ],
+    "answer": "It replaces the per-instance __dict__ with fixed storage, reducing memory and preventing creation of undeclared attributes",
+    "explanation": "__slots__ declares a fixed set of instance attributes stored in slot descriptors instead of a dynamic dict. This lowers memory per instance (valuable for millions of objects) and raises AttributeError on assignment to undeclared names.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 60,
+    "question": "What does the expression `yield from iterable` do inside a generator?",
+    "options": [
+      "It converts the generator into a list comprehension",
+      "It delegates iteration to a subgenerator, forwarding yielded values and return values transparently",
+      "It yields the iterable object itself as a single value",
+      "It terminates the outer generator immediately after one value"
+    ],
+    "answer": "It delegates iteration to a subgenerator, forwarding yielded values and return values transparently",
+    "explanation": "`yield from` establishes a transparent channel to the subiterator: values, sent values, thrown exceptions, and the subgenerator's return value all pass through. It replaces the manual for-loop delegation pattern.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 61,
+    "question": "What does generator.send(value) do?",
+    "options": [
+      "It queues value to be returned by the generator's next yield",
+      "It resumes the generator so that the pending yield expression evaluates to value, then runs to the next yield",
+      "It serializes the generator state to another process",
+      "It closes the generator and discards its state"
+    ],
+    "answer": "It resumes the generator so that the pending yield expression evaluates to value, then runs to the next yield",
+    "explanation": "send() both resumes execution and injects a value that becomes the result of the currently suspended yield expression. The first call must be send(None) or next() because the generator has no pending yield yet.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 62,
+    "question": "What happens when a context manager's __exit__ method returns True?",
+    "options": [
+      "The with block re-executes from the beginning",
+      "Any exception raised inside the with block is suppressed and does not propagate",
+      "The exception propagates but __exit__ is called again with True",
+      "Python logs the exception and exits the process"
+    ],
+    "answer": "Any exception raised inside the with block is suppressed and does not propagate",
+    "explanation": "If __exit__ returns a truthy value, the with statement treats the exception as handled and continues execution after the block. Returning falsy (the default) lets the exception propagate after __exit__ completes.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 63,
+    "question": "What does the @functools.lru_cache decorator do when applied to a function?",
+    "options": [
+      "It caches results keyed by call arguments, memoizing repeated calls up to maxsize entries",
+      "It limits the function to a fixed number of concurrent executions",
+      "It stores the function's bytecode for faster recompilation",
+      "It automatically retries the function on failure with backoff"
+    ],
+    "answer": "It caches results keyed by call arguments, memoizing repeated calls up to maxsize entries",
+    "explanation": "lru_cache wraps the function with a least-recently-used cache: repeated calls with the same arguments return the stored result without recomputation. Arguments must be hashable, since they form the cache keys.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 64,
+    "question": "What is free-threaded Python 3.13 in relation to the GIL?",
+    "options": [
+      "A build where the GIL is replaced by per-object locks making bytecode fully atomic",
+      "An optional build configuration that can run without the GIL, enabling true parallel thread execution",
+      "A mode where coroutines replace threads entirely",
+      "A subprocess pool that emulates threading without the GIL"
+    ],
+    "answer": "An optional build configuration that can run without the GIL, enabling true parallel thread execution",
+    "explanation": "PEP 703 delivered an experimental free-threaded build of CPython 3.13 where the GIL can be disabled, allowing threads to execute bytecode in parallel. It is opt-in and separate from the default GIL-enabled build.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 65,
+    "question": "In a dataclass, why should a mutable default like a list be specified via field(default_factory=list) instead of = []?",
+    "options": [
+      "default_factory serializes the field to JSON",
+      "It calls the factory per instance, so each object gets its own new list rather than sharing one default",
+      "It makes the field required during construction",
+      "It registers the field with the class-level __slots__"
+    ],
+    "answer": "It calls the factory per instance, so each object gets its own new list rather than sharing one default",
+    "explanation": "default_factory invokes the supplied callable for every new instance, avoiding the shared-mutable-default trap. A literal [] default would be evaluated once and shared across all instances, exactly like the function default argument pitfall.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 66,
+    "question": "Which dunder methods must an async context manager implement to support `async with`?",
+    "options": [
+      "__enter__ and __exit__",
+      "__aenter__ and __aexit__",
+      "__await__ and __aiter__",
+      "__ainit__ and __adel__"
+    ],
+    "answer": "__aenter__ and __aexit__",
+    "explanation": "PEP 492 defines asynchronous context managers via __aenter__ and __aexit__, both of which are awaitable. Alternatively, contextlib.asynccontextmanager wraps an async generator to produce one.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 67,
+    "question": "What does the walrus operator (:=), introduced in Python 3.8, do?",
+    "options": [
+      "It declares a variable with block scope inside comprehensions only",
+      "It performs an assignment expression, assigning and returning a value within a larger expression",
+      "It creates an immutable reference that cannot be reassigned",
+      "It performs in-place mutation of an existing variable"
+    ],
+    "answer": "It performs an assignment expression, assigning and returning a value within a larger expression",
+    "explanation": "PEP 572's := assigns a value to a variable as part of an expression, useful in while loops and comprehensions to avoid duplicate computation, e.g., while (chunk := f.read(8192)):. It cannot replace the plain = statement syntax.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 68,
+    "question": "Which dunder methods constitute the iterator protocol?",
+    "options": [
+      "__getitem__ and __len__",
+      "__iter__ and __next__",
+      "__enter__ and __next__",
+      "__call__ and __next__"
+    ],
+    "answer": "__iter__ and __next__",
+    "explanation": "An iterator defines __next__ to produce successive values and __iter__ to return itself, making it usable with for loops and next(). An iterable only needs __iter__ returning an iterator.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 69,
+    "question": "What is typing.TypedDict used for?",
+    "options": [
+      "It creates a class whose instances behave like tuples with named fields",
+      "It annotates dictionaries with specific per-key value types while remaining a plain dict at runtime",
+      "It enforces key immutability at runtime",
+      "It converts a dictionary into a dataclass automatically"
+    ],
+    "answer": "It annotates dictionaries with specific per-key value types while remaining a plain dict at runtime",
+    "explanation": "TypedDict lets type checkers verify that a dict has required keys with declared types (e.g., Movie: title: str, year: int) without changing runtime behavior. Unlike Pydantic models, it provides no runtime validation.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 70,
+    "question": "What does the typing.Literal type express?",
+    "options": [
+      "That a parameter accepts any string but must be documented literally",
+      "That a value must be one of a fixed set of specific literal values, such as Literal['GET', 'POST']",
+      "That a value is a string constant interned at compile time",
+      "That a type alias may only reference concrete classes"
+    ],
+    "answer": "That a value must be one of a fixed set of specific literal values, such as Literal['GET', 'POST']",
+    "explanation": "Literal['GET', 'POST'] restricts a value to exactly those strings, and type checkers flag any other value. It is commonly used for flags, modes, and discriminated union tags.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 71,
+    "question": "What is the primary purpose of applying functools.wraps to the wrapper function inside a custom decorator?",
+    "options": [
+      "It memoizes the wrapped function's results to avoid recomputation",
+      "It copies __name__, __doc__, and other metadata from the wrapped function onto the wrapper",
+      "It guarantees the wrapper executes in a separate thread",
+      "It converts the wrapper into an async coroutine"
+    ],
+    "answer": "It copies __name__, __doc__, and other metadata from the wrapped function onto the wrapper",
+    "explanation": "Without functools.wraps, the decorated function loses its identity (func.__name__ becomes 'wrapper'), breaking introspection, debugging, and documentation tooling.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 72,
+    "question": "How does a decorator that accepts arguments (e.g., @retry(max_retries=5)) differ structurally from a plain decorator?",
+    "options": [
+      "It must be implemented as a class, since plain functions cannot take decorator arguments",
+      "It requires an additional outer function layer that receives the arguments and returns the actual decorator",
+      "It applies the arguments at call time of the decorated function rather than decoration time",
+      "It requires registration via functools.singledispatch"
+    ],
+    "answer": "It requires an additional outer function layer that receives the arguments and returns the actual decorator",
+    "explanation": "retry(max_retries=5) is evaluated first and must return a decorator, which then wraps the function — hence the extra nesting layer. Arguments are bound at decoration time, not call time.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 73,
+    "question": "Which pattern is recommended for a decorator that must maintain state across calls, such as counting invocations?",
+    "options": [
+      "Persist the count in a module-level global variable",
+      "Define a class implementing __call__ and apply instances of it as decorators",
+      "Store state on the function using functools.lru_cache",
+      "Declare nonlocal variables inside the decorated function body"
+    ],
+    "answer": "Define a class implementing __call__ and apply instances of it as decorators",
+    "explanation": "A class with __call__ encapsulates decorator state in instance attributes, avoiding global mutable state and keeping the decorated function free of bookkeeping logic.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 74,
+    "question": "When using @contextlib.contextmanager on a generator function, how does the generator body map to the context manager protocol?",
+    "options": [
+      "The entire generator executes during __enter__ and its return value is bound by as",
+      "Code before yield runs in __enter__, the yielded value is bound by as, and code after yield runs in __exit__",
+      "Code before yield runs in __exit__ and code after yield runs in __enter__",
+      "The generator must yield exactly twice: once for enter and once for exit"
+    ],
+    "answer": "Code before yield runs in __enter__, the yielded value is bound by as, and code after yield runs in __exit__",
+    "explanation": "contextmanager wraps the generator so that __enter__ advances to the yield and __exit__ resumes (or throws into) it after the yield, running the cleanup section.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 75,
+    "question": "What is the effect of a context manager's __exit__ method returning True while an exception is active in the with block?",
+    "options": [
+      "The with block is re-executed from __enter__",
+      "The exception propagates after cleanup code runs",
+      "The exception is suppressed and execution continues after the with block",
+      "The exception is logged and re-raised as a warning"
+    ],
+    "answer": "The exception is suppressed and execution continues after the with block",
+    "explanation": "A truthy return value from __exit__ signals that the exception was handled, so the interpreter discards it. contextlib.suppress implements exactly this behavior.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 76,
+    "question": "In a paused generator, what does the argument passed to generator.send(x) become?",
+    "options": [
+      "It overwrites the generator's original argument",
+      "It is the result of the currently suspended yield expression",
+      "It is enqueued for the next yield statement to output",
+      "It raises GeneratorExit inside the generator"
+    ],
+    "answer": "It is the result of the currently suspended yield expression",
+    "explanation": "send(x) resumes execution with the yield expression evaluating to x, enabling coroutine-style bidirectional communication. The first send must be None because the generator is not yet paused at a yield.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 77,
+    "question": "In a generator, how does a bare return value propagate to the delegating generator using yield from?",
+    "options": [
+      "The return value is silently discarded",
+      "It becomes the value that the yield from expression evaluates to",
+      "It is raised as GeneratorExit in the delegating generator",
+      "It is automatically appended to the delegating generator's output stream"
+    ],
+    "answer": "It becomes the value that the yield from expression evaluates to",
+    "explanation": "The subgenerator's return value is carried on its StopIteration exception; yield from catches it, and the delegation expression evaluates to that value.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 78,
+    "question": "What distinguishes calling a generator function from calling a regular function?",
+    "options": [
+      "It executes eagerly and buffers all results in an internal list",
+      "Calling it returns a generator object without executing any of the function body",
+      "It validates parameters only when the first value is consumed",
+      "It executes in a dedicated greenlet thread managed by the interpreter"
+    ],
+    "answer": "Calling it returns a generator object without executing any of the function body",
+    "explanation": "Parameter binding occurs at call time, but the body (including validation logic inside it) does not run until the first next() — a common source of 'lazy validation' bugs.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 79,
+    "question": "How does asyncio achieve concurrency for I/O-bound workloads?",
+    "options": [
+      "By dispatching coroutines to an OS thread pool with preemptive scheduling",
+      "Via cooperative multitasking: coroutines run on a single thread and yield control at await points",
+      "By forking one OS process per coroutine",
+      "By using kernel-level green threads scheduled by the operating system"
+    ],
+    "answer": "Via cooperative multitasking: coroutines run on a single thread and yield control at await points",
+    "explanation": "A single-threaded event loop interleaves thousands of tasks that explicitly suspend at await, making asyncio ideal for I/O-bound work but unsuitable for CPU parallelism.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 80,
+    "question": "What is the key behavioral contract of asyncio.gather(*aws) with default arguments?",
+    "options": [
+      "It awaits the awaitables strictly sequentially, in argument order",
+      "It returns results in argument order and propagates the first raised exception",
+      "It returns results in completion order and discards exceptions",
+      "It returns results in completion order and collects exceptions into the result list"
+    ],
+    "answer": "It returns results in argument order and propagates the first raised exception",
+    "explanation": "gather preserves the input order of the results list regardless of completion order; with return_exceptions=False (the default), the first exception is re-raised to the caller.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 81,
+    "question": "What happens when asyncio.Task.cancel() is invoked on a task currently suspended at an await point?",
+    "options": [
+      "The task is terminated immediately at the OS thread level",
+      "CancelledError is raised inside the coroutine at the current await point",
+      "The coroutine is allowed to run to completion before stopping",
+      "Cancellation is deferred until the event loop shuts down"
+    ],
+    "answer": "CancelledError is raised inside the coroutine at the current await point",
+    "explanation": "Cancellation is cooperative: the exception is thrown into the coroutine at its suspension point, allowing finally blocks and cleanup code to run before the task ends.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 82,
+    "question": "Why can multithreading still improve throughput for I/O-bound CPython programs despite the GIL?",
+    "options": [
+      "The OS forcibly strips the GIL from threads blocked in the kernel",
+      "The interpreter explicitly releases the GIL around blocking I/O syscalls, letting other threads run",
+      "Thread priority is automatically elevated while performing I/O",
+      "I/O operations are routed to a lock-free channel that bypasses the interpreter"
+    ],
+    "answer": "The interpreter explicitly releases the GIL around blocking I/O syscalls, letting other threads run",
+    "explanation": "The GIL is voluntarily released during blocking operations (and by extensions like NumPy), so other threads execute Python bytecode while one thread waits on I/O.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 83,
+    "question": "Why does a CPU-bound workload typically fail to scale across cores using threads in standard CPython?",
+    "options": [
+      "Python threads cannot share memory within a process",
+      "The GIL permits only one thread to execute Python bytecode at any given moment",
+      "The OS scheduler deliberately starves threads that hold the GIL",
+      "CPU-bound work bypasses the interpreter and therefore cannot be parallelized"
+    ],
+    "answer": "The GIL permits only one thread to execute Python bytecode at any given moment",
+    "explanation": "Because bytecode execution is serialized, threads add contention rather than parallelism for pure-Python CPU work; multiprocessing or native extensions that release the GIL are the standard workarounds.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 84,
+    "question": "What does the free-threaded CPython build introduced experimentally in Python 3.13 (PEP 703) provide?",
+    "options": [
+      "A build with the GIL removed, enabling true parallel execution of threads",
+      "A bytecode compiler that eliminates lock overhead ahead of time",
+      "Automatic migration of threading code to asyncio coroutines",
+      "An interpreter mode where each module runs in an isolated process"
+    ],
+    "answer": "A build with the GIL removed, enabling true parallel execution of threads",
+    "explanation": "The free-threaded build (python3.13t) replaces GIL-based mutual exclusion with fine-grained locking and biased reference counting, allowing threads to run Python code in parallel on multiple cores.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 85,
+    "question": "What capability does typing.Protocol (PEP 544) provide?",
+    "options": [
+      "Runtime-enforced nominal interfaces that require explicit inheritance",
+      "Structural subtyping: any class with the required members satisfies the protocol without inheriting from it",
+      "Automatic conversion of duck-typed objects into registered concrete classes",
+      "Declarative variance rules for generic container types"
+    ],
+    "answer": "Structural subtyping: any class with the required members satisfies the protocol without inheriting from it",
+    "explanation": "Protocols formalize duck typing for static checkers: compatibility is determined by the presence of matching members rather than an inheritance relationship.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 86,
+    "question": "What does a TypeVar used in a generic function signature guarantee to a static type checker?",
+    "options": [
+      "It performs runtime type coercion of the arguments",
+      "It binds multiple occurrences in the signature to a single concrete type, preserving parameter/return relationships",
+      "It enables function overloading via functools.singledispatch",
+      "It marks the annotated type as optional at runtime"
+    ],
+    "answer": "It binds multiple occurrences in the signature to a single concrete type, preserving parameter/return relationships",
+    "explanation": "A TypeVar such as T in def f(x: T) -> T tells mypy that the return type is the same type as the argument, which plain Any would lose.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 87,
+    "question": "Which typing construct correctly types a decorator that must preserve the wrapped function's arbitrary parameter and return types?",
+    "options": [
+      "Callable[..., Any] with an ellipsis parameter list",
+      "ParamSpec (PEP 612) combined with a TypeVar for the return type",
+      "A Protocol declaring a __call__ method with *args",
+      "TypeVarTuple together with Unpack"
+    ],
+    "answer": "ParamSpec (PEP 612) combined with a TypeVar for the return type",
+    "explanation": "ParamSpec (P) captures the full parameter specification so Callable[P, R] propagates exact signature information through decorators, which Callable[..., Any] cannot.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 88,
+    "question": "What is the interpreter's runtime treatment of function parameter and return annotations (PEP 484)?",
+    "options": [
+      "Mismatched argument types raise TypeError at call time",
+      "Annotations are stored in __annotations__ but not enforced by the interpreter",
+      "Annotations are compiled into bytecode assertions that fail fast",
+      "Annotations are evaluated and revalidated on every function call"
+    ],
+    "answer": "Annotations are stored in __annotations__ but not enforced by the interpreter",
+    "explanation": "Type hints exist for static analysis (mypy/pyright), IDEs, and documentation; enforcement requires external tools or runtime validators like Pydantic.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 89,
+    "question": "Which methods does @dataclass generate by default (no arguments to the decorator)?",
+    "options": [
+      "__init__, __repr__, and __eq__",
+      "__init__, __hash__, and __lt__",
+      "__init__, __call__, and __eq__",
+      "__init__, __setattr__, and __delattr__"
+    ],
+    "answer": "__init__, __repr__, and __eq__",
+    "explanation": "Per PEP 557, the defaults generate __init__, __repr__, and __eq__; __hash__ and ordering methods (__lt__, etc. via order=True) require explicit opt-in.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 90,
+    "question": "Why must mutable field defaults in dataclasses be declared with field(default_factory=list)?",
+    "options": [
+      "Because dataclasses deep-copy literal defaults on every instantiation",
+      "Because a literal mutable default would be shared across all instances, mirroring the mutable default argument hazard",
+      "Because list literals are disallowed in class bodies by the compiler",
+      "Because default_factory enables runtime type checking of the default value"
+    ],
+    "answer": "Because a literal mutable default would be shared across all instances, mirroring the mutable default argument hazard",
+    "explanation": "A bare list default would be evaluated once and referenced by every instance; default_factory invokes a fresh constructor per instance to avoid shared-state bugs.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 91,
+    "question": "What is the runtime effect of declaring @dataclass(frozen=True)?",
+    "options": [
+      "The class cannot be subclassed further",
+      "Assigning to an instance attribute after creation raises FrozenInstanceError",
+      "Instances are deep-copied on every attribute read",
+      "All fields are converted into read-only properties"
+    ],
+    "answer": "Assigning to an instance attribute after creation raises FrozenInstanceError",
+    "explanation": "frozen=True blocks mutation via the generated __setattr__/__delattr__ (raising dataclasses.FrozenInstanceError, an AttributeError subclass) and additionally enables __hash__ generation when eq=True.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 92,
+    "question": "What is the default __hash__ behavior of a dataclass created with eq=True (the default) but without frozen=True?",
+    "options": [
+      "A hash is generated from all field values",
+      "__hash__ is set to None, making instances unhashable",
+      "Instances inherit the identity-based __hash__ from object",
+      "The hash is computed from the first declared field only"
+    ],
+    "answer": "__hash__ is set to None, making instances unhashable",
+    "explanation": "Since a mutable object whose __eq__ compares field values cannot be safely hashed, the dataclass machinery explicitly sets __hash__ to None unless frozen=True or unsafe_hash is specified.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 93,
+    "question": "What fundamentally distinguishes a Pydantic BaseModel from a standard dataclass?",
+    "options": [
+      "Pydantic validates and coerces field data at instantiation time, raising ValidationError on invalid input",
+      "Pydantic generates Cython-optimized __init__ methods for speed",
+      "Pydantic fields cannot declare default values",
+      "Pydantic validates schemas only at class definition time, not at instantiation"
+    ],
+    "answer": "Pydantic validates and coerces field data at instantiation time, raising ValidationError on invalid input",
+    "explanation": "Dataclasses only generate structure and rely on static checking, whereas Pydantic enforces constraints (e.g., Field(gt=0)) at runtime — the reason FastAPI adopts it for input validation.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 94,
+    "question": "What is the classic mutable default argument pitfall in Python?",
+    "options": [
+      "Default values are re-evaluated on every call, causing performance overhead",
+      "A mutable default is evaluated once at function definition and shared across all calls using the default",
+      "Mutable defaults are automatically deep-copied for each call",
+      "Mutable defaults raise SyntaxError at compile time"
+    ],
+    "answer": "A mutable default is evaluated once at function definition and shared across all calls using the default",
+    "explanation": "Default expressions bind to the function object at def time, so mutations to the default persist across calls — the standard fix is None sentinel plus in-body initialization.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 95,
+    "question": "What is the primary memory benefit of declaring __slots__ on a class?",
+    "options": [
+      "It encrypts attribute names for namespace safety",
+      "It replaces the per-instance __dict__ with fixed descriptors, substantially reducing per-instance memory",
+      "It stores attributes directly in CPU cache lines",
+      "It moves attribute storage to class-level shared memory"
+    ],
+    "answer": "It replaces the per-instance __dict__ with fixed descriptors, substantially reducing per-instance memory",
+    "explanation": "__slots__ preallocates storage for a fixed attribute set, eliminating the dynamic dict (and its hash table overhead) per instance, at the cost of disallowing arbitrary new attributes.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 96,
+    "question": "In CPython attribute lookup, how do data descriptors differ from non-data descriptors?",
+    "options": [
+      "Data descriptors (defining __set__ or __delete__) take precedence over instance __dict__; non-data descriptors are shadowed by it",
+      "Non-data descriptors take precedence over the instance __dict__, while data descriptors do not",
+      "The instance __dict__ always takes precedence over all descriptor types",
+      "Descriptors are consulted only through the __getattr__ fallback path"
+    ],
+    "answer": "Data descriptors (defining __set__ or __delete__) take precedence over instance __dict__; non-data descriptors are shadowed by it",
+    "explanation": "Lookup order is: data descriptor, instance __dict__, then non-data descriptor/class attribute. This is why instances can override plain methods but not properties.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 97,
+    "question": "What is the role of CPython's gc module given that CPython's primary reclamation mechanism is reference counting?",
+    "options": [
+      "It replaces reference counting with mark-and-sweep collection for all allocations",
+      "It detects and reclaims unreachable objects trapped in reference cycles, which reference counting alone cannot free",
+      "It defragments the heap to counteract memory fragmentation",
+      "It manages operating system page tables on behalf of the object allocator"
+    ],
+    "answer": "It detects and reclaims unreachable objects trapped in reference cycles, which reference counting alone cannot free",
+    "explanation": "Reference counts never drop to zero for circular structures, so the generational cycle collector traverses container objects to identify and destroy isolated cycles.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 98,
+    "question": "What is a metaclass in Python?",
+    "options": [
+      "It is the type of a class, controlling class creation through its __new__ and __init__",
+      "It intercepts instance creation in place of the class's __init__ method",
+      "It is a reserved class used exclusively to build abstract base classes",
+      "It defines operator overloading behavior for the class's instances"
+    ],
+    "answer": "It is the type of a class, controlling class creation through its __new__ and __init__",
+    "explanation": "Classes are themselves objects whose type is a metaclass (default: type); by customizing it (e.g., ABCMeta), frameworks hook into the moment a class body is executed and the class object is constructed.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 99,
+    "question": "What does defining __init_subclass__ on a base class provide relative to writing a custom metaclass?",
+    "options": [
+      "A hook that runs whenever a subclass is defined, avoiding metaclass boilerplate",
+      "A replacement for __new__ during instance construction",
+      "A method invoked each time instances of subclasses are created",
+      "A decorator-based alternative that requires ABCMeta to function"
+    ],
+    "answer": "A hook that runs whenever a subclass is defined, avoiding metaclass boilerplate",
+    "explanation": "__init_subclass__ is an implicit classmethod called at subclass creation with the namespace and keyword arguments, covering most metaclass use cases without a custom metaclass (and without metaclass conflicts).",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 100,
+    "question": "Which algorithm does CPython use to compute a class's method resolution order (MRO)?",
+    "options": [
+      "Depth-first traversal with left-to-right base ordering",
+      "C3 linearization, which preserves local precedence order and is monotonic",
+      "Breadth-first traversal across the inheritance graph",
+      "Topological sorting of bases by their definition order"
+    ],
+    "answer": "C3 linearization, which preserves local precedence order and is monotonic",
+    "explanation": "C3 merges the linearizations of the bases with the base list itself, producing a consistent MRO (visible via cls.__mro__) in which a class never precedes its own bases.",
+    "difficulty": "Advanced"
+  }
+]
