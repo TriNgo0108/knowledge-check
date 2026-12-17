@@ -1,0 +1,1289 @@
+[
+  {
+    "id": 1,
+    "question": "Which SQL clause is used to filter individual rows before any grouping occurs?",
+    "options": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "GROUP BY"
+    ],
+    "answer": "WHERE",
+    "explanation": "WHERE filters rows individually before GROUP BY is applied. HAVING filters grouped results only after aggregation has occurred.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 2,
+    "question": "Why is 'SELECT *' generally discouraged in production queries?",
+    "options": [
+      "It cannot be used with WHERE clauses",
+      "It retrieves unnecessary columns, increasing I/O and processing overhead",
+      "It automatically disables all indexes on the table",
+      "It requires elevated database privileges"
+    ],
+    "answer": "It retrieves unnecessary columns, increasing I/O and processing overhead",
+    "explanation": "SELECT * loads every column, including ones the application never uses, which increases disk I/O and network transfer. Selecting only required columns minimizes processing and can enable covering index usage.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 3,
+    "question": "Which keyword removes duplicate rows from a query result set?",
+    "options": [
+      "UNIQUE",
+      "DISTINCT",
+      "DEDUPE",
+      "SINGLE"
+    ],
+    "answer": "DISTINCT",
+    "explanation": "DISTINCT is placed directly after SELECT to return only unique combinations of the selected columns. UNIQUE is a constraint keyword, not a result-filtering keyword.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 4,
+    "question": "Which aggregate function returns the number of rows in a result set?",
+    "options": [
+      "SUM()",
+      "AVG()",
+      "COUNT()",
+      "TOTAL()"
+    ],
+    "answer": "COUNT()",
+    "explanation": "COUNT() counts rows (or non-NULL values of a column) in a group or result set. SUM() and AVG() compute numeric totals and means, not row counts.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 5,
+    "question": "Which clause should be used to filter results based on an aggregate value such as COUNT(*) > 5?",
+    "options": [
+      "WHERE",
+      "HAVING",
+      "FILTER",
+      "ORDER BY"
+    ],
+    "answer": "HAVING",
+    "explanation": "Aggregates are not available when WHERE runs, because WHERE executes before grouping. HAVING is applied after GROUP BY and can reference aggregate functions.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 6,
+    "question": "Which type of JOIN returns only the rows where the join condition matches in both tables?",
+    "options": [
+      "INNER JOIN",
+      "LEFT JOIN",
+      "FULL OUTER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": "INNER JOIN",
+    "explanation": "INNER JOIN returns only rows with matching keys in both tables. LEFT JOIN keeps unmatched left rows, FULL OUTER JOIN keeps unmatched rows from both sides, and CROSS JOIN produces a Cartesian product.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 7,
+    "question": "What does a LEFT JOIN return for rows in the left table that have no match in the right table?",
+    "options": [
+      "The rows are excluded from the result",
+      "The rows appear with NULL values for the right table's columns",
+      "The rows appear with zero values for the right table's columns",
+      "The query raises an error"
+    ],
+    "answer": "The rows appear with NULL values for the right table's columns",
+    "explanation": "A LEFT JOIN preserves every row from the left table. When no match exists in the right table, the right-side columns are filled with NULL.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 8,
+    "question": "What is the defining property of a primary key?",
+    "options": [
+      "It must be an auto-incrementing integer",
+      "It uniquely identifies each row and cannot contain NULL values",
+      "It can contain duplicate values across rows",
+      "It must reference another table's column"
+    ],
+    "answer": "It uniquely identifies each row and cannot contain NULL values",
+    "explanation": "A primary key enforces both uniqueness and non-nullability, providing a reliable row identifier. It does not have to be an integer or auto-incrementing, and referencing another table is the role of a foreign key.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 9,
+    "question": "What is the purpose of a foreign key constraint?",
+    "options": [
+      "To encrypt a column's values",
+      "To ensure a column's values match values in a referenced table's key",
+      "To speed up full table scans",
+      "To allow NULL values in a primary key column"
+    ],
+    "answer": "To ensure a column's values match values in a referenced table's key",
+    "explanation": "A foreign key enforces referential integrity by requiring its values to exist in the referenced table's primary or unique key. Encryption and scan speed are unrelated to this constraint.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 10,
+    "question": "What is a database index?",
+    "options": [
+      "A backup copy of the entire table",
+      "A separate data structure that speeds up row lookups on specific columns",
+      "A constraint that prevents duplicate rows",
+      "A view stored permanently on disk"
+    ],
+    "answer": "A separate data structure that speeds up row lookups on specific columns",
+    "explanation": "An index is an auxiliary structure, typically a B-tree, that lets the engine find rows matching a value without scanning the whole table. It does not duplicate table data as a backup, and uniqueness is a property only of unique indexes.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 11,
+    "question": "What is the main downside of over-indexing a table?",
+    "options": [
+      "SELECT queries become slower",
+      "INSERT, UPDATE, and DELETE operations slow down because indexes must be maintained",
+      "The database automatically drops the table's primary key",
+      "Joins can no longer use the indexed columns"
+    ],
+    "answer": "INSERT, UPDATE, and DELETE operations slow down because indexes must be maintained",
+    "explanation": "Every data modification must also update each index on the table, adding write overhead and storage cost. Indexes generally help reads, not hurt them.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 12,
+    "question": "What is a covering index?",
+    "options": [
+      "An index that spans every table in the schema",
+      "An index that includes all columns a query needs, so the table itself need not be accessed",
+      "An index automatically created on every foreign key",
+      "An index that encrypts the underlying data"
+    ],
+    "answer": "An index that includes all columns a query needs, so the table itself need not be accessed",
+    "explanation": "A covering index contains every column referenced by a query, allowing the engine to answer it entirely from the index. This avoids extra lookups back to the base table and significantly improves performance for heavy read queries.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 13,
+    "question": "What is a composite index?",
+    "options": [
+      "An index on two or more columns of a table",
+      "An index built by combining indexes from multiple tables",
+      "An index that stores data in compressed form only",
+      "An index created automatically on every primary key"
+    ],
+    "answer": "An index on two or more columns of a table",
+    "explanation": "A composite (multi-column) index indexes several columns together, such as CREATE INDEX idx ON t (col1, col2). It benefits queries that filter on those columns together, following the leftmost-column ordering.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 14,
+    "question": "What does the EXPLAIN statement do?",
+    "options": [
+      "Executes the query and returns its results",
+      "Shows the execution plan the database will use for a query",
+      "Creates an index for the query automatically",
+      "Repairs a slow query"
+    ],
+    "answer": "Shows the execution plan the database will use for a query",
+    "explanation": "EXPLAIN reveals how the planner intends to execute a query, including scan types, joins, and sorts, without running it. This helps identify inefficiencies like full table scans.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 15,
+    "question": "What additional information does EXPLAIN ANALYZE provide compared to EXPLAIN alone?",
+    "options": [
+      "It suggests new indexes to create",
+      "It actually executes the query and reports real runtime statistics",
+      "It rewrites the query into a faster form",
+      "It compares the query against other databases"
+    ],
+    "answer": "It actually executes the query and reports real runtime statistics",
+    "explanation": "EXPLAIN ANALYZE runs the statement and reports actual timing and row counts for each plan step. Plain EXPLAIN only estimates based on table statistics.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 16,
+    "question": "Which SQL feature defines a named, temporary result set using the WITH clause?",
+    "options": [
+      "A view",
+      "A Common Table Expression (CTE)",
+      "A trigger",
+      "A stored procedure"
+    ],
+    "answer": "A Common Table Expression (CTE)",
+    "explanation": "A CTE, declared with WITH, defines a named result set scoped to a single query, making SQL modular and readable. Views are persistent schema objects, and triggers or procedures are executable objects.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 17,
+    "question": "What characterizes a correlated subquery?",
+    "options": [
+      "It runs once independently of the outer query",
+      "It references columns from the outer query and may execute once per outer row",
+      "It can only appear in the SELECT list",
+      "It always returns exactly one value"
+    ],
+    "answer": "It references columns from the outer query and may execute once per outer row",
+    "explanation": "A correlated subquery depends on values from the row currently being processed by the outer query, which can make it expensive. Because of this cost, it is often replaced with a JOIN or a CTE.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 18,
+    "question": "Which construct is a common, more efficient replacement for a complex nested subquery?",
+    "options": [
+      "A CROSS JOIN",
+      "A JOIN or a CTE",
+      "A TRUNCATE statement",
+      "An ORDER BY clause"
+    ],
+    "answer": "A JOIN or a CTE",
+    "explanation": "Correlated and nested subqueries are frequently rewritten as JOINs or CTEs so the optimizer can produce a better plan. CROSS JOIN and ORDER BY do not restructure subquery logic.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 19,
+    "question": "Which statement modifies values in existing rows of a table?",
+    "options": [
+      "ALTER",
+      "UPDATE",
+      "MODIFY",
+      "MERGE ONLY"
+    ],
+    "answer": "UPDATE",
+    "explanation": "UPDATE changes column values in rows matching its WHERE condition. ALTER changes table structure, and MODIFY is a column-level keyword within some dialects' ALTER statements.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 20,
+    "question": "What happens if you execute a DELETE statement on a table without a WHERE clause?",
+    "options": [
+      "Only the first row is deleted",
+      "All rows in the table are deleted",
+      "The database returns an error by default",
+      "Only rows with NULL values are deleted"
+    ],
+    "answer": "All rows in the table are deleted",
+    "explanation": "Without a WHERE condition, DELETE applies to every row in the table. It remains a logged, row-by-row operation, unlike TRUNCATE, which deallocates the table's data pages.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 21,
+    "question": "Why does the condition 'column = NULL' fail to match NULL values?",
+    "options": [
+      "NULL comparisons require the IS NULL operator",
+      "The equals operator only works on numeric columns",
+      "NULL values are stored encrypted",
+      "The condition must be wrapped in parentheses"
+    ],
+    "answer": "NULL comparisons require the IS NULL operator",
+    "explanation": "NULL represents an unknown value, so any comparison with = returns unknown rather than true. The correct test for missing values is 'column IS NULL' (or IS NOT NULL).",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 22,
+    "question": "How does COUNT(column_name) differ from COUNT(*)?",
+    "options": [
+      "COUNT(column_name) skips rows where that column is NULL; COUNT(*) counts all rows",
+      "COUNT(column_name) counts distinct values only; COUNT(*) counts duplicates",
+      "COUNT(column_name) is always faster than COUNT(*)",
+      "There is no difference in any situation"
+    ],
+    "answer": "COUNT(column_name) skips rows where that column is NULL; COUNT(*) counts all rows",
+    "explanation": "Aggregates like COUNT(column) ignore NULL values in that column, while COUNT(*) counts every row regardless of NULLs. This distinction is a common source of counting errors.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 23,
+    "question": "What is the default sort direction of an ORDER BY clause when none is specified?",
+    "options": [
+      "DESC",
+      "ASC (ascending)",
+      "The order rows were inserted",
+      "Random order"
+    ],
+    "answer": "ASC (ascending)",
+    "explanation": "ORDER BY sorts in ascending order by default; DESC must be written explicitly for descending order. Without ORDER BY, SQL guarantees no particular row order at all.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 24,
+    "question": "Which clause restricts the number of rows returned by a query?",
+    "options": [
+      "TOP ONLY",
+      "LIMIT",
+      "CAP",
+      "RESTRICT"
+    ],
+    "answer": "LIMIT",
+    "explanation": "LIMIT (in PostgreSQL, MySQL, SQLite) caps the number of rows returned. SQL Server uses the TOP keyword for the same purpose, while CAP and RESTRICT are not row-limiting clauses.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 25,
+    "question": "What does the GROUP BY clause do?",
+    "options": [
+      "Sorts the result rows by a column",
+      "Groups rows sharing the same column values so aggregates can be computed per group",
+      "Joins two tables on a shared key",
+      "Removes duplicate rows from the output"
+    ],
+    "answer": "Groups rows sharing the same column values so aggregates can be computed per group",
+    "explanation": "GROUP BY partitions rows into buckets by column value, and aggregate functions like SUM or COUNT are then evaluated per bucket. Sorting is handled by ORDER BY, and deduplication by DISTINCT.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 26,
+    "question": "Why should columns used in JOIN ON conditions be indexed?",
+    "options": [
+      "Without indexes, joins may degrade into nested loops with full table scans",
+      "Indexes are required for any join to execute at all",
+      "Indexing join keys changes the join's output rows",
+      "Indexes on join keys automatically denormalize the tables"
+    ],
+    "answer": "Without indexes, joins may degrade into nested loops with full table scans",
+    "explanation": "An unindexed join column forces the engine to scan entire tables to find matches, which is extremely slow on large data. Indexing both sides of the join condition lets the engine use fast lookups.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 27,
+    "question": "What is the benefit of partitioning a large table, for example by date or region?",
+    "options": [
+      "Queries can scan only relevant partitions instead of the whole table",
+      "It automatically removes duplicate rows",
+      "It encrypts each portion of the table separately",
+      "It converts the table into multiple databases"
+    ],
+    "answer": "Queries can scan only relevant partitions instead of the whole table",
+    "explanation": "Partitioning divides a table into segments so filters can prune irrelevant partitions, dramatically reducing data scanned. This is a major optimization for large tables, especially in cloud warehouses.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 28,
+    "question": "What is the difference between UNION and UNION ALL?",
+    "options": [
+      "UNION removes duplicate rows; UNION ALL keeps all rows including duplicates",
+      "UNION ALL removes duplicates; UNION keeps all rows",
+      "UNION works only on numeric columns; UNION ALL works on text",
+      "There is no difference; they are aliases"
+    ],
+    "answer": "UNION removes duplicate rows; UNION ALL keeps all rows including duplicates",
+    "explanation": "UNION performs a deduplication step over the combined result sets, while UNION ALL simply concatenates them. UNION ALL is faster because it skips the duplicate-elimination work.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 29,
+    "question": "Why can a LIKE pattern such as LIKE '%smith' prevent efficient index usage?",
+    "options": [
+      "A leading wildcard prevents the index from being used for a ordered prefix lookup",
+      "LIKE is never allowed on indexed columns",
+      "The % symbol disables the database's query planner",
+      "LIKE patterns must always be uppercase to use indexes"
+    ],
+    "answer": "A leading wildcard prevents the index from being used for a ordered prefix lookup",
+    "explanation": "B-tree indexes are ordered by the value's prefix, so a pattern starting with % gives the engine no starting point for a range seek. Patterns with a known prefix, like LIKE 'smi%', can still use the index.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 30,
+    "question": "In the standard logical order of query evaluation, which clause is processed first?",
+    "options": [
+      "SELECT",
+      "FROM",
+      "ORDER BY",
+      "LIMIT"
+    ],
+    "answer": "FROM",
+    "explanation": "Logically, the database first identifies source tables in FROM, then applies JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, and LIMIT. This is why WHERE cannot see column aliases defined in SELECT.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 31,
+    "question": "Which normal form requires that every column contains only atomic (indivisible) values, eliminating repeating groups?",
+    "options": [
+      "First Normal Form (1NF)",
+      "Second Normal Form (2NF)",
+      "Third Normal Form (3NF)",
+      "Boyce-Codd Normal Form (BCNF)"
+    ],
+    "answer": "First Normal Form (1NF)",
+    "explanation": "1NF mandates atomic column values and no repeating groups or arrays within a row. 2NF and 3NF address progressively stricter dependencies on keys.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 32,
+    "question": "Which data type is appropriate for storing variable-length text such as an email address?",
+    "options": [
+      "INT",
+      "VARCHAR",
+      "BOOLEAN",
+      "DECIMAL"
+    ],
+    "answer": "VARCHAR",
+    "explanation": "VARCHAR stores strings of varying length up to a defined maximum, using only the space needed per value. INT, DECIMAL, and BOOLEAN store numbers and logical values, not text.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 33,
+    "question": "Which operator is the most concise way to filter a numeric column to values between 100 and 200 inclusive?",
+    "options": [
+      "IN (100, 200)",
+      "BETWEEN 100 AND 200",
+      "MATCH 100-200",
+      "RANGE 100 TO 200"
+    ],
+    "answer": "BETWEEN 100 AND 200",
+    "explanation": "BETWEEN is an inclusive range operator equivalent to (col >= 100 AND col <= 200). IN (100, 200) matches only the two literal values, excluding everything in between.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 34,
+    "question": "Why is explicit INNER JOIN syntax generally preferred over the old comma-style join with a WHERE condition?",
+    "options": [
+      "It makes the join condition explicit and reduces the risk of accidental cross joins",
+      "It always executes faster on every database",
+      "It allows joins only between two tables",
+      "It bypasses the need for indexes"
+    ],
+    "answer": "It makes the join condition explicit and reduces the risk of accidental cross joins",
+    "explanation": "Writing 'FROM a INNER JOIN b ON ...' clearly separates join logic from filtering, and forgetting the WHERE link in comma-style syntax silently produces a Cartesian product. Explicit syntax improves correctness and readability.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 35,
+    "question": "In query optimization, why should filter conditions be applied as early as possible in a multi-step query?",
+    "options": [
+      "It reduces the amount of data passed into joins and later steps",
+      "It forces the database to skip the parsing phase",
+      "It guarantees the query uses no indexes",
+      "It converts outer joins into inner joins automatically"
+    ],
+    "answer": "It reduces the amount of data passed into joins and later steps",
+    "explanation": "Filtering early shrinks intermediate result sets, so joins and aggregations process fewer rows. This 'push filters down' strategy lowers I/O, memory use, and overall query runtime.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 36,
+    "question": "What is the primary performance drawback of using SELECT * instead of listing required columns?",
+    "options": [
+      "It prevents the query planner from parsing the statement",
+      "It increases I/O and memory usage by fetching unnecessary columns, potentially preventing covering index usage",
+      "It forces the database to acquire an exclusive table lock",
+      "It automatically disables all indexes on the table"
+    ],
+    "answer": "It increases I/O and memory usage by fetching unnecessary columns, potentially preventing covering index usage",
+    "explanation": "SELECT * retrieves every column, increasing data transfer and buffer usage. It also prevents the optimizer from satisfying the query from a covering index, since the index cannot contain all retrieved columns.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 37,
+    "question": "Why does applying a function to an indexed column in a WHERE clause, such as WHERE UPPER(name) = 'SMITH', often degrade performance?",
+    "options": [
+      "Functions are parsed more slowly than literals",
+      "It makes the predicate non-sargable, preventing the index from being used for a seek",
+      "It converts the query into a correlated subquery",
+      "It forces the optimizer to rebuild table statistics at runtime"
+    ],
+    "answer": "It makes the predicate non-sargable, preventing the index from being used for a seek",
+    "explanation": "An index stores the raw column values, so wrapping the column in a function prevents direct index seeks on those values. A function-based index or rewriting the predicate is required to restore sargability.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 38,
+    "question": "What defines a covering index?",
+    "options": [
+      "An index that stores all columns needed by a query, allowing it to be satisfied without accessing the table",
+      "An index that spans every column of the table",
+      "The clustered index automatically created on a table's primary key",
+      "An index that encrypts indexed values for security"
+    ],
+    "answer": "An index that stores all columns needed by a query, allowing it to be satisfied without accessing the table",
+    "explanation": "A covering index contains every column referenced by SELECT, WHERE, and ORDER BY clauses, so the query is answered entirely from the index. This eliminates costly table lookups for qualifying rows.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 39,
+    "question": "Given a composite index on (last_name, first_name), which query pattern can efficiently use an index seek?",
+    "options": [
+      "WHERE first_name = 'John'",
+      "WHERE last_name = 'Smith' AND first_name = 'John'",
+      "WHERE first_name = 'John' OR last_name = 'Smith'",
+      "WHERE UPPER(last_name) = 'SMITH'"
+    ],
+    "answer": "WHERE last_name = 'Smith' AND first_name = 'John'",
+    "explanation": "B-tree composite indexes follow the leftmost prefix rule: the leading column must be constrained for a seek. Filtering on both columns in order matches the index structure, while filtering only on first_name cannot seek.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 40,
+    "question": "What is the main cost of over-indexing a heavily written table?",
+    "options": [
+      "SELECT queries become slower due to index competition",
+      "INSERT, UPDATE, and DELETE operations slow down because every index must be maintained",
+      "Foreign key constraints are automatically disabled",
+      "The optimizer's statistics become permanently inaccurate"
+    ],
+    "answer": "INSERT, UPDATE, and DELETE operations slow down because every index must be maintained",
+    "explanation": "Each index is an additional data structure updated on every DML operation, adding write amplification and storage overhead. Unused indexes should be monitored and removed to balance read and write performance.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 41,
+    "question": "Why are correlated subqueries often rewritten as JOINs or CTEs for performance?",
+    "options": [
+      "Correlated subqueries may execute once per outer row, causing repeated scans of the inner table",
+      "Correlated subqueries are unsupported in modern SQL engines",
+      "JOINs bypass the buffer pool and read directly from disk",
+      "Correlated subqueries disable transaction logging"
+    ],
+    "answer": "Correlated subqueries may execute once per outer row, causing repeated scans of the inner table",
+    "explanation": "A correlated subquery references the outer query, so without optimizer rewriting it re-executes for each row, producing O(n) inner executions. JOINs and CTEs express the same logic as a single set-based operation.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 42,
+    "question": "In PostgreSQL, what does EXPLAIN ANALYZE provide that plain EXPLAIN does not?",
+    "options": [
+      "It automatically rewrites the query into a more efficient form",
+      "It actually executes the query and reports actual row counts and timing per plan node",
+      "It creates any missing indexes referenced by the plan",
+      "It caches the result set for subsequent identical queries"
+    ],
+    "answer": "It actually executes the query and reports actual row counts and timing per plan node",
+    "explanation": "EXPLAIN shows only the estimated plan based on statistics, while EXPLAIN ANALYZE executes the statement and reports actual rows, loops, and time. This reveals where estimates diverge from reality.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 43,
+    "question": "How does table partitioning by date improve query performance on large tables?",
+    "options": [
+      "It replicates partitions across storage nodes for redundancy",
+      "It enables partition pruning, so the optimizer scans only partitions relevant to the filter",
+      "It automatically creates indexes on the partition key",
+      "It compresses all rows into memory before scanning"
+    ],
+    "answer": "It enables partition pruning, so the optimizer scans only partitions relevant to the filter",
+    "explanation": "When a WHERE clause constrains the partition key, the optimizer eliminates non-matching partitions from the scan plan entirely. This can reduce runtimes dramatically, as in queries filtering on a date range.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 44,
+    "question": "What happens when you filter a LEFT JOIN's right-table column in the WHERE clause, e.g., WHERE c.country = 'US' after a LEFT JOIN to customers?",
+    "options": [
+      "Rows with NULLs from the right table are excluded, effectively converting the join to an INNER JOIN",
+      "The query returns duplicate rows for unmatched left rows",
+      "The optimizer is forced to use a full outer join",
+      "Index usage on the left table is disabled"
+    ],
+    "answer": "Rows with NULLs from the right table are excluded, effectively converting the join to an INNER JOIN",
+    "explanation": "Unmatched left rows carry NULL in right-table columns, and NULL = 'US' is not true, so those rows are filtered out. Such predicates belong in the ON clause if unmatched left rows must be preserved.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 45,
+    "question": "What is the N+1 query problem?",
+    "options": [
+      "One query executes, followed by one additional query per returned row, commonly caused by ORM lazy loading",
+      "A query requiring N indexes plus one sequential scan to execute",
+      "A deadlock involving N+1 concurrent transactions",
+      "Executing a query N+1 times to warm the buffer cache"
+    ],
+    "answer": "One query executes, followed by one additional query per returned row, commonly caused by ORM lazy loading",
+    "explanation": "Lazy loading fetches related records individually for each parent row, multiplying round trips. It is typically fixed with eager loading, JOINs, or batched IN queries.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 46,
+    "question": "Why is NOT IN with a subquery potentially dangerous compared to NOT EXISTS?",
+    "options": [
+      "If the subquery returns any NULL values, NOT IN yields no rows due to three-valued logic",
+      "NOT IN is not supported by standard SQL",
+      "NOT EXISTS cannot reference outer query columns",
+      "NOT IN always forces a full table scan on the outer table"
+    ],
+    "answer": "If the subquery returns any NULL values, NOT IN yields no rows due to three-valued logic",
+    "explanation": "x NOT IN (list containing NULL) evaluates to UNKNOWN for every row, so the query returns nothing. NOT EXISTS handles NULLs correctly and is the safer anti-join pattern.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 47,
+    "question": "What is the performance difference between UNION and UNION ALL?",
+    "options": [
+      "UNION ALL retains duplicates and skips the deduplication sort or hash, making it faster",
+      "UNION is faster because duplicate removal reduces output size",
+      "UNION ALL is restricted to numeric columns",
+      "Both operators perform identical work internally"
+    ],
+    "answer": "UNION ALL retains duplicates and skips the deduplication sort or hash, making it faster",
+    "explanation": "UNION must detect duplicates via a sort or hash aggregate over the combined result set, adding significant cost. Use UNION ALL whenever duplicates are acceptable or known not to exist.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 48,
+    "question": "How does COUNT(column_name) differ from COUNT(*)?",
+    "options": [
+      "COUNT(column_name) counts only rows where that column is non-NULL",
+      "COUNT(column_name) counts distinct values in the column",
+      "COUNT(column_name) is always faster than COUNT(*)",
+      "COUNT(column_name) includes NULL values while COUNT(*) excludes them"
+    ],
+    "answer": "COUNT(column_name) counts only rows where that column is non-NULL",
+    "explanation": "COUNT(expr) skips rows where the expression evaluates to NULL, while COUNT(*) counts all rows regardless of content. COUNT(DISTINCT col) is the syntax for unique-value counting.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 49,
+    "question": "Why does a pattern like LIKE '%term' typically prevent efficient B-tree index usage?",
+    "options": [
+      "B-tree entries are sorted by prefix, so a leading wildcard cannot constrain the search range",
+      "LIKE operators are never index-compatible in any form",
+      "The pattern forces the engine to create a temporary hash index",
+      "Leading wildcards disable the optimizer's statistics"
+    ],
+    "answer": "B-tree entries are sorted by prefix, so a leading wildcard cannot constrain the search range",
+    "explanation": "A B-tree seek requires a known starting prefix; '%term' has none, forcing an index or table scan. 'term%' remains sargable, and trigram or full-text indexes handle leading-wildcard searches efficiently.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 50,
+    "question": "What is the primary use case for a recursive CTE (WITH RECURSIVE)?",
+    "options": [
+      "Traversing hierarchical data such as org charts or bill-of-materials by iteratively unioning an anchor with a recursive term",
+      "Automatically optimizing recursive index maintenance",
+      "Replacing all outer joins with set-based equivalents",
+      "Creating persistent materialized views of a hierarchy"
+    ],
+    "answer": "Traversing hierarchical data such as org charts or bill-of-materials by iteratively unioning an anchor with a recursive term",
+    "explanation": "A recursive CTE consists of a non-recursive anchor member and a recursive member that references the CTE itself, executed iteratively until no new rows are produced. This models arbitrary-depth self-referencing relationships declaratively.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 51,
+    "question": "What is the purpose of running ANALYZE (PostgreSQL) or UPDATE STATISTICS (SQL Server)?",
+    "options": [
+      "It refreshes optimizer statistics on data distribution and cardinality so the planner can choose better execution plans",
+      "It rebuilds fragmented indexes to restore physical ordering",
+      "It executes queued queries and records their runtime metrics",
+      "It reclaims disk space occupied by dead tuples"
+    ],
+    "answer": "It refreshes optimizer statistics on data distribution and cardinality so the planner can choose better execution plans",
+    "explanation": "The cost-based optimizer relies on statistics like histograms and row counts to estimate plan costs. Stale statistics after significant data changes lead to poor join strategy and index choices.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 52,
+    "question": "In an execution plan, what does a sequential (table) scan typically indicate?",
+    "options": [
+      "The entire table is read row by row, often due to a missing or unusable index or low selectivity",
+      "Only index leaf pages are being read",
+      "Rows are being retrieved via physical row identifiers",
+      "The table is being exported to external storage"
+    ],
+    "answer": "The entire table is read row by row, often due to a missing or unusable index or low selectivity",
+    "explanation": "A sequential scan reads every page of the table, which is acceptable for small tables or high row-return rates but wasteful for selective predicates. Flagging unexpected scans on large tables is a core tuning step.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 53,
+    "question": "Why should INNER JOIN be preferred over OUTER JOIN when outer semantics are unnecessary?",
+    "options": [
+      "OUTER JOINs constrain optimizer join reordering and can preclude some plan optimizations, adding overhead",
+      "OUTER JOINs cannot use indexes on join keys",
+      "INNER JOIN syntax executes with fewer parse steps",
+      "OUTER JOINs require additional transaction isolation"
+    ],
+    "answer": "OUTER JOINs constrain optimizer join reordering and can preclude some plan optimizations, adding overhead",
+    "explanation": "Preserving unmatched rows forces the optimizer to preserve a specific table order and row multiplicities, limiting join reordering and filter pushdown. INNER JOINs give the planner maximal freedom to choose the cheapest plan.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 54,
+    "question": "What performance risk arises when a JOIN condition is written on computed expressions, such as ON o.id + 0 = c.id?",
+    "options": [
+      "Index usage on the join key is prevented, potentially degrading the join to nested loops with full scans",
+      "The join is automatically converted to an outer join",
+      "The expression forces the optimizer to materialize both tables",
+      "Computed join keys improve selectivity estimates"
+    ],
+    "answer": "Index usage on the join key is prevented, potentially degrading the join to nested loops with full scans",
+    "explanation": "Indexes are built on stored column values, so a computed expression cannot be matched to the index key without a function-based index. This can turn an efficient index nested-loop join into repeated full scans.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 55,
+    "question": "What distinguishes HAVING from WHERE in an aggregate query?",
+    "options": [
+      "WHERE filters individual rows before grouping; HAVING filters groups after aggregation",
+      "WHERE filters groups after aggregation; HAVING filters rows before grouping",
+      "HAVING can only be used with COUNT, while WHERE works with all aggregates",
+      "HAVING replaces GROUP BY when no aggregates are present"
+    ],
+    "answer": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation",
+    "explanation": "WHERE applies before rows enter groups, reducing the data aggregated; HAVING applies to aggregated results like SUM or COUNT. Filtering early in WHERE is preferred whenever the condition does not depend on aggregates.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 56,
+    "question": "Under what condition can a covering index fully eliminate table access for a query?",
+    "options": [
+      "When all columns referenced in SELECT, WHERE, JOIN, and ORDER BY are contained within the index",
+      "Only when the index is the table's clustered index",
+      "Only when the table is partitioned on the index key",
+      "When the query returns fewer than ten rows"
+    ],
+    "answer": "When all columns referenced in SELECT, WHERE, JOIN, and ORDER BY are contained within the index",
+    "explanation": "If the index leaf level contains every referenced column, the engine answers the query from the index alone, avoiding key lookups back to the heap or clustered index. INCLUDE columns are commonly added to achieve this.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 57,
+    "question": "What is index fragmentation and why does it matter?",
+    "options": [
+      "Index pages become logically out of order relative to physical storage, increasing I/O; REBUILD or REORGANIZE restores order",
+      "Index keys become duplicated across levels, requiring deduplication",
+      "The optimizer ignores fragmented indexes until they are rebuilt",
+      "Fragmentation automatically converts clustered indexes to nonclustered ones"
+    ],
+    "answer": "Index pages become logically out of order relative to physical storage, increasing I/O; REBUILD or REORGANIZE restores order",
+    "explanation": "Heavy random DML splits and scatters index pages, so range scans read many non-contiguous pages. Rebuilding compacts and re-sorts pages, improving sequential I/O efficiency.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 58,
+    "question": "Why does TRUNCATE TABLE generally outperform DELETE without a WHERE clause?",
+    "options": [
+      "TRUNCATE deallocates data pages with minimal logging and does not fire row-level DELETE triggers",
+      "TRUNCATE is never written to the transaction log in any database",
+      "DELETE requires an index on the table to execute",
+      "TRUNCATE parallelizes across all available CPU cores"
+    ],
+    "answer": "TRUNCATE deallocates data pages with minimal logging and does not fire row-level DELETE triggers",
+    "explanation": "TRUNCATE operates at the page/allocation level rather than row by row, producing far less log volume and skipping per-row triggers. It remains transactional in systems like PostgreSQL and SQL Server but is far cheaper.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 59,
+    "question": "What characterizes a clustered index in SQL Server or MySQL InnoDB?",
+    "options": [
+      "The leaf level of the index is the table data itself, dictating physical row order; only one exists per table",
+      "Multiple clustered indexes may be defined per table on different keys",
+      "It stores only key values with pointers back to heap rows",
+      "It is another name for a covering index"
+    ],
+    "answer": "The leaf level of the index is the table data itself, dictating physical row order; only one exists per table",
+    "explanation": "A clustered index orders the actual table rows by the key, so the data can be physically sorted only one way. Nonclustered indexes instead store keys with pointers back to the clustered key or row location.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 60,
+    "question": "What is a key benefit of using CTEs (WITH clauses) when refactoring complex queries?",
+    "options": [
+      "They define a named, reusable result set once, making logic modular and allowing some engines to materialize results to avoid recomputation",
+      "They are stored permanently in the database catalog",
+      "They bypass the optimizer's cost estimation entirely",
+      "They always execute faster than any equivalent subquery"
+    ],
+    "answer": "They define a named, reusable result set once, making logic modular and allowing some engines to materialize results to avoid recomputation",
+    "explanation": "CTEs improve readability and can be referenced multiple times within one statement. Engines like PostgreSQL (before version 12 always, and with MATERIALIZED thereafter) may materialize a CTE so expensive computation is not repeated.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 61,
+    "question": "In query optimization, what does 'selectivity' of a predicate mean?",
+    "options": [
+      "The fraction of table rows the predicate filters out; highly selective predicates favor index seeks",
+      "The number of indexes available to satisfy the predicate",
+      "The wall-clock execution time of the predicate evaluation",
+      "The number of distinct values allowed in the column"
+    ],
+    "answer": "The fraction of table rows the predicate filters out; highly selective predicates favor index seeks",
+    "explanation": "Selectivity estimates drive plan choice: returning a small fraction of rows makes an index seek cheaper than a scan. The optimizer derives these estimates from column statistics such as histograms.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 62,
+    "question": "What does the INCLUDE clause of a SQL Server nonclustered index accomplish?",
+    "options": [
+      "It appends non-key columns to the index leaf level, enabling covering queries without enlarging the key structure",
+      "It adds the columns to every B-tree level, deepening the index",
+      "It automatically maintains the columns via triggers",
+      "It converts the nonclustered index into a clustered one"
+    ],
+    "answer": "It appends non-key columns to the index leaf level, enabling covering queries without enlarging the key structure",
+    "explanation": "Included columns exist only at the leaf level, so they support covering queries without inflating key size or affecting key ordering constraints like size limits. This is the standard technique for building covering indexes in SQL Server.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 63,
+    "question": "Which statement accurately describes optimizer hints (e.g., index hints, join-order hints)?",
+    "options": [
+      "They override the cost-based optimizer's plan choice and are used when misleading statistics lead to poor plans",
+      "They permanently replace table statistics with fixed values",
+      "They are plain comments the engine ignores during execution",
+      "They guarantee the mathematically fastest possible plan"
+    ],
+    "answer": "They override the cost-based optimizer's plan choice and are used when misleading statistics lead to poor plans",
+    "explanation": "Hints let a developer force index usage, join methods, or join order when the CBO's estimate is wrong. They are a targeted corrective tool, not a guarantee of optimality, and can become harmful as data evolves.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 64,
+    "question": "How do window functions differ from GROUP BY aggregates?",
+    "options": [
+      "Window functions compute values per row while retaining every row in the output; GROUP BY collapses rows into groups",
+      "Window functions eliminate duplicate rows from the result set",
+      "GROUP BY is always faster than any window function",
+      "Window functions cannot define their own partitioning"
+    ],
+    "answer": "Window functions compute values per row while retaining every row in the output; GROUP BY collapses rows into groups",
+    "explanation": "PARTITION BY and ORDER BY within OVER() define the window for each row's calculation, enabling things like running totals and per-group rankings without collapsing detail rows. This often replaces correlated subqueries for such computations.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 65,
+    "question": "Why is explicit INNER JOIN syntax preferred over the old comma-style join filtered in WHERE?",
+    "options": [
+      "It separates join conditions from filter predicates, reducing the risk of accidental cross joins and missing conditions",
+      "The comma syntax is rejected by all modern SQL engines",
+      "Explicit JOINs bypass the optimizer's join enumeration",
+      "Comma joins cannot reference indexed columns"
+    ],
+    "answer": "It separates join conditions from filter predicates, reducing the risk of accidental cross joins and missing conditions",
+    "explanation": "With comma joins, a forgotten WHERE condition silently produces a Cartesian product of the involved tables. Explicit ON clauses make join intent structural rather than dependent on filter logic.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 66,
+    "question": "Why can an OR condition spanning two different indexed columns (e.g., WHERE a = 1 OR b = 2) perform poorly?",
+    "options": [
+      "A single index seek cannot satisfy both branches, so the engine may scan or merge two index accesses; rewriting as UNION ALL can help",
+      "OR conditions disable the use of statistics for the whole query",
+      "OR always forces the engine to execute the branches sequentially on separate threads",
+      "OR converts the predicates into a NOT IN anti-join"
+    ],
+    "answer": "A single index seek cannot satisfy both branches, so the engine may scan or merge two index accesses; rewriting as UNION ALL can help",
+    "explanation": "Each B-tree index serves one key range, so an OR across different columns requires either a combined access path (index union) or a fallback scan. Splitting into two selective queries combined with UNION ALL restores per-branch seeks.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 67,
+    "question": "Why might a query tuned in a development environment perform poorly under production load?",
+    "options": [
+      "Production has different data volumes, distributions, parameter values, and concurrency, so profiling must occur under realistic conditions",
+      "SQL syntax is interpreted differently by production servers",
+      "Indexes are only honored on development machines",
+      "Development environments always disable the query cache"
+    ],
+    "answer": "Production has different data volumes, distributions, parameter values, and concurrency, so profiling must occur under realistic conditions",
+    "explanation": "Plan quality depends on statistics, cardinalities, and cached plan parameter sensitivity (parameter sniffing), all of which differ between environments. Best practice is to profile with production-scale data and peak traffic.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 68,
+    "question": "When is a nested loop join the efficient choice?",
+    "options": [
+      "When the outer input is small and the inner input's join key is indexed, allowing cheap per-row probes",
+      "When both inputs are very large and unsorted with no indexes",
+      "When both inputs must first be sorted on the join key",
+      "When the join must preserve unmatched rows from both sides"
+    ],
+    "answer": "When the outer input is small and the inner input's join key is indexed, allowing cheap per-row probes",
+    "explanation": "Nested loops perform one inner-side lookup per outer row, which is fast when that lookup is an index seek and the outer side is small. With large unsorted inputs and no indexes, its O(n×m) cost becomes prohibitive.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 69,
+    "question": "How does a hash join operate, and when is it preferred?",
+    "options": [
+      "It builds an in-memory hash table on the smaller input and probes it with the larger; it suits large unsorted inputs without useful indexes",
+      "It merges two pre-sorted inputs by comparing keys sequentially",
+      "It requires an index on the inner table's join key",
+      "It is used exclusively for FULL OUTER JOIN operations"
+    ],
+    "answer": "It builds an in-memory hash table on the smaller input and probes it with the larger; it suits large unsorted inputs without useful indexes",
+    "explanation": "The build phase hashes the smaller side, then each row of the larger side probes the hash table in roughly linear total time. This makes hash joins ideal for large, unindexed inputs where sort-merge setup or repeated seeks would cost more.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 70,
+    "question": "What is the purpose of denormalizing data in a reporting or analytics layer?",
+    "options": [
+      "Pre-joining and duplicating data reduces runtime JOIN depth and complexity, trading write overhead for faster reads",
+      "It reduces total storage consumption across the database",
+      "It strengthens referential integrity enforcement",
+      "It further normalizes tables to eliminate all redundancy"
+    ],
+    "answer": "Pre-joining and duplicating data reduces runtime JOIN depth and complexity, trading write overhead for faster reads",
+    "explanation": "Denormalized structures such as wide reporting tables or materialized views avoid expensive multi-table joins at query time. The cost is paid at load time through larger storage and more complex update pipelines.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 71,
+    "question": "A table has a composite B-tree index on (customer_id, order_date, status). Which query condition cannot use this index for an efficient index seek?",
+    "options": [
+      "WHERE customer_id = 42 AND order_date > '2025-01-01'",
+      "WHERE customer_id = 42",
+      "WHERE customer_id = 42 AND status = 'shipped'",
+      "WHERE order_date > '2025-01-01' AND status = 'shipped'"
+    ],
+    "answer": "WHERE order_date > '2025-01-01' AND status = 'shipped'",
+    "explanation": "B-tree indexes obey the left-prefix rule: the leading column (customer_id) must be constrained for a seek. Without it, the planner can only fall back to a full index or table scan.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 72,
+    "question": "What property distinguishes a covering index from a standard index?",
+    "options": [
+      "It stores all columns required by a query, enabling index-only scans that avoid heap lookups",
+      "It automatically covers all queries containing OR conditions",
+      "It duplicates the entire table in compressed form",
+      "It can only be created on primary key columns"
+    ],
+    "answer": "It stores all columns required by a query, enabling index-only scans that avoid heap lookups",
+    "explanation": "Because the index contains every column the query references, the engine satisfies the query entirely from the index structure. This eliminates random heap I/O per matched row.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 73,
+    "question": "Under which condition does a hash join typically outperform a nested loop join?",
+    "options": [
+      "When the outer relation contains exactly one row",
+      "When joining large, unsorted inputs on an equality predicate with no usable index on the inner side",
+      "When the join uses non-equality operators such as < or BETWEEN",
+      "When both inputs are already sorted on the join key"
+    ],
+    "answer": "When joining large, unsorted inputs on an equality predicate with no usable index on the inner side",
+    "explanation": "Hash joins build an in-memory hash table on one input and probe with the other, giving near-linear cost for large equality joins. Nested loops suit small outer inputs with an indexed inner side, and non-equality joins generally require nested loops.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 74,
+    "question": "What is the key operational difference between EXPLAIN and EXPLAIN ANALYZE in PostgreSQL?",
+    "options": [
+      "EXPLAIN ANALYZE only parses and validates the query without executing it",
+      "EXPLAIN ANALYZE executes the query and reports actual row counts and timings, while EXPLAIN only shows planner estimates",
+      "EXPLAIN ANALYZE updates table statistics in the system catalog",
+      "EXPLAIN reports real runtime figures; EXPLAIN ANALYZE shows only cost estimates"
+    ],
+    "answer": "EXPLAIN ANALYZE executes the query and reports actual row counts and timings, while EXPLAIN only shows planner estimates",
+    "explanation": "EXPLAIN ANALYZE runs the statement and compares estimated versus actual rows and time at each plan node. For write statements, changes are rolled back but side effects like sequence increments still occur.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 75,
+    "question": "Why does SELECT * typically prevent index-only scans even when a relevant index exists?",
+    "options": [
+      "SELECT * is rejected by the query planner as an anti-pattern",
+      "Columns absent from the index must be fetched from the table heap, forcing per-row heap lookups",
+      "SELECT * disables parallel query execution permanently",
+      "The planner always converts SELECT * into a full sequential scan by rule"
+    ],
+    "answer": "Columns absent from the index must be fetched from the table heap, forcing per-row heap lookups",
+    "explanation": "An index-only scan requires every referenced column to exist in the index entry. Any missing column forces heap fetches, negating the benefit.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 76,
+    "question": "Which LIKE pattern can still leverage a B-tree index on the searched column?",
+    "options": [
+      "LIKE '%suffix'",
+      "LIKE '%mid%'",
+      "LIKE 'prefix%'",
+      "LIKE '%a%b%'"
+    ],
+    "answer": "LIKE 'prefix%'",
+    "explanation": "B-tree entries are sorted, so a literal prefix defines a contiguous range the index can seek directly. Leading wildcards destroy the prefix ordering and force a scan.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 77,
+    "question": "In PostgreSQL MVCC, how do UPDATE and DELETE affect row storage, and what reclaims space from obsolete versions?",
+    "options": [
+      "Rows are modified in place; CHECKPOINT removes superseded versions",
+      "New row versions are inserted and old tuples marked dead; VACUUM removes dead tuples",
+      "Changes go only to the WAL; the heap stays immutable until a backup runs",
+      "The table is fully locked until the transaction commits, then rewritten"
+    ],
+    "answer": "New row versions are inserted and old tuples marked dead; VACUUM removes dead tuples",
+    "explanation": "MVCC writes a new tuple version and marks the old one dead so concurrent snapshots can still read it. VACUUM later removes dead tuples to reclaim space and prevent bloat.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 78,
+    "question": "Which anomaly does the REPEATABLE READ isolation level prevent that READ COMMITTED does not?",
+    "options": [
+      "Dirty reads",
+      "Non-repeatable reads, where re-reading a row within one transaction yields different values",
+      "Reading rows that another transaction has not yet committed",
+      "Deadlocks between two concurrent transactions"
+    ],
+    "answer": "Non-repeatable reads, where re-reading a row within one transaction yields different values",
+    "explanation": "READ COMMITTED takes a new snapshot per statement, so committed changes from other transactions can appear between reads. REPEATABLE READ uses a single transaction-start snapshot, guaranteeing stable reads. Dirty reads are blocked by both levels.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 79,
+    "question": "What does 'pushing filters down before joins' achieve in query optimization?",
+    "options": [
+      "It forces the planner to select a nested loop join strategy",
+      "It reduces the number of rows entering the join, shrinking memory usage, I/O, and intermediate result size",
+      "It automatically converts outer joins into inner joins",
+      "It defers predicate evaluation until after the final sort operation"
+    ],
+    "answer": "It reduces the number of rows entering the join, shrinking memory usage, I/O, and intermediate result size",
+    "explanation": "Applying selective predicates as early as possible minimizes the cardinality of each join input. Smaller inputs mean cheaper join algorithms, less spilling, and lower total cost.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 80,
+    "question": "How does a recursive CTE terminate execution?",
+    "options": [
+      "When the recursive term produces zero rows",
+      "When a system default recursion limit of 100 iterations is reached",
+      "When the anchor term returns duplicate values",
+      "When recursion depth exceeds the size of the base table"
+    ],
+    "answer": "When the recursive term produces zero rows",
+    "explanation": "Each iteration runs the recursive term against the previous iteration's working set. Recursion stops once that term yields no new rows; an unbounded self-referencing graph will recurse forever without cycle handling.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 81,
+    "question": "Why can a window function not be referenced directly in a WHERE clause, and what is the standard workaround?",
+    "options": [
+      "Window functions are evaluated after WHERE filtering, so the query must be wrapped in a subquery or CTE that filters on the computed value",
+      "Window functions are illegal in any clause and must be replaced by server-side cursors",
+      "Window functions require a mandatory GROUP BY clause to compile",
+      "The parser rewrites window functions into stored procedures that WHERE cannot call"
+    ],
+    "answer": "Window functions are evaluated after WHERE filtering, so the query must be wrapped in a subquery or CTE that filters on the computed value",
+    "explanation": "Logical query processing evaluates WHERE before SELECT, so window values do not yet exist during filtering. The standard pattern computes the window function in an inner query and applies predicates in an outer query.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 82,
+    "question": "What mechanism enables partition pruning to eliminate partitions from a query plan?",
+    "options": [
+      "Indexing every column inside each partition",
+      "Applying predicates on the partition key so the planner excludes partitions outside the predicate range",
+      "Enabling row-level security policies on the partitioned table",
+      "Creating a materialized view on top of the partitioned table"
+    ],
+    "answer": "Applying predicates on the partition key so the planner excludes partitions outside the predicate range",
+    "explanation": "When WHERE constraints target the partition key, the planner maps the predicate ranges to partition boundaries and skips irrelevant partitions. This reduces scans from whole-table to only qualifying partitions.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 83,
+    "question": "What does running ANALYZE on a table provide to the cost-based query planner?",
+    "options": [
+      "It rewrites fragmented heap pages to compact table storage",
+      "It samples the data and stores statistics such as distinct-value counts and histograms in system catalogs for cardinality estimation",
+      "It rebuilds all indexes on the table from scratch",
+      "It flushes the shared buffer cache to guarantee fresh disk reads"
+    ],
+    "answer": "It samples the data and stores statistics such as distinct-value counts and histograms in system catalogs for cardinality estimation",
+    "explanation": "The planner uses collected statistics like most-common values, histograms, and n_distinct to estimate row counts and select costs. Stale or missing statistics cause wildly wrong cardinality estimates and bad plans.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 84,
+    "question": "A query filters with WHERE lower(email) = 'user@example.com'. Which index structure enables efficient lookup for this predicate?",
+    "options": [
+      "A plain B-tree index on the email column",
+      "A functional (expression) index defined on lower(email)",
+      "A composite index on (email, id)",
+      "A bitmap index on the email column"
+    ],
+    "answer": "A functional (expression) index defined on lower(email)",
+    "explanation": "Applying a function to an indexed column in the predicate makes the plain index unsargable. An expression index stores precomputed lower(email) values, matching the predicate form exactly.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 85,
+    "question": "What does a bitmap heap scan accomplish compared to a plain index scan?",
+    "options": [
+      "It avoids heap access entirely for all queried columns",
+      "It builds an in-memory bitmap of matching tuples, then fetches heap pages in physical order to minimize random I/O",
+      "It temporarily converts the index into a B-tree structure",
+      "It is reserved exclusively for tables under a few thousand rows"
+    ],
+    "answer": "It builds an in-memory bitmap of matching tuples, then fetches heap pages in physical order to minimize random I/O",
+    "explanation": "Instead of visiting the heap row-by-row in index order, the bitmap method batches tuples by page and reads pages sequentially. Bitmaps from multiple indexes can also be AND/OR combined before heap access.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 86,
+    "question": "What input condition makes a merge join efficient?",
+    "options": [
+      "Both inputs must fit entirely within the L1 CPU cache",
+      "Both inputs must be sorted on the join key, or the planner must add explicit sorts",
+      "The join must be declared as a full outer join",
+      "The join keys must both be of type VARCHAR"
+    ],
+    "answer": "Both inputs must be sorted on the join key, or the planner must add explicit sorts",
+    "explanation": "Merge joins stream both sorted inputs in a single synchronized pass, giving excellent scalability without hashing. The cost of sorting unsorted inputs is included in the planner's choice.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 87,
+    "question": "In engines that support optimizer hints (Oracle, SQL Server, MySQL), what do hints do?",
+    "options": [
+      "They permanently rewrite the stored query definition in the catalog",
+      "They override the cost-based optimizer's plan choice for a specific statement, such as forcing an index or join method",
+      "They disable WAL logging for the current session",
+      "They automatically detect and create missing indexes"
+    ],
+    "answer": "They override the cost-based optimizer's plan choice for a specific statement, such as forcing an index or join method",
+    "explanation": "Hints are per-statement directives that bypass normal cost-based plan selection. They are used when the optimizer's estimate is wrong due to statistics gaps, but they create maintenance risk as data distributions evolve.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 88,
+    "question": "What is the core trade-off when using materialized views for analytical queries?",
+    "options": [
+      "They are readable only through stored procedures",
+      "Query results are precomputed and fast, but the stored result must be refreshed, introducing staleness and refresh cost",
+      "They cannot contain joins or aggregations",
+      "They stay perfectly synchronized with base tables at zero cost"
+    ],
+    "answer": "Query results are precomputed and fast, but the stored result must be refreshed, introducing staleness and refresh cost",
+    "explanation": "Materialized views store query results physically, converting expensive runtime aggregation into a simple read. The price is data staleness between refreshes and the compute cost of incremental or full refresh.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 89,
+    "question": "What condition most directly causes a database deadlock between two transactions?",
+    "options": [
+      "Both transactions exceed their statement timeout at the same moment",
+      "Each transaction holds a lock the other requires, forming a circular wait that cannot resolve",
+      "A query runs without an available index and exceeds its resource limit",
+      "Two transactions read the same row concurrently without acquiring locks"
+    ],
+    "answer": "Each transaction holds a lock the other requires, forming a circular wait that cannot resolve",
+    "explanation": "A deadlock is a cycle in the lock wait-for graph: T1 waits on T2's lock while T2 waits on T1's. The engine detects the cycle and aborts a victim; consistent lock ordering prevents occurrence.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 90,
+    "question": "Why does over-indexing degrade write-heavy workloads?",
+    "options": [
+      "Indexes permanently reserve the buffer cache, evicting data pages",
+      "Every INSERT, UPDATE, and DELETE must update each index, increasing write amplification and WAL volume",
+      "Excess indexes disable foreign key constraint enforcement",
+      "Index maintenance consumes CPU only during SELECT statements"
+    ],
+    "answer": "Every INSERT, UPDATE, and DELETE must update each index, increasing write amplification and WAL volume",
+    "explanation": "Each index is an additional data structure that must stay consistent with the heap on every modification. Many indexes multiply per-row write cost, WAL generation, and checkpoint pressure.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 91,
+    "question": "What is the defining execution characteristic of a correlated subquery?",
+    "options": [
+      "It is evaluated exactly once and its result cached for the entire outer query",
+      "It references columns from the outer query and may be re-evaluated once per outer row",
+      "It always executes faster than an equivalent join rewrite",
+      "It is only legal in the SELECT clause of a statement"
+    ],
+    "answer": "It references columns from the outer query and may be re-evaluated once per outer row",
+    "explanation": "A correlated subquery depends on outer-row values, so naive execution runs it per outer row, producing quadratic behavior. Modern optimizers may rewrite it as a semi-join, but the correlation remains the performance risk.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 92,
+    "question": "Why is NOT IN with a subquery considered dangerous when the subquery can return NULL values?",
+    "options": [
+      "It returns zero rows whenever the subquery yields any NULL, because comparisons evaluate to UNKNOWN",
+      "It converts NULLs to zero, causing false matches against every row",
+      "It raises a syntax error during query parsing",
+      "It silently rewrites itself into a LEFT JOIN that duplicates output rows"
+    ],
+    "answer": "It returns zero rows whenever the subquery yields any NULL, because comparisons evaluate to UNKNOWN",
+    "explanation": "Under three-valued logic, x NOT IN (1, 2, NULL) evaluates to UNKNOWN for every x, so the predicate filters out all rows. NOT EXISTS avoids this trap because EXISTS only checks row presence.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 93,
+    "question": "Why do optimizers generally produce better plans for INNER JOIN than LEFT JOIN when both satisfy the query semantics?",
+    "options": [
+      "INNER JOIN is the only join type defined in the SQL standard",
+      "INNER JOIN permits free reordering and predicate pushdown from both sides, while outer joins constrain join order and must preserve unmatched rows",
+      "OUTER joins are always executed serially without parallelism",
+      "INNER JOIN bypasses constraint validation for speed"
+    ],
+    "answer": "INNER JOIN permits free reordering and predicate pushdown from both sides, while outer joins constrain join order and must preserve unmatched rows",
+    "explanation": "Inner joins are associative and commutative, giving the optimizer full freedom over join order and filter placement. Outer joins must preserve null-extended rows, restricting reordering and forcing predicate placement rules.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 94,
+    "question": "What is the N+1 query problem in application-to-database interaction?",
+    "options": [
+      "A single SQL statement internally issues N recursive subqueries",
+      "Executing one query for a list of parents, then one additional query per parent to fetch children, causing N+1 round trips",
+      "The database engine enforces N+1 levels of transaction isolation",
+      "A query is rejected once it returns more than N result rows"
+    ],
+    "answer": "Executing one query for a list of parents, then one additional query per parent to fetch children, causing N+1 round trips",
+    "explanation": "ORM lazy loading typically triggers this pattern, multiplying network round trips and parser overhead. The fix is a single join or one batched query using an IN list over all parent keys.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 95,
+    "question": "A planner assumes uniform value distribution on a heavily skewed column, producing poor estimates. What is the standard remedy?",
+    "options": [
+      "Disabling the cost-based optimizer in favor of rule-based planning",
+      "Raising the statistics target and creating extended statistics on correlated columns",
+      "Adding a foreign key constraint on the skewed column",
+      "Converting the table into a materialized view"
+    ],
+    "answer": "Raising the statistics target and creating extended statistics on correlated columns",
+    "explanation": "Higher statistics targets capture more of the distribution, including most-common values. Extended statistics capture cross-column correlation that single-column stats cannot represent.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 96,
+    "question": "Which PostgreSQL index type is appropriate for containment queries on JSONB columns (e.g., data @> '{\"k\": 1}')?",
+    "options": [
+      "B-tree",
+      "GIN",
+      "Hash",
+      "BRIN"
+    ],
+    "answer": "GIN",
+    "explanation": "GIN is an inverted index that indexes individual keys and values inside JSONB documents, arrays, and full-text vectors. B-tree indexes only work on top-level scalar values, and BRIN serves range queries over physically ordered data.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 97,
+    "question": "In which scenario is a BRIN index most effective?",
+    "options": [
+      "On small tables with random insert order",
+      "On very large tables where physical row order correlates with the indexed column, such as append-only time-series data",
+      "On high-cardinality UUID columns queried with equality predicates",
+      "On columns storing nested JSON documents"
+    ],
+    "answer": "On very large tables where physical row order correlates with the indexed column, such as append-only time-series data",
+    "explanation": "BRIN stores min/max summaries per block range, making it tiny but only effective when rows are physically clustered by the indexed value. Time-series tables inserted in chronological order fit this pattern perfectly.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 98,
+    "question": "Which rewrite typically optimizes a query that aggregates the result of a join?",
+    "options": [
+      "Aggregating before the join where semantically valid, reducing rows entering the join",
+      "Moving the GROUP BY expression into the WHERE clause",
+      "Replacing GROUP BY with ORDER BY on the grouping columns",
+      "Applying SELECT DISTINCT to all columns before performing the join"
+    ],
+    "answer": "Aggregating before the join where semantically valid, reducing rows entering the join",
+    "explanation": "When grouping is by join key, aggregating one side first collapses many rows into few, shrinking the join input dramatically. The planner sometimes derives this automatically, but explicit CTE or subquery aggregation guarantees it.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 99,
+    "question": "Why is keyset pagination (WHERE id > :last_seen ORDER BY id LIMIT :n) preferred over OFFSET pagination for deep pages?",
+    "options": [
+      "OFFSET requires disabling all indexes on the ordering column",
+      "OFFSET must scan and discard all preceding rows, with cost growing linearly with page depth, while keyset seeks directly into the index",
+      "Keyset pagination functions without any index on the sort column",
+      "OFFSET cannot legally be combined with ORDER BY in standard SQL"
+    ],
+    "answer": "OFFSET must scan and discard all preceding rows, with cost growing linearly with page depth, while keyset seeks directly into the index",
+    "explanation": "OFFSET fetches and throws away every skipped row, so page 1000 of size 20 processes 20,000 rows. Keyset pagination converts paging into an index range seek, giving constant cost per page.",
+    "difficulty": "Advanced"
+  }
+]
