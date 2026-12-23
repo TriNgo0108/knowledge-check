@@ -1,0 +1,1289 @@
+[
+  {
+    "id": 1,
+    "question": "What is the default index type in PostgreSQL?",
+    "options": [
+      "Hash index",
+      "B-tree index",
+      "GIN index",
+      "BRIN index"
+    ],
+    "answer": "B-tree index",
+    "explanation": "B-tree is the default index type in PostgreSQL and handles equality, range, and sorting operations efficiently. Hash, GIN, and BRIN must be explicitly specified with the USING clause.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 2,
+    "question": "What does MVCC stand for in PostgreSQL?",
+    "options": [
+      "Multi-Version Concurrency Control",
+      "Managed Version Control Cache",
+      "Multiple View Consistency Check",
+      "Modular Value Copy Commit"
+    ],
+    "answer": "Multi-Version Concurrency Control",
+    "explanation": "MVCC is PostgreSQL's concurrency mechanism that maintains multiple versions of rows. It allows concurrent transactions to read consistent snapshots without blocking writers.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 3,
+    "question": "What is the primary benefit of MVCC in PostgreSQL?",
+    "options": [
+      "Readers do not block writers and writers do not block readers",
+      "It eliminates the need for indexes",
+      "It automatically compresses table data",
+      "It guarantees Serializable isolation by default"
+    ],
+    "answer": "Readers do not block writers and writers do not block readers",
+    "explanation": "MVCC allows each transaction to work with its own snapshot of data, so read operations do not conflict with write operations. Old row versions coexist with new ones until cleanup.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 4,
+    "question": "What does the xmin system column in a PostgreSQL row represent?",
+    "options": [
+      "The transaction ID that inserted the row version",
+      "The transaction ID that deleted the row",
+      "The minimum value indexed in a B-tree",
+      "The lowest allowed isolation level"
+    ],
+    "answer": "The transaction ID that inserted the row version",
+    "explanation": "xmin stores the ID of the transaction that created (inserted) the row version and is essential for visibility checks. xmax, by contrast, records the transaction that deleted or updated the row.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 5,
+    "question": "What does the xmax system column in a PostgreSQL row represent?",
+    "options": [
+      "The maximum number of tuples per page",
+      "The transaction ID that deleted or updated the row",
+      "The transaction ID that inserted the row",
+      "The highest transaction ID frozen by VACUUM"
+    ],
+    "answer": "The transaction ID that deleted or updated the row",
+    "explanation": "xmax marks the transaction that deleted or updated the row version, making it invisible to snapshots taken after that transaction commits. In MVCC, updates are implemented as delete-plus-insert of versions.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 6,
+    "question": "What is the primary purpose of the VACUUM command in PostgreSQL?",
+    "options": [
+      "To remove dead tuples and reclaim space for reuse",
+      "To rebuild all indexes from scratch",
+      "To create a physical backup of the database",
+      "To reset all transaction isolation levels"
+    ],
+    "answer": "To remove dead tuples and reclaim space for reuse",
+    "explanation": "VACUUM scans tables and removes row versions that are no longer visible to any transaction. This reclaims space and prevents transaction ID wraparound.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 7,
+    "question": "What is the role of the Autovacuum process in PostgreSQL?",
+    "options": [
+      "It automatically performs cleanup of dead tuples in the background",
+      "It automatically creates indexes on foreign keys",
+      "It automatically upgrades the database schema",
+      "It automatically restarts failed backend processes"
+    ],
+    "answer": "It automatically performs cleanup of dead tuples in the background",
+    "explanation": "Autovacuum is a background process that launches VACUUM and ANALYZE operations automatically when tables accumulate enough dead tuples. It removes the need for manual vacuum scheduling in most cases.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 8,
+    "question": "What distinguishes VACUUM FULL from a regular VACUUM?",
+    "options": [
+      "VACUUM FULL rewrites the entire table and requires an exclusive lock",
+      "VACUUM FULL only updates optimizer statistics",
+      "VACUUM FULL runs automatically in the background",
+      "VACUUM FULL removes only index entries without touching the heap"
+    ],
+    "answer": "VACUUM FULL rewrites the entire table and requires an exclusive lock",
+    "explanation": "VACUUM FULL compacts the table by rewriting it into a new file, returning space to the operating system. Because it holds an exclusive lock, it blocks all concurrent access to the table.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 9,
+    "question": "What does the ANALYZE command do in PostgreSQL?",
+    "options": [
+      "It updates optimizer statistics used by the query planner",
+      "It removes dead tuples from tables",
+      "It validates referential integrity of foreign keys",
+      "It analyzes WAL files for corruption"
+    ],
+    "answer": "It updates optimizer statistics used by the query planner",
+    "explanation": "ANALYZE collects statistics about table contents, such as value distributions, stored in pg_statistic. The query planner uses these statistics to choose optimal execution plans.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 10,
+    "question": "What is table bloat in PostgreSQL?",
+    "options": [
+      "Unused space within tables caused by accumulated dead tuples",
+      "Excessive growth of the WAL archive directory",
+      "Too many indexes slowing down writes",
+      "Unbounded growth of the shared buffer cache"
+    ],
+    "answer": "Unused space within tables caused by accumulated dead tuples",
+    "explanation": "Table bloat occurs because MVCC leaves dead row versions in place until vacuumed. High update workloads can bloat tables and indexes, which is a known trade-off of PostgreSQL's MVCC design.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 11,
+    "question": "What is the default transaction isolation level in PostgreSQL?",
+    "options": [
+      "Read Uncommitted",
+      "Read Committed",
+      "Repeatable Read",
+      "Serializable"
+    ],
+    "answer": "Read Committed",
+    "explanation": "Read Committed is the default level where each statement sees a fresh snapshot of committed data. Unlike some databases, PostgreSQL does not allow dirty reads even at lower requested levels.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 12,
+    "question": "Which mechanism does PostgreSQL use to implement the Serializable isolation level?",
+    "options": [
+      "Serializable Snapshot Isolation (SSI)",
+      "Pessimistic table-level locking",
+      "Two-phase locking with read locks on all rows",
+      "Software transactional memory"
+    ],
+    "answer": "Serializable Snapshot Isolation (SSI)",
+    "explanation": "PostgreSQL implements Serializable using SSI, which builds on snapshot isolation while detecting and aborting serialization anomalies. This allows truly serializable execution with far less blocking than classic locking schemes.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 13,
+    "question": "Which SQL commands does PostgreSQL use to support two-phase commit?",
+    "options": [
+      "PREPARE TRANSACTION and COMMIT PREPARED",
+      "BEGIN DISTRIBUTED and COMMIT DISTRIBUTED",
+      "CHECKPOINT TRANSACTION and RESUME",
+      "SAVEPOINT and RELEASE SAVEPOINT"
+    ],
+    "answer": "PREPARE TRANSACTION and COMMIT PREPARED",
+    "explanation": "PREPARE TRANSACTION durably records a transaction's state for a later atomic commit, and COMMIT PREPARED finalizes it. This enables coordinated commits across multiple systems.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 14,
+    "question": "What is a SAVEPOINT used for in PostgreSQL?",
+    "options": [
+      "To allow rolling back part of a transaction without aborting the whole transaction",
+      "To persist a snapshot for long-running reports",
+      "To checkpoint the WAL to disk",
+      "To create a restore point for physical backups"
+    ],
+    "answer": "To allow rolling back part of a transaction without aborting the whole transaction",
+    "explanation": "SAVEPOINT marks a position inside a transaction, and ROLLBACK TO SAVEPOINT undoes changes made after that point. The outer transaction remains active and can be committed later.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 15,
+    "question": "Is PostgreSQL fully ACID compliant?",
+    "options": [
+      "Yes, it is fully ACID compliant",
+      "No, it provides only Atomicity and Durability",
+      "No, isolation is limited to Read Committed with no consistency guarantee",
+      "Yes, but only for single-row transactions"
+    ],
+    "answer": "Yes, it is fully ACID compliant",
+    "explanation": "PostgreSQL guarantees Atomicity, Consistency, Isolation, and Durability for transactions. WAL provides durability, and MVCC provides isolation across multiple levels.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 16,
+    "question": "What is the core rule of Write-Ahead Logging (WAL) in PostgreSQL?",
+    "options": [
+      "Changes are written to the log before the modified data pages are written to disk",
+      "Data pages are always flushed before the log",
+      "Log records are written only after a checkpoint completes",
+      "All changes are kept in memory until the transaction commits"
+    ],
+    "answer": "Changes are written to the log before the modified data pages are written to disk",
+    "explanation": "WAL requires log records describing changes to be flushed to durable storage before the corresponding data pages. After a crash, PostgreSQL replays the WAL to restore consistency.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 17,
+    "question": "How does PostgreSQL recover after a crash?",
+    "options": [
+      "By replaying the Write-Ahead Log (WAL)",
+      "By restoring from the last automatic full backup",
+      "By rebuilding all indexes from table data",
+      "By re-running all committed transactions from scratch"
+    ],
+    "answer": "By replaying the Write-Ahead Log (WAL)",
+    "explanation": "Since WAL records are flushed before data pages, the log contains everything needed to redo committed changes. Startup replays WAL from the last checkpoint to bring data files to a consistent state.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 18,
+    "question": "What is the purpose of checkpoints in PostgreSQL?",
+    "options": [
+      "They balance crash recovery time against I/O pressure by periodically flushing dirty pages",
+      "They create savepoints inside long transactions",
+      "They freeze transaction IDs to prevent wraparound",
+      "They force all clients to disconnect briefly"
+    ],
+    "answer": "They balance crash recovery time against I/O pressure by periodically flushing dirty pages",
+    "explanation": "Checkpoints write all dirty shared buffers to disk and record a WAL position. More frequent checkpoints shorten crash recovery but increase I/O load; fewer checkpoints do the opposite.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 19,
+    "question": "On what mechanism is streaming replication in PostgreSQL built?",
+    "options": [
+      "Continuous transfer of WAL records to standby servers",
+      "Periodic shipping of full database backups",
+      "Logical triggers firing on both primary and standby",
+      "Synchronization of shared buffer contents"
+    ],
+    "answer": "Continuous transfer of WAL records to standby servers",
+    "explanation": "Streaming replication sends WAL records from the primary to standby servers in real time. Standbys continuously apply these records to stay in sync.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 20,
+    "question": "What is Hot Standby in PostgreSQL replication?",
+    "options": [
+      "The ability to run read-only queries on a standby server during WAL replay",
+      "The ability to run write queries on a standby server",
+      "Automatic load-balanced writes across all replicas",
+      "A mode where the primary pauses WAL generation"
+    ],
+    "answer": "The ability to run read-only queries on a standby server during WAL replay",
+    "explanation": "Hot Standby allows standby servers to accept read-only connections while continuously replaying WAL. This enables scaling read workloads and provides near-real-time reporting.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 21,
+    "question": "How does logical replication differ from physical replication in PostgreSQL?",
+    "options": [
+      "Logical replication replicates changes at the level of SQL-level data objects rather than raw disk blocks",
+      "Logical replication copies entire database files byte-for-byte",
+      "Logical replication only works between identical PostgreSQL major versions on identical architectures",
+      "Logical replication transmits WAL records at the page level"
+    ],
+    "answer": "Logical replication replicates changes at the level of SQL-level data objects rather than raw disk blocks",
+    "explanation": "Logical replication streams decoded data changes for publications and subscriptions, allowing selective and cross-version replication. Physical replication transfers whole database blocks via WAL, producing an exact byte-level copy.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 22,
+    "question": "What does physical replication transfer between primary and standby servers?",
+    "options": [
+      "Entire database blocks through WAL records",
+      "Decoded row-level change events",
+      "SQL statements to be re-executed",
+      "Snapshot metadata only"
+    ],
+    "answer": "Entire database blocks through WAL records",
+    "explanation": "Physical replication streams WAL containing modified disk blocks, so the standby becomes an exact block-level copy of the primary. This requires matching PostgreSQL versions and architectures.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 23,
+    "question": "What architecture does PostgreSQL use to handle client connections?",
+    "options": [
+      "One dedicated backend process per client connection",
+      "A single shared thread pool for all connections",
+      "One thread per client inside one monolithic process",
+      "An event-loop with async handlers in one process"
+    ],
+    "answer": "One dedicated backend process per client connection",
+    "explanation": "PostgreSQL uses a multi-process model where each client connection gets its own backend process. These processes cooperate through shared memory areas such as shared buffers.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 24,
+    "question": "What is the purpose of shared buffers in PostgreSQL?",
+    "options": [
+      "To cache table and index pages from disk in a shared memory pool",
+      "To store WAL records before each transaction commits",
+      "To hold per-session sort and hash working memory",
+      "To queue client connection requests"
+    ],
+    "answer": "To cache table and index pages from disk in a shared memory pool",
+    "explanation": "Shared buffers form a common cache of data pages accessible by all backend processes. Most reads and writes are served from this pool, reducing disk I/O.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 25,
+    "question": "What is the role of WAL buffers in PostgreSQL?",
+    "options": [
+      "To temporarily accumulate WAL records in memory before they are flushed to disk",
+      "To cache frequently read index pages",
+      "To store vacuum statistics between checkpoints",
+      "To buffer incoming client queries"
+    ],
+    "answer": "To temporarily accumulate WAL records in memory before they are flushed to disk",
+    "explanation": "WAL buffers hold log records briefly so multiple changes can be grouped before writing to disk. Records are flushed to durable WAL storage at commit to guarantee durability.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 26,
+    "question": "What is work_mem used for in PostgreSQL?",
+    "options": [
+      "Per-operation working memory for sorts, hashes, and similar operations in a backend",
+      "The size of the shared page cache for all backends",
+      "The buffer where WAL records accumulate before flushing",
+      "The memory reserved exclusively for autovacuum workers"
+    ],
+    "answer": "Per-operation working memory for sorts, hashes, and similar operations in a backend",
+    "explanation": "work_mem limits the memory each sort, hash, or similar operation may use within a backend process. If an operation exceeds it, data spills to temporary disk files.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 27,
+    "question": "Which index type is best suited for containment queries on JSONB and arrays?",
+    "options": [
+      "GIN",
+      "B-tree",
+      "BRIN",
+      "Hash"
+    ],
+    "answer": "GIN",
+    "explanation": "GIN (Generalized Inverted Index) maps each element, such as a JSONB key or array element, to the rows containing it. This makes it ideal for containment queries, though it is slower to update than B-tree.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 28,
+    "question": "Which index type stores only a min/max summary per block range and suits large, physically ordered data like time-series logs?",
+    "options": [
+      "BRIN",
+      "GIN",
+      "GiST",
+      "SP-GiST"
+    ],
+    "answer": "BRIN",
+    "explanation": "BRIN (Block Range Index) keeps a tiny min/max summary for ranges of pages. It is effective only when values correlate with physical storage order, such as timestamps in append-only tables.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 29,
+    "question": "Which index type is a balanced tree of bounding predicates suited for geometry, range types, and nearest-neighbor searches?",
+    "options": [
+      "GiST",
+      "B-tree",
+      "Hash",
+      "BRIN"
+    ],
+    "answer": "GiST",
+    "explanation": "GiST (Generalized Search Tree) supports queries over geometric data, ranges, exclusion constraints, and nearest-neighbor ordering. It generalizes indexing to complex data shapes that B-trees cannot handle.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 30,
+    "question": "Which index type is designed for space-partitioned data such as points, quadtrees, k-d trees, and prefix trees?",
+    "options": [
+      "SP-GiST",
+      "GIN",
+      "BRIN",
+      "Hash"
+    ],
+    "answer": "SP-GiST",
+    "explanation": "SP-GiST (Space-Partitioned GiST) supports unbalanced, space-partitioning tree structures. It is well suited for data like IP addresses, points, and other naturally partitioned values.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 31,
+    "question": "What is the key limitation of Hash indexes in PostgreSQL?",
+    "options": [
+      "They support only equality comparisons, not ranges or sorting",
+      "They cannot be used on any column with a primary key",
+      "They are not WAL-logged and are unsafe after crashes since version 10",
+      "They store full table copies for each entry"
+    ],
+    "answer": "They support only equality comparisons, not ranges or sorting",
+    "explanation": "Hash indexes handle only equality lookups and cannot support range scans, ordering, or uniqueness across multiple columns. Since version 10 they are WAL-logged and crash-safe, but B-tree remains the general default.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 32,
+    "question": "What is an Index Only Scan in PostgreSQL?",
+    "options": [
+      "A scan that answers a query entirely from the index when visibility requirements are satisfied",
+      "A scan that reads only index pages but always fetches every heap tuple",
+      "A scan mode restricted to GIN indexes on JSONB columns",
+      "A scan that prohibits any use of the shared buffer cache"
+    ],
+    "answer": "A scan that answers a query entirely from the index when visibility requirements are satisfied",
+    "explanation": "An Index Only Scan retrieves all needed columns from the index without visiting the heap. PostgreSQL checks the visibility map to confirm tuples are all-visible; otherwise it must recheck the table.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 33,
+    "question": "What is a HOT (Heap-Only Tuples) update in PostgreSQL?",
+    "options": [
+      "An update that avoids inserting new entries into indexes when indexed columns did not change",
+      "An update performed while the server is in hot standby mode",
+      "An update that bypasses WAL logging for speed",
+      "An update that immediately rewrites the whole table"
+    ],
+    "answer": "An update that avoids inserting new entries into indexes when indexed columns did not change",
+    "explanation": "HOT updates create a new tuple version in the heap without adding index entries, provided no indexed column changed. This reduces index bloat and write amplification.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 34,
+    "question": "Why does PostgreSQL freeze transaction IDs during vacuuming?",
+    "options": [
+      "To prevent transaction ID wraparound, where old IDs could be mistaken for future ones",
+      "To reduce the size of B-tree indexes",
+      "To prepare the table for logical replication subscriptions",
+      "To convert rows into HOT-compatible tuples"
+    ],
+    "answer": "To prevent transaction ID wraparound, where old IDs could be mistaken for future ones",
+    "explanation": "Transaction IDs are finite, and without freezing, old rows could eventually appear as being from the future, breaking MVCC visibility. VACUUM marks old rows as frozen so their original IDs no longer matter.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 35,
+    "question": "What does a snapshot represent in PostgreSQL's MVCC model?",
+    "options": [
+      "A consistent view of committed data as seen by a transaction at a point in time",
+      "A physical copy of a database page saved to disk",
+      "A compressed backup of the entire cluster",
+      "A saved query execution plan reused across sessions"
+    ],
+    "answer": "A consistent view of committed data as seen by a transaction at a point in time",
+    "explanation": "A snapshot defines which row versions are visible to a transaction based on committed transaction IDs. This allows each transaction to see a consistent picture of the database despite concurrent changes.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 36,
+    "question": "In PostgreSQL's MVCC model, what does the xmin system column of a tuple identify?",
+    "options": [
+      "The transaction ID that created the tuple version",
+      "The transaction ID that deleted the tuple version",
+      "The oldest transaction ID still active at snapshot time",
+      "The transaction ID assigned by the autovacuum process"
+    ],
+    "answer": "The transaction ID that created the tuple version",
+    "explanation": "xmin stores the XID of the transaction that inserted the row version and is a core input to tuple visibility checks. xmax identifies the deleting/updating transaction, and snapshot xmin is a separate concept.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 37,
+    "question": "In PostgreSQL, what does the xmax system column of a row version indicate?",
+    "options": [
+      "The transaction that created the row version",
+      "The transaction ID that deleted or updated (or locked) the row version",
+      "The transaction ID of the earliest still-running transaction",
+      "The identifier of the last checkpoint before the row was written"
+    ],
+    "answer": "The transaction ID that deleted or updated (or locked) the row version",
+    "explanation": "xmax holds the XID of the transaction that replaced or deleted the tuple version; it is also set by transactions taking an exclusive row lock. Visibility rules combine xmax status with the CLOG to decide which version a snapshot sees.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 38,
+    "question": "Which transaction isolation level is the default in PostgreSQL?",
+    "options": [
+      "Read Uncommitted",
+      "Read Committed",
+      "Repeatable Read",
+      "Serializable"
+    ],
+    "answer": "Read Committed",
+    "explanation": "PostgreSQL defaults to Read Committed, which prevents dirty reads but permits non-repeatable reads and phantoms. Read Uncommitted is accepted in syntax but behaves as Read Committed.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 39,
+    "question": "Which technique does PostgreSQL use to implement the SERIALIZABLE isolation level?",
+    "options": [
+      "Serializable Snapshot Isolation (SSI)",
+      "Strict two-phase locking across all accessed tables",
+      "Optimistic locking with user-maintained version number columns",
+      "A global database-level write lock held for the transaction duration"
+    ],
+    "answer": "Serializable Snapshot Isolation (SSI)",
+    "explanation": "PostgreSQL implements SERIALIZABLE via SSI, which tracks serialization conflicts using predicate locks on snapshots. Transactions that could cause serialization anomalies are aborted with a serialization failure.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 40,
+    "question": "What is the principal concurrency benefit of MVCC in PostgreSQL?",
+    "options": [
+      "Readers do not block writers and writers do not block readers",
+      "It eliminates the possibility of deadlocks entirely",
+      "It guarantees serializable execution at every isolation level",
+      "It reduces the storage footprint of frequently updated tables"
+    ],
+    "answer": "Readers do not block writers and writers do not block readers",
+    "explanation": "MVCC keeps multiple row versions in the heap so reads operate on snapshots without acquiring blocking locks against writes. The trade-off is dead tuple accumulation requiring VACUUM.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 41,
+    "question": "What does a plain VACUUM (without FULL) do with space occupied by dead tuples?",
+    "options": [
+      "It rewrites the table into a new file to compact the pages",
+      "It removes dead tuples and marks their space as reusable within the existing file",
+      "It returns the space to the operating system immediately",
+      "It converts dead tuples into WAL records for replication"
+    ],
+    "answer": "It removes dead tuples and marks their space as reusable within the existing file",
+    "explanation": "Plain VACUUM scans the heap, removes dead tuple versions, and records freed space in the Free Space Map for reuse. It does not compact the table, shrink the file, or take an exclusive lock.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 42,
+    "question": "What distinguishes VACUUM FULL from a plain VACUUM?",
+    "options": [
+      "VACUUM FULL removes dead tuples only from indexes, plain VACUUM only from tables",
+      "VACUUM FULL rewrites the entire table into a new file and requires an ACCESS EXCLUSIVE lock",
+      "VACUUM FULL runs automatically via autovacuum, plain VACUUM must be run manually",
+      "VACUUM FULL updates planner statistics while plain VACUUM does not"
+    ],
+    "answer": "VACUUM FULL rewrites the entire table into a new file and requires an ACCESS EXCLUSIVE lock",
+    "explanation": "VACUUM FULL compacts storage by copying all live rows into a brand-new table file and swapping it in. This reclaims space back to the OS but blocks all concurrent access for the duration.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 43,
+    "question": "What is the purpose of the ANALYZE command?",
+    "options": [
+      "It removes dead tuple versions from tables and indexes",
+      "It collects table and column statistics used by the query planner",
+      "It verifies the structural consistency of indexes and repairs corrupt pages",
+      "It freezes transaction IDs to prevent wraparound"
+    ],
+    "answer": "It collects table and column statistics used by the query planner",
+    "explanation": "ANALYZE samples table contents and stores statistics such as distinct counts and histograms in pg_statistic. The planner uses this data to estimate row counts and choose plans.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 44,
+    "question": "How does PostgreSQL prevent transaction ID wraparound from corrupting data?",
+    "options": [
+      "VACUUM freezes old row versions so their XIDs can be safely reused",
+      "Transaction IDs are 64-bit and can never overflow",
+      "The server refuses all new writes once half the ID space is consumed",
+      "Checkpoints reset the transaction ID counter to zero"
+    ],
+    "answer": "VACUUM freezes old row versions so their XIDs can be safely reused",
+    "explanation": "XIDs are 32-bit and compared modulo the ID space, so old versions must be marked frozen (permanently visible) before their XIDs are reused. Aggressive anti-wraparound autovacuum performs this freezing.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 45,
+    "question": "Under which condition can an UPDATE qualify as a Heap-Only Tuple (HOT) update?",
+    "options": [
+      "The row was updated more than three times without an intervening VACUUM",
+      "No indexed column was modified and the new version fits on the same page",
+      "The table has no primary key and the update changes indexed columns",
+      "The update executes inside a REPEATABLE READ transaction"
+    ],
+    "answer": "No indexed column was modified and the new version fits on the same page",
+    "explanation": "A HOT update creates the new tuple version on the same page and skips inserting new index entries by chaining through the old version. This avoids index bloat and reduces WAL volume.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 46,
+    "question": "What does a BRIN index store, and why is it so compact?",
+    "options": [
+      "A full sorted copy of the indexed values in B-tree leaf pages",
+      "An inverted mapping from each element to the rows containing it",
+      "Only summary data (min/max per block range), effective when values correlate with physical order",
+      "Bitmap row identifiers for every tuple in the table"
+    ],
+    "answer": "Only summary data (min/max per block range), effective when values correlate with physical order",
+    "explanation": "BRIN stores a tiny min/max summary per range of heap pages instead of one entry per row. The planner skips entire page ranges whose summary cannot match the predicate, which works only when physical order tracks value order, as in time-series tables.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 47,
+    "question": "Which index type is designed for containment queries on arrays, JSONB, and full-text search?",
+    "options": [
+      "GIN",
+      "BRIN",
+      "Hash",
+      "SP-GiST"
+    ],
+    "answer": "GIN",
+    "explanation": "GIN is a generalized inverted index mapping each element (array item, JSONB key/value, lexeme) to the rows containing it. This makes containment queries fast, at the cost of slower updates.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 48,
+    "question": "Which index type is a balanced tree of bounding predicates suited to geometry, range types, and nearest-neighbor queries?",
+    "options": [
+      "GiST",
+      "GIN",
+      "B-tree",
+      "BRIN"
+    ],
+    "answer": "GiST",
+    "explanation": "GiST builds a balanced tree of bounding structures that supports geometric data, range types, exclusion constraints, and nearest-neighbor ordering via the <-> distance operator. GIN is inverted, B-tree is ordered scalar, and BRIN is block-range summaries.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 49,
+    "question": "Which class of data structures does SP-GiST best support?",
+    "options": [
+      "Space-partitioned, non-balanced trees such as quadtrees, k-d trees, and prefix (radix) trees",
+      "Balanced multi-way trees with bounding boxes",
+      "Inverted lists mapping lexemes to row identifiers",
+      "Block-range summaries of physically ordered data"
+    ],
+    "answer": "Space-partitioned, non-balanced trees such as quadtrees, k-d trees, and prefix (radix) trees",
+    "explanation": "SP-GiST (Space-Partitioned GiST) supports disk-based implementations of partitioning trees that divide space into non-overlapping regions. Typical uses include points, IP addresses, and prefix-based data.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 50,
+    "question": "Which statement accurately describes PostgreSQL hash indexes?",
+    "options": [
+      "They support range scans and ordering operations on indexed columns",
+      "They enforce uniqueness across multiple columns like a B-tree",
+      "They support only equality lookups and are WAL-logged and crash-safe since PostgreSQL 10",
+      "They store min/max summaries per page range to accelerate sequential scans"
+    ],
+    "answer": "They support only equality lookups and are WAL-logged and crash-safe since PostgreSQL 10",
+    "explanation": "Hash indexes handle only equality operators, cannot enforce unique constraints, and cannot serve ranges or sorting. Since PostgreSQL 10 they are WAL-logged and crash-safe, and can be smaller than a B-tree on long keys.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 51,
+    "question": "Which index type does PostgreSQL create by default with CREATE INDEX?",
+    "options": [
+      "Hash",
+      "GiST",
+      "B-tree",
+      "GIN"
+    ],
+    "answer": "B-tree",
+    "explanation": "Without a USING clause, CREATE INDEX builds a B-tree. B-trees handle equality, range, and ordering queries, making them the general-purpose default.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 52,
+    "question": "What must generally be true for the planner to choose an Index Only Scan without heap fetches?",
+    "options": [
+      "The relevant heap pages must be marked all-visible in the Visibility Map so heap access can be avoided",
+      "The table must have no indexes besides the one being scanned",
+      "The query must contain an aggregate function over all rows",
+      "The table must have been rewritten by VACUUM FULL immediately beforehand"
+    ],
+    "answer": "The relevant heap pages must be marked all-visible in the Visibility Map so heap access can be avoided",
+    "explanation": "An Index Only Scan returns values directly from the index, but correctness requires confirming tuple visibility. The Visibility Map's all-visible bit lets PostgreSQL skip heap pages entirely; stale maps cause heap fetches.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 53,
+    "question": "What information does the Visibility Map maintain?",
+    "options": [
+      "Per-page flags indicating whether a page is all-visible and all-frozen",
+      "A list of all active transaction snapshots",
+      "The amount of free space available on each heap page",
+      "The mapping of logical row identifiers to physical heap locations"
+    ],
+    "answer": "Per-page flags indicating whether a page is all-visible and all-frozen",
+    "explanation": "The Visibility Map stores two bits per heap page: all-visible and all-frozen. It accelerates VACUUM (skipping clean pages) and enables index-only scans.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 54,
+    "question": "Why does PostgreSQL record changes in the WAL before writing modified data pages to disk?",
+    "options": [
+      "To allow the buffer cache to be bypassed during large updates",
+      "So committed changes are durable and recoverable after a crash via WAL replay",
+      "To convert physical page changes into logical replication events",
+      "To reduce the size of indexes on frequently updated columns"
+    ],
+    "answer": "So committed changes are durable and recoverable after a crash via WAL replay",
+    "explanation": "Write-Ahead Logging guarantees that the log record describing a change reaches disk before the data page it affects. After a crash, PostgreSQL replays the WAL to restore consistency.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 55,
+    "question": "What is the main effect of a checkpoint in PostgreSQL?",
+    "options": [
+      "It flushes all dirty shared buffers to disk, bounding the amount of WAL that must be replayed during recovery",
+      "It truncates the WAL entirely and resets the transaction ID counter",
+      "It transfers WAL records synchronously to all standby servers",
+      "It takes a consistent snapshot of every active transaction"
+    ],
+    "answer": "It flushes all dirty shared buffers to disk, bounding the amount of WAL that must be replayed during recovery",
+    "explanation": "At a checkpoint, the checkpointer writes all dirty buffers so pages on disk are current up to that WAL position. Recovery only needs to replay WAL after the last checkpoint, trading recovery time against I/O pressure.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 56,
+    "question": "On what mechanism is PostgreSQL's streaming (physical) replication built?",
+    "options": [
+      "Continuous transfer of WAL records from the primary to the standby, which replays them",
+      "Periodic logical exports of changed rows through publications",
+      "Block-level copies produced by the checkpointer at each checkpoint",
+      "Trigger-based capture of DML into replication tables"
+    ],
+    "answer": "Continuous transfer of WAL records from the primary to the standby, which replays them",
+    "explanation": "Physical streaming replication ships the primary's WAL stream to standby servers, which apply the same byte-level changes. This yields identical physical replicas requiring the same major version and architecture.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 57,
+    "question": "What characterizes logical replication as opposed to physical replication?",
+    "options": [
+      "It replicates entire database blocks through WAL into a byte-for-byte identical copy",
+      "It replicates row-level changes selected by publications, allowing table-level filtering and cross-version use",
+      "It requires the standby to run the same major version and CPU architecture",
+      "It replicates only DDL statements, never DML"
+    ],
+    "answer": "It replicates row-level changes selected by publications, allowing table-level filtering and cross-version use",
+    "explanation": "Logical replication uses logical decoding to send row changes from publications to subscriptions, so tables can be selected individually. Standbys need not be byte-identical, enabling cross-version and selective replication.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 58,
+    "question": "What does Hot Standby enable on a streaming replication standby server?",
+    "options": [
+      "Write-ahead log archiving to remote storage",
+      "Read-only queries while WAL replay continues",
+      "Automatic failover with zero data loss",
+      "Bidirectional multi-master replication"
+    ],
+    "answer": "Read-only queries while WAL replay continues",
+    "explanation": "Hot Standby allows clients to run read-only queries on the standby during recovery. Write activity and DDL remain disallowed, and failover requires external tooling.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 59,
+    "question": "Which command sequence implements two-phase commit in PostgreSQL?",
+    "options": [
+      "BEGIN DISTRIBUTED followed by COMMIT DISTRIBUTED",
+      "PREPARE TRANSACTION followed by COMMIT PREPARED",
+      "SAVEPOINT followed by RELEASE SAVEPOINT",
+      "START TWO-PHASE followed by FINALIZE TRANSACTION"
+    ],
+    "answer": "PREPARE TRANSACTION followed by COMMIT PREPARED",
+    "explanation": "PREPARE TRANSACTION durably records the transaction state and detaches it from the session; COMMIT PREPARED (or ROLLBACK PREPARED) finalizes it later, even after a crash. This supports externally coordinated distributed transactions.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 60,
+    "question": "What is the role of shared_buffers in PostgreSQL's memory architecture?",
+    "options": [
+      "Per-backend memory used for sorting and hash operations",
+      "A shared memory pool caching table and index pages read from disk",
+      "A buffer that accumulates WAL records before they are flushed",
+      "Memory reserved exclusively for the checkpointer process"
+    ],
+    "answer": "A shared memory pool caching table and index pages read from disk",
+    "explanation": "shared_buffers is a common region where all backend processes cache table and index pages, serving as the first defense against disk I/O. WAL buffers are a separate shared area, and work_mem is per-operation.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 61,
+    "question": "How is work_mem allocated in PostgreSQL?",
+    "options": [
+      "Once per client connection and held for its entire lifetime",
+      "Per sort or hash operation within a backend, potentially several times per query",
+      "Globally in shared memory, divided equally among all backends",
+      "Only for VACUUM and index maintenance operations"
+    ],
+    "answer": "Per sort or hash operation within a backend, potentially several times per query",
+    "explanation": "work_mem limits memory for each individual sort or hash node; a complex query can run multiple such operations concurrently, each consuming up to work_mem. maintenance_work_mem is the analogous setting for VACUUM and index builds.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 62,
+    "question": "Which statement describes PostgreSQL's process architecture for client connections?",
+    "options": [
+      "All clients are served by a single multithreaded dispatcher process",
+      "Each client connection gets a dedicated backend process spawned by the postmaster",
+      "Connections are handled by a pool of interchangeable threads inside shared memory",
+      "Each database instance spawns one process per table being accessed"
+    ],
+    "answer": "Each client connection gets a dedicated backend process spawned by the postmaster",
+    "explanation": "PostgreSQL uses a multi-process model: the postmaster forks one backend process per client connection. Backends cooperate through shared memory such as shared_buffers and WAL buffers.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 63,
+    "question": "What does ROLLBACK TO SAVEPOINT do within a transaction?",
+    "options": [
+      "Aborts the entire transaction and closes the connection",
+      "Undoes changes made after the named savepoint while keeping the transaction active",
+      "Commits all changes made up to the named savepoint permanently",
+      "Duplicates the transaction so the savepoint state runs in parallel"
+    ],
+    "answer": "Undoes changes made after the named savepoint while keeping the transaction active",
+    "explanation": "Savepoints mark intermediate points in a transaction; rolling back to one reverts only subsequent changes without aborting the transaction. This permits partial error recovery inside long transactions.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 64,
+    "question": "At the Read Committed isolation level, which anomalies can still occur?",
+    "options": [
+      "Dirty reads and lost updates",
+      "Non-repeatable reads and phantom reads",
+      "Only serialization anomalies",
+      "No anomalies; Read Committed is fully serializable"
+    ],
+    "answer": "Non-repeatable reads and phantom reads",
+    "explanation": "Read Committed prevents dirty reads but takes a fresh snapshot per statement, so re-reading a row can yield different values or extra matching rows. Repeatable Read or Serializable is required to eliminate them.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 65,
+    "question": "How does PostgreSQL's REPEATABLE READ level differ from the SQL standard's definition?",
+    "options": [
+      "It is weaker than the standard level, allowing phantom reads to occur",
+      "It behaves as snapshot isolation, preventing non-repeatable reads and phantoms, but may fail with a serialization error",
+      "It fully serializes transactions using two-phase locking",
+      "It applies only to SELECT statements, leaving DML at Read Committed"
+    ],
+    "answer": "It behaves as snapshot isolation, preventing non-repeatable reads and phantoms, but may fail with a serialization error",
+    "explanation": "PostgreSQL's REPEATABLE READ uses a single transaction-start snapshot, which is stricter than the SQL standard minimum and prevents phantoms. Concurrent conflicting updates can still abort a transaction with 'could not serialize access'.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 66,
+    "question": "What is the function of the commit log (CLOG/pg_xact) in PostgreSQL?",
+    "options": [
+      "It stores full copies of modified rows for undo operations",
+      "It records the commit status of each transaction so tuple visibility can be determined",
+      "It logs all SQL statements executed by backends for auditing",
+      "It tracks which WAL segments have already been archived"
+    ],
+    "answer": "It records the commit status of each transaction so tuple visibility can be determined",
+    "explanation": "The CLOG stores each transaction's status (in-progress, committed, aborted, sub-committed) using a few bits per transaction. MVCC visibility checks consult it to decide whether a tuple version is visible to a snapshot.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 67,
+    "question": "How does PostgreSQL respond when a deadlock is detected?",
+    "options": [
+      "It waits until one of the connections is closed manually",
+      "It aborts one of the deadlocked transactions with an error, allowing the others to proceed",
+      "It rolls back all concurrent transactions in the database",
+      "It automatically upgrades the weaker lock to break the cycle"
+    ],
+    "answer": "It aborts one of the deadlocked transactions with an error, allowing the others to proceed",
+    "explanation": "The deadlock detector runs after the lock wait exceeds deadlock_timeout (1 second by default) and breaks cycles by terminating a victim transaction with an error. The remaining transactions continue normally.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 68,
+    "question": "How does a table's fillfactor influence update behavior?",
+    "options": [
+      "A lower fillfactor leaves free space on pages, increasing the chance of HOT updates",
+      "A higher fillfactor guarantees the index stays synchronized with the heap",
+      "Fillfactor only affects VACUUM FULL and has no effect on normal updates",
+      "Fillfactor controls the maximum number of rows allowed per table across all pages"
+    ],
+    "answer": "A lower fillfactor leaves free space on pages, increasing the chance of HOT updates",
+    "explanation": "Fillfactor sets the percentage of each page packed during table creation or rewrite. Reserving free space lets updated tuple versions remain on the same page, which is a prerequisite for HOT updates that avoid index churn.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 69,
+    "question": "When is the visibility snapshot refreshed at the Read Committed isolation level?",
+    "options": [
+      "Once at the start of the transaction and reused until commit",
+      "At the start of each statement within the transaction",
+      "Before every individual row fetch during a scan",
+      "Only when the transaction executes its first write"
+    ],
+    "answer": "At the start of each statement within the transaction",
+    "explanation": "Read Committed takes a new snapshot per statement, so each statement sees rows committed just before it began. Repeatable Read instead takes one snapshot at the transaction's first statement and reuses it throughout.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 70,
+    "question": "What does the WAL writer background process do?",
+    "options": [
+      "Writes dirty shared buffers of table pages to disk at checkpoints",
+      "Periodically flushes WAL buffers in shared memory to disk",
+      "Spawns backend processes for incoming client connections",
+      "Cleans up dead tuples on tables exceeding autovacuum thresholds"
+    ],
+    "answer": "Periodically flushes WAL buffers in shared memory to disk",
+    "explanation": "The WAL writer flushes accumulated WAL records from the WAL buffers to persistent storage at regular intervals, reducing the work each backend must do at commit. The checkpointer writes data pages, and autovacuum workers handle dead tuples.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 71,
+    "question": "What mechanism protects PostgreSQL against transaction ID (XID) wraparound data loss?",
+    "options": [
+      "Aggressive anti-wraparound VACUUM that freezes tuples before their old XIDs could reappear as 'in the future'",
+      "Automatic conversion of all tuple-header XIDs to 64-bit values at runtime",
+      "Rebuilding all indexes periodically to reset transaction counters",
+      "Assigning each table its own independent 32-bit XID namespace"
+    ],
+    "answer": "Aggressive anti-wraparound VACUUM that freezes tuples before their old XIDs could reappear as 'in the future'",
+    "explanation": "When XID age approaches the wraparound boundary, autovacuum forces an aggressive vacuum that freezes tuples (sets them permanently valid), preventing old XIDs from being reused and misinterpreted. 64-bit XIDs exist internally but tuple headers still store 32-bit values.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 72,
+    "question": "Under what condition does a PostgreSQL UPDATE qualify as a Heap-Only Tuple (HOT) update?",
+    "options": [
+      "No indexed column was modified AND the new tuple version fits on the same page as the old one",
+      "The table has no indexes defined on any column",
+      "The UPDATE statement does not use a WHERE clause",
+      "The transaction runs at the READ COMMITTED isolation level"
+    ],
+    "answer": "No indexed column was modified AND the new tuple version fits on the same page as the old one",
+    "explanation": "HOT updates create a new heap tuple but skip index insertions because no indexed values changed; the old tuple is updated to point to the new version. Both the indexed-column condition and available page space are required.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 73,
+    "question": "What is the primary purpose of the full_page_writes setting in PostgreSQL?",
+    "options": [
+      "To write the entire content of a page to WAL on its first modification after a checkpoint, protecting against torn-page corruption",
+      "To write a complete copy of every modified page to WAL on every commit for audit purposes",
+      "To enable page-level checksum verification on all data files",
+      "To guarantee that WAL segments are exactly 16MB in size"
+    ],
+    "answer": "To write the entire content of a page to WAL on its first modification after a checkpoint, protecting against torn-page corruption",
+    "explanation": "OS-level writes can flush only part of an 8KB page if a crash occurs mid-write. Writing the full page image to WAL after each checkpoint ensures recovery can reconstruct a consistent page from WAL alone.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 74,
+    "question": "How does PostgreSQL's Serializable Snapshot Isolation (SSI) detect serialization anomalies?",
+    "options": [
+      "It takes exclusive row locks on every row read by serializable transactions until commit",
+      "It tracks read-write conflicts via predicate locks (SIReadLocks) and aborts transactions participating in a dangerous cycle structure",
+      "It serializes all serializable transactions through a single global commit queue",
+      "It assigns timestamps and restarts any transaction whose read timestamp overlaps another's write"
+    ],
+    "answer": "It tracks read-write conflicts via predicate locks (SIReadLocks) and aborts transactions participating in a dangerous cycle structure",
+    "explanation": "SSI records rw-antidependencies between concurrent snapshots using predicate locks. When a dangerous structure (e.g., two consecutive rw edges in a potential cycle) forms, one transaction is aborted with a serialization failure to guarantee serializability.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 75,
+    "question": "Which statement correctly describes VACUUM FULL in PostgreSQL?",
+    "options": [
+      "It rewrites the entire table into a new file to compact storage, requiring an ACCESS EXCLUSIVE lock",
+      "It removes dead tuples in place while allowing concurrent reads and writes",
+      "It only refreshes optimizer statistics without modifying data files",
+      "It defragments heap pages incrementally using the Free Space Map without blocking access"
+    ],
+    "answer": "It rewrites the entire table into a new file to compact storage, requiring an ACCESS EXCLUSIVE lock",
+    "explanation": "VACUUM FULL copies all live tuples into a fresh relfilenode and swaps them, fully reclaiming space but blocking all concurrent access. Plain VACUUM is the non-blocking variant that does not compact storage.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 76,
+    "question": "How does a BRIN index determine which heap blocks must be read for a query?",
+    "options": [
+      "It stores min/max summary values per block range and skips ranges whose summaries cannot satisfy the predicate",
+      "It maintains an inverted mapping from each individual value to a posting list of tuple IDs",
+      "It organizes bounding boxes in a balanced tree of predicates",
+      "It computes a hash of each value and follows the hash bucket to heap tuples"
+    ],
+    "answer": "It stores min/max summary values per block range and skips ranges whose summaries cannot satisfy the predicate",
+    "explanation": "BRIN stores compact per-range metadata (min/max, default 128 pages per range). It is extremely small and effective only when column values correlate strongly with physical row order, such as timestamps in append-only tables.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 77,
+    "question": "What is the purpose of the GIN fastupdate mechanism and its associated pending list?",
+    "options": [
+      "It defers GIN index insertions by accumulating entries in an unordered pending list, flushed in bulk when the list limit is exceeded or during cleanup",
+      "It caches frequently queried GIN keys in shared memory to avoid heap fetches",
+      "It enables GIN indexes to enforce uniqueness across array elements",
+      "It parallelizes GIN index builds across multiple background workers"
+    ],
+    "answer": "It defers GIN index insertions by accumulating entries in an unordered pending list, flushed in bulk when the list limit is exceeded or during cleanup",
+    "explanation": "GIN indexes are expensive to update per-tuple, so fastupdate (controlled by gin_pending_list_limit) buffers insertions. This trades faster writes for slower scans, which must scan the pending list in addition to the indexed entries.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 78,
+    "question": "Which statement about PostgreSQL hash indexes is accurate for version 10 and later?",
+    "options": [
+      "They are fully WAL-logged and crash-safe, but support only equality lookups and cannot enforce uniqueness or support range scans",
+      "They are not written to WAL and are automatically rebuilt after every crash recovery",
+      "They support both range scans and equality lookups using a linear hash grid",
+      "They can substitute for B-tree indexes in ORDER BY queries on hashed columns"
+    ],
+    "answer": "They are fully WAL-logged and crash-safe, but support only equality lookups and cannot enforce uniqueness or support range scans",
+    "explanation": "Before PostgreSQL 10, hash indexes were not WAL-logged and required manual rebuilding. Since 10 they are durable and replicated, but they remain limited to equality and cannot guarantee uniqueness across multiple columns.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 79,
+    "question": "Which two per-page state flags does PostgreSQL's visibility map record?",
+    "options": [
+      "all-visible and all-frozen",
+      "committed and aborted",
+      "dirty and pinned",
+      "min-value and max-value"
+    ],
+    "answer": "all-visible and all-frozen",
+    "explanation": "The all-visible bit enables index-only scans by proving every tuple on the page is visible to all snapshots. The all-frozen bit (added in 9.6) lets anti-wraparound vacuum skip pages entirely.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 80,
+    "question": "What happens when a table's maximum unfrozen XID age exceeds autovacuum_freeze_max_age?",
+    "options": [
+      "Autovacuum launches an aggressive anti-wraparound vacuum on the table, even if per-table autovacuum was disabled",
+      "The table is automatically rewritten using VACUUM FULL",
+      "PostgreSQL blocks all new INSERTs on the table until a manual vacuum completes",
+      "The entire cluster shuts down immediately until a manual VACUUM is issued"
+    ],
+    "answer": "Autovacuum launches an aggressive anti-wraparound vacuum on the table, even if per-table autovacuum was disabled",
+    "explanation": "Anti-wraparound vacuum is a safety measure that cannot be disabled via per-table storage parameters; it scans all pages and freezes tuples. A cluster shutdown only occurs if wraparound vacuum cannot keep up and XIDs approach exhaustion.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 81,
+    "question": "What information does the pg_xact structure (formerly pg_clog) store?",
+    "options": [
+      "The commit status of every transaction (in progress, committed, aborted, subcommitted) using two bits per transaction",
+      "The WAL location of each transaction's commit record for recovery replay",
+      "A per-transaction snapshot of all tuples it modified",
+      "The row-level lock ownership for each active transaction"
+    ],
+    "answer": "The commit status of every transaction (in progress, committed, aborted, subcommitted) using two bits per transaction",
+    "explanation": "pg_xact is the commit log consulted during MVCC visibility checks. Two bits encode four possible statuses, keeping the structure extremely compact relative to transaction volume.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 82,
+    "question": "How does the READ COMMITTED isolation level in PostgreSQL obtain its MVCC snapshot?",
+    "options": [
+      "A new snapshot is taken at the start of each statement within the transaction",
+      "A single snapshot is taken at the first statement and reused for the entire transaction",
+      "A snapshot is refreshed on every individual row fetch during execution",
+      "No snapshot is used; visibility is derived directly from WAL replay state"
+    ],
+    "answer": "A new snapshot is taken at the start of each statement within the transaction",
+    "explanation": "READ COMMITTED takes a fresh snapshot per statement, so each statement sees rows committed by concurrent transactions up to that moment. This permits non-repeatable reads and phantoms within one transaction.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 83,
+    "question": "What does a PostgreSQL checkpoint primarily accomplish?",
+    "options": [
+      "It flushes all dirty pages from shared buffers to disk and writes a checkpoint record to WAL, bounding the WAL that must be replayed during recovery",
+      "It creates a consistent physical backup of the entire cluster in base backup format",
+      "It removes all dead tuples accumulated since the previous checkpoint",
+      "It archives all completed WAL segments to the archive directory"
+    ],
+    "answer": "It flushes all dirty pages from shared buffers to disk and writes a checkpoint record to WAL, bounding the WAL that must be replayed during recovery",
+    "explanation": "Because full page images are only written to WAL after a checkpoint, recovery never needs to replay further back than the last checkpoint. Checkpoint frequency balances recovery time against concentrated I/O pressure.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 84,
+    "question": "What is the consequence of setting synchronous_commit = off in PostgreSQL?",
+    "options": [
+      "COMMIT returns without waiting for its WAL records to reach disk, risking loss of recently committed transactions after a crash but never causing data corruption",
+      "The primary suspends WAL streaming to standbys until the setting is restored",
+      "Transactions bypass the WAL entirely, which can leave indexes and heap inconsistent",
+      "WAL records are buffered in memory and flushed only at the next checkpoint"
+    ],
+    "answer": "COMMIT returns without waiting for its WAL records to reach disk, risking loss of recently committed transactions after a crash but never causing data corruption",
+    "explanation": "WAL is still written; only the flush-at-commit wait is skipped, so acknowledgment happens before durability is guaranteed. A crash may lose a small window of committed transactions, but the system remains internally consistent.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 85,
+    "question": "In PostgreSQL logical replication, what is required on the publisher for UPDATE or DELETE operations to be replicated for a table?",
+    "options": [
+      "The table must have a replica identity (PRIMARY KEY by default, or REPLICA IDENTITY FULL / USING INDEX) so changed rows can be identified",
+      "The table must be published in a slot with hot_standby_feedback enabled on the subscriber",
+      "The table must contain no foreign keys and reside in the default tablespace",
+      "The subscriber must acquire an ACCESS EXCLUSIVE lock on the table during every sync"
+    ],
+    "answer": "The table must have a replica identity (PRIMARY KEY by default, or REPLICA IDENTITY FULL / USING INDEX) so changed rows can be identified",
+    "explanation": "UPDATE and DELETE are published as changed-row identities that the subscriber uses to locate target rows. Without a replica identity, only INSERTs can be replicated for that table.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 86,
+    "question": "What risk do PREPARE TRANSACTION calls pose if COMMIT PREPARED is never issued?",
+    "options": [
+      "The in-doubt transaction retains its locks and pins the XID horizon indefinitely, blocking vacuum cleanup of rows it touched",
+      "The prepared transaction is automatically rolled back at the next checkpoint",
+      "The transaction is forwarded to the standby and committed there automatically",
+      "The transaction's target tablespace becomes read-only until resolution"
+    ],
+    "answer": "The in-doubt transaction retains its locks and pins the XID horizon indefinitely, blocking vacuum cleanup of rows it touched",
+    "explanation": "A prepared (in-doubt) transaction persists across restarts until resolved, holding locks and preventing VACUUM from advancing the xmin horizon. max_prepared_transactions=0 disables two-phase commit to avoid orphaned transactions.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 87,
+    "question": "In PostgreSQL, when is the snapshot taken for a REPEATABLE READ transaction?",
+    "options": [
+      "At the first non-transaction-control statement of the transaction",
+      "Freshly at the start of every statement, identical to READ COMMITTED",
+      "At the moment SET TRANSACTION ISOLATION LEVEL is executed",
+      "At COMMIT time, to verify consistency before finalizing writes"
+    ],
+    "answer": "At the first non-transaction-control statement of the transaction",
+    "explanation": "REPEATABLE READ uses a single snapshot established by the first query, making the whole transaction see a consistent view of the database. Unlike READ COMMITTED, later commits by other transactions remain invisible for its entire duration.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 88,
+    "question": "How does lowering a heap table's fillfactor improve update performance?",
+    "options": [
+      "It leaves free space on each page so updated tuples stay on the same page, enabling HOT updates and reducing bloat",
+      "It compresses each heap page by the remaining percentage to shrink disk usage",
+      "It caps the fraction of shared_buffers a single sequential scan may evict",
+      "It reserves page space exclusively for future index tuple insertions"
+    ],
+    "answer": "It leaves free space on each page so updated tuples stay on the same page, enabling HOT updates and reducing bloat",
+    "explanation": "A lower fillfactor (default 100) reserves per-page headroom so UPDATEs can place new versions on the same page. This satisfies the HOT update condition, avoiding new index entries and cross-page tuple forwarding.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 89,
+    "question": "Which lock mode does a standard VACUUM (without FULL) acquire on the target table?",
+    "options": [
+      "SHARE UPDATE EXCLUSIVE, which blocks DDL and other vacuums but permits concurrent reads and writes",
+      "ACCESS EXCLUSIVE, blocking all access until vacuum completes",
+      "ACCESS SHARE only, permitting full DDL during the vacuum",
+      "ROW EXCLUSIVE, blocking only conflicting row modifications"
+    ],
+    "answer": "SHARE UPDATE EXCLUSIVE, which blocks DDL and other vacuums but permits concurrent reads and writes",
+    "explanation": "SHARE UPDATE EXCLUSIVE is self-conflicting so only one vacuum or DDL maintenance operation runs per table, yet ordinary SELECT/INSERT/UPDATE/DELETE proceed. Only VACUUM FULL demands ACCESS EXCLUSIVE.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 90,
+    "question": "Which algorithm does PostgreSQL's buffer manager use to select a victim buffer when the shared buffer pool is full?",
+    "options": [
+      "The clock-sweep algorithm, which decrements per-buffer usage counts on each pass and evicts an unpinned buffer whose count reaches zero",
+      "Strict least-recently-used (LRU) using a global access timestamp on each buffer",
+      "Random eviction restricted to buffers unmodified since the last checkpoint",
+      "FIFO eviction ordered strictly by buffer allocation sequence"
+    ],
+    "answer": "The clock-sweep algorithm, which decrements per-buffer usage counts on each pass and evicts an unpinned buffer whose count reaches zero",
+    "explanation": "Clock-sweep approximates LRU cheaply: each buffer access increments a usage counter, and the clock hand decrements counters as it sweeps. Buffers heavily reused retain counts above zero and survive eviction.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 91,
+    "question": "What additional capability does wal_level = logical provide compared to wal_level = replica?",
+    "options": [
+      "It adds the information required to decode WAL into logical row-level changes, enabling logical replication slots and logical decoding",
+      "It increases the default WAL segment size to 64MB for higher throughput",
+      "It forces synchronous_commit for all transactions on standby servers",
+      "It converts WAL records into SQL statement format for every write"
+    ],
+    "answer": "It adds the information required to decode WAL into logical row-level changes, enabling logical replication slots and logical decoding",
+    "explanation": "logical level writes extra tuple identity data into WAL so plugins and publications can translate physical records into per-row changes. Streaming physical replication works at the lower replica level without this overhead.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 92,
+    "question": "What is the purpose of hint bits in PostgreSQL tuple headers?",
+    "options": [
+      "They cache a transaction's commit status (learned from pg_xact) in the tuple infomask, avoiding repeated commit-log lookups during visibility checks",
+      "They hint the planner that a tuple is a likely target of an upcoming UPDATE",
+      "They instruct the background writer to prioritize flushing the tuple's page",
+      "They store partial index keys used to accelerate B-tree descent"
+    ],
+    "answer": "They cache a transaction's commit status (learned from pg_xact) in the tuple infomask, avoiding repeated commit-log lookups during visibility checks",
+    "explanation": "After checking pg_xact for xmin or xmax status, a backend may set a hint bit recording committed/aborted status directly on the tuple. Subsequent visibility checks skip the CLOG lookup, though hint-bit writes dirty the page.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 93,
+    "question": "Why can an Index Only Scan still report heap fetches in EXPLAIN ANALYZE output?",
+    "options": [
+      "Heap pages lacking the all-visible flag in the visibility map must be visited to verify tuple visibility",
+      "The heap must always be accessed to retrieve xmin and xmax from every tuple",
+      "Heap fetches occur only when the plan includes an ORDER BY clause",
+      "B-tree leaf pages store only tuple IDs and never the indexed values"
+    ],
+    "answer": "Heap pages lacking the all-visible flag in the visibility map must be visited to verify tuple visibility",
+    "explanation": "Index-only scans return data purely from the index only when the source page is marked all-visible in the visibility map. Recent writes and vacuum lag cause heap fetches to check tuple visibility per row.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 94,
+    "question": "What does B-tree deduplication, introduced in PostgreSQL 13, accomplish?",
+    "options": [
+      "It merges duplicate index entries into posting-list tuples holding multiple TIDs, reducing index size and write amplification",
+      "It detects and removes duplicate rows from the heap during REINDEX",
+      "It enforces UNIQUE constraints by hashing keys rather than comparing them",
+      "It collapses duplicate B-tree pages using suffix truncation of internal keys"
+    ],
+    "answer": "It merges duplicate index entries into posting-list tuples holding multiple TIDs, reducing index size and write amplification",
+    "explanation": "Deduplication packs equal keys into a single posting-list tuple referencing many heap TIDs, shrinking non-unique indexes and delaying page splits. Suffix truncation of internal-page keys is a separate long-standing B-tree feature.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 95,
+    "question": "What role does the deadlock_timeout setting play in PostgreSQL lock management?",
+    "options": [
+      "It defines how long a backend waits on a lock before initiating deadlock detection, since checking earlier adds overhead for every lock wait",
+      "It is the maximum duration any transaction may hold a lock before being automatically aborted",
+      "It sets how long advisory locks remain valid after the owning session disconnects",
+      "It determines queue priority ordering between conflicting read and write lock requests"
+    ],
+    "answer": "It defines how long a backend waits on a lock before initiating deadlock detection, since checking earlier adds overhead for every lock wait",
+    "explanation": "A backend sleeps on an ungranted lock for deadlock_timeout (default 1 second) before waking to run the deadlock detector. Lower values detect deadlocks faster but increase CPU cost of routine lock waits.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 96,
+    "question": "Which index type can back an EXCLUDE constraint using non-equality operators such as range overlap (&&)?",
+    "options": [
+      "GiST, which supports arbitrary operator strategies through operator classes such as those for ranges and geometry",
+      "Hash, because exclusions can always be expressed as equality comparisons",
+      "BRIN, because block-range summaries inherently exclude overlapping values",
+      "B-tree, which natively supports all comparison operators for constraints"
+    ],
+    "answer": "GiST, which supports arbitrary operator strategies through operator classes such as those for ranges and geometry",
+    "explanation": "EXCLUDE constraints require an access method able to index the constraint's operators; GiST operator classes (e.g., for range types, with btree_gist for scalars) provide this. Hash and BRIN cannot serve as exclusion constraint indexes.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 97,
+    "question": "Which class of data structures is SP-GiST designed to index?",
+    "options": [
+      "Space-partitioning, unbalanced trees such as quadtrees, k-d trees, and radix (prefix) trees",
+      "Balanced trees of bounding boxes used for range and nearest-neighbor queries",
+      "Inverted lists mapping values to posting lists of heap tuple IDs",
+      "Compact block-range summaries over physically ordered data"
+    ],
+    "answer": "Space-partitioning, unbalanced trees such as quadtrees, k-d trees, and radix (prefix) trees",
+    "explanation": "SP-GiST (Space-Partitioned GiST) provides a framework for non-balanced, disk-based partition trees that divide space into non-overlapping regions. GiST, by contrast, handles overlapping bounding-box structures.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 98,
+    "question": "What is the purpose of the Free Space Map (FSM) in PostgreSQL?",
+    "options": [
+      "It tracks available free space per heap and index page so inserts can target suitable pages without scanning every page",
+      "It records which tuples are unlocked and safe for concurrent updates",
+      "It tracks WAL segments that are free for recycling after checkpoint completion",
+      "It maps free filesystem blocks for tablespace placement decisions"
+    ],
+    "answer": "It tracks available free space per heap and index page so inserts can target suitable pages without scanning every page",
+    "explanation": "The FSM lets INSERT and UPDATE operations quickly locate a page with room for a new tuple, including pages freed by VACUUM. It is maintained as a fork of each relation, updated by vacuum and DML.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 99,
+    "question": "What is the effect of enabling hot_standby_feedback on a streaming replication standby?",
+    "options": [
+      "The standby reports its oldest running transaction XID to the primary, preventing removal of rows the standby still needs, at the cost of primary-side bloat",
+      "The primary delays WAL flushing until the standby acknowledges replay of the last LSN",
+      "The standby returns query results to the primary for caching across failover",
+      "The standby ships its own vacuum results back to the primary to keep both copies compacted identically"
+    ],
+    "answer": "The standby reports its oldest running transaction XID to the primary, preventing removal of rows the standby still needs, at the cost of primary-side bloat",
+    "explanation": "Without feedback, primary VACUUM can remove rows a long-running standby query still needs, causing recovery conflicts and canceled queries. hot_standby_feedback trades primary table bloat for conflict-free standby reads.",
+    "difficulty": "Advanced"
+  }
+]
