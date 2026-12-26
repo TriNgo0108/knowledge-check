@@ -1,0 +1,1302 @@
+[
+  {
+    "id": 1,
+    "question": "What does the `df.shape` attribute return for a pandas DataFrame?",
+    "options": [
+      "A list of column names",
+      "A tuple of (number of rows, number of columns)",
+      "The total number of non-null values",
+      "A summary of descriptive statistics"
+    ],
+    "answer": "A tuple of (number of rows, number of columns)",
+    "explanation": "`shape` is a tuple where the first element is the row count and the second is the column count. Column names are available via `df.columns`, and statistics come from `df.describe()`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 2,
+    "question": "How many rows does `df.head()` return by default when no argument is passed?",
+    "options": [
+      "3",
+      "5",
+      "10",
+      "All rows in the DataFrame"
+    ],
+    "answer": "5",
+    "explanation": "`head()` defaults to the first 5 rows, while `head(n)` returns the first n rows. `tail()` analogously returns the last rows, also defaulting to 5.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 3,
+    "question": "What does `df.iloc[2]` select?",
+    "options": [
+      "The row with index label 2",
+      "The row at integer position 2 (the third row)",
+      "The column named '2'",
+      "All rows greater than position 2"
+    ],
+    "answer": "The row at integer position 2 (the third row)",
+    "explanation": "`iloc` selects strictly by zero-based integer position, so position 2 is the third row regardless of index labels. Label-based selection is done with `loc`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 4,
+    "question": "What does `df.loc['b']` select?",
+    "options": [
+      "The row at integer position 1",
+      "The row with index label 'b'",
+      "The second column of the DataFrame",
+      "Every row whose values contain 'b'"
+    ],
+    "answer": "The row with index label 'b'",
+    "explanation": "`loc` selects by index label, not by position. If the label does not exist in the index, a KeyError is raised.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 5,
+    "question": "Which delimiter does `pd.read_csv()` assume by default?",
+    "options": [
+      "Tab character",
+      "Semicolon",
+      "Comma",
+      "Space"
+    ],
+    "answer": "Comma",
+    "explanation": "`read_csv` parses comma-separated values by default. Files using other delimiters require explicitly passing a `sep` argument, such as `sep=';'`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 6,
+    "question": "What does `pd.concat([df1, df2])` do by default?",
+    "options": [
+      "Stacks the rows vertically (axis=0)",
+      "Combines the columns side by side (axis=1)",
+      "Performs an inner join on matching column names",
+      "Merges the DataFrames on their indexes"
+    ],
+    "answer": "Stacks the rows vertically (axis=0)",
+    "explanation": "The default `axis=0` concatenates rows, appending df2 below df1. Side-by-side combination requires `axis=1`; key-based merging is done with `merge`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 7,
+    "question": "Why is `ignore_index=True` commonly used with `pd.concat()`?",
+    "options": [
+      "It deletes the DataFrames' original columns",
+      "It drops rows with duplicate index values",
+      "It creates a new sequential integer index instead of preserving original index labels",
+      "It sorts the resulting DataFrame by index"
+    ],
+    "answer": "It creates a new sequential integer index instead of preserving original index labels",
+    "explanation": "By default `concat` preserves the original index labels, which often produces duplicate index values when stacking rows. `ignore_index=True` rebuilds a clean 0, 1, 2... index.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 8,
+    "question": "What is the default value of the `how` parameter in `pd.merge()`?",
+    "options": [
+      "left",
+      "right",
+      "inner",
+      "outer"
+    ],
+    "answer": "inner",
+    "explanation": "By default, `merge` performs an inner join, keeping only rows with matching keys in both DataFrames. Outer, left, and right joins must be requested explicitly.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 9,
+    "question": "In `pd.merge(df1, df2, on='id', how='left')`, which rows are guaranteed to appear in the result?",
+    "options": [
+      "Only rows whose keys appear in both DataFrames",
+      "All rows from df1, with matches from df2 filled in where available",
+      "All rows from both DataFrames",
+      "Only rows whose keys are unique in both DataFrames"
+    ],
+    "answer": "All rows from df1, with matches from df2 filled in where available",
+    "explanation": "A left join keeps every row of the left DataFrame; unmatched right-side columns become NaN. Rows of df2 without a match in df1 are dropped.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 10,
+    "question": "What is the key characteristic of `df1.join(df2)`?",
+    "options": [
+      "It merges on a shared column named 'index'",
+      "It merges df2 into df1 based on their indexes",
+      "It stacks df2 below df1 as new rows",
+      "It removes overlapping columns from df1"
+    ],
+    "answer": "It merges df2 into df1 based on their indexes",
+    "explanation": "`join` is essentially a merge performed on index labels rather than key columns. To join on arbitrary columns, `merge` with `on`, `left_on`, or `right_on` is used.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 11,
+    "question": "What does `df.dropna()` do by default?",
+    "options": [
+      "Replaces missing values with zero",
+      "Removes rows that contain at least one missing value",
+      "Removes columns that contain at least one missing value",
+      "Removes rows that are entirely duplicated"
+    ],
+    "answer": "Removes rows that contain at least one missing value",
+    "explanation": "The default `axis=0` drops any row with at least one NaN. To drop columns instead, pass `axis=1`; to replace rather than remove, use `fillna`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 12,
+    "question": "What does `df['salary'].fillna(0)` do?",
+    "options": [
+      "Deletes rows where salary is missing",
+      "Replaces missing values in the salary column with 0",
+      "Sets all salary values equal to 0",
+      "Rounds salary values to 0 decimal places"
+    ],
+    "answer": "Replaces missing values in the salary column with 0",
+    "explanation": "`fillna` substitutes a given value for NaN entries, leaving all non-missing values untouched. Only NaN entries are affected; existing salary values remain unchanged.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 13,
+    "question": "What does `df.drop_duplicates()` do by default?",
+    "options": [
+      "Keeps the first occurrence of each duplicate row and drops the rest",
+      "Keeps the last occurrence of each duplicate row",
+      "Removes all occurrences of duplicate rows",
+      "Drops rows with any missing values"
+    ],
+    "answer": "Keeps the first occurrence of each duplicate row and drops the rest",
+    "explanation": "The default `keep='first'` retains the first occurrence of each duplicated row. Passing `keep='last'` or `keep=False` changes which duplicates survive.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 14,
+    "question": "What does `df['city'].value_counts()` return?",
+    "options": [
+      "A DataFrame of summary statistics per city",
+      "The number of distinct cities in the column",
+      "A Series counting the occurrences of each unique value, sorted by count descending",
+      "The number of missing values in the city column"
+    ],
+    "answer": "A Series counting the occurrences of each unique value, sorted by count descending",
+    "explanation": "`value_counts` tallies how many times each unique value appears and returns the counts in descending order. The number of distinct values alone is given by `nunique()`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 15,
+    "question": "What does `df['city'].value_counts(normalize=True)` return instead of raw counts?",
+    "options": [
+      "Cumulative counts of each city",
+      "The relative frequency (proportion) of each city",
+      "The count of cities normalized to the alphabet",
+      "Boolean values indicating whether each city appears more than once"
+    ],
+    "answer": "The relative frequency (proportion) of each city",
+    "explanation": "With `normalize=True`, each count is divided by the total number of rows, yielding proportions that sum to 1. This is useful for distributions rather than absolute frequencies.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 16,
+    "question": "Which conceptual model does `groupby` follow?",
+    "options": [
+      "Load-transform-load",
+      "Split-apply-combine",
+      "Map-reduce-shuffle",
+      "Filter-sort-merge"
+    ],
+    "answer": "Split-apply-combine",
+    "explanation": "`groupby` splits the data into groups by key, applies an aggregation or transformation to each group independently, and combines the results into a single output. This mirrors SQL's GROUP BY.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 17,
+    "question": "By default, what does `df.describe()` produce?",
+    "options": [
+      "Descriptive statistics for numeric columns only",
+      "The first and last five rows",
+      "Column dtypes, non-null counts, and memory usage",
+      "Statistics for all columns, numeric and non-numeric alike"
+    ],
+    "answer": "Descriptive statistics for numeric columns only",
+    "explanation": "By default `describe` summarizes numeric columns with count, mean, std, min, quartiles, and max. Non-numeric columns require `include='object'` or `include='all'`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 18,
+    "question": "What does `df.info()` primarily report?",
+    "options": [
+      "The mean, standard deviation, and quartiles of each column",
+      "Column names, non-null counts, dtypes, and memory usage",
+      "A preview of the first rows of the DataFrame",
+      "The index labels of duplicate rows"
+    ],
+    "answer": "Column names, non-null counts, dtypes, and memory usage",
+    "explanation": "`info` prints a structural summary: number of entries, each column's non-null count and dtype, and total memory usage. Statistical summaries come from `describe` instead.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 19,
+    "question": "When the same index and column pair can occur more than once, which function should be used?",
+    "options": [
+      "`pivot`, because it averages duplicates automatically",
+      "`pivot_table`, because it aggregates duplicate pairs using `aggfunc`",
+      "`melt`, because it removes duplicates while reshaping",
+      "`concat`, because it stacks conflicting rows"
+    ],
+    "answer": "`pivot_table`, because it aggregates duplicate pairs using `aggfunc`",
+    "explanation": "`pivot` raises an error when an index/column pair appears more than once. `pivot_table` resolves duplicates by applying an aggregation function such as `mean`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 20,
+    "question": "What does `pd.melt()` do to a DataFrame?",
+    "options": [
+      "Converts it from wide format to long format",
+      "Converts it from long format to wide format",
+      "Sorts rows by their index",
+      "Removes missing values from all columns"
+    ],
+    "answer": "Converts it from wide format to long format",
+    "explanation": "`melt` unpivots columns into rows, producing key-value pairs with `id_vars` kept as identifiers. It is the conceptual inverse of `pivot`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 21,
+    "question": "What does `margins=True` add to a `pd.pivot_table` result?",
+    "options": [
+      "A column of row-level confidence intervals",
+      "Rows and columns of totals (or aggregates) for each axis",
+      "A margin of error estimate for each value",
+      "Empty padding rows for readability"
+    ],
+    "answer": "Rows and columns of totals (or aggregates) for each axis",
+    "explanation": "`margins=True` appends an aggregate row and column, computed with the same `aggfunc`, giving totals such as 'All'. It is analogous to grand totals in Excel pivot tables.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 22,
+    "question": "What does `pd.to_datetime(df['date_str'])` do?",
+    "options": [
+      "Sorts date strings in chronological order",
+      "Parses date strings into pandas datetime64 values",
+      "Formats datetime values as strings",
+      "Extracts the day of the week from each date"
+    ],
+    "answer": "Parses date strings into pandas datetime64 values",
+    "explanation": "`to_datetime` converts strings (or other representations) into `datetime64[ns]` values, enabling `.dt` accessors and time-series operations. Formatting for output is done with `strftime` or `dt.strftime`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 23,
+    "question": "Which accessor exposes attributes like `.year` and `.month` on a datetime Series?",
+    "options": [
+      "`.str`",
+      "`.dt`",
+      "`.time`",
+      "`.date`"
+    ],
+    "answer": "`.dt`",
+    "explanation": "The `.dt` accessor provides date/time properties and methods on Series of datetime64 dtype, such as `.year`, `.month`, and `.day_name()`. The `.str` accessor serves string operations.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 24,
+    "question": "What does `df.resample('M').mean()` do on a datetime-indexed DataFrame?",
+    "options": [
+      "Randomly samples one row per month",
+      "Groups the data into monthly periods and computes the mean for each",
+      "Resizes the DataFrame to 12 rows",
+      "Fills missing months with mean values"
+    ],
+    "answer": "Groups the data into monthly periods and computes the mean for each",
+    "explanation": "`resample` changes the frequency of time-series data by binning rows into periods (here, monthly) and applying an aggregation. It is groupby specialized to regular time intervals.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 25,
+    "question": "What does `df['price'].rolling(3).mean()` compute?",
+    "options": [
+      "The mean of the entire price column",
+      "A moving average over a window of 3 consecutive values",
+      "The mean of every 3rd row",
+      "The mean after removing the 3 highest values"
+    ],
+    "answer": "A moving average over a window of 3 consecutive values",
+    "explanation": "`rolling(3)` creates a sliding window of 3 observations, and `mean()` averages within each window. The first two positions lack a full window and are NaN by default.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 26,
+    "question": "What does `df['city'].map({'Karachi': 'PK', 'Dubai': 'UAE'})` do?",
+    "options": [
+      "Adds a new column named after each city",
+      "Replaces each city value with its mapped value, leaving unmapped values as NaN",
+      "Renames the city column to the dictionary's keys",
+      "Filters the column to keep only Karachi and Dubai"
+    ],
+    "answer": "Replaces each city value with its mapped value, leaving unmapped values as NaN",
+    "explanation": "`map` on a Series substitutes values element-wise according to the supplied dictionary or function. Values absent from the mapping become NaN rather than being dropped.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 27,
+    "question": "What does `df.apply(func, axis=1)` do?",
+    "options": [
+      "Applies func to each column independently",
+      "Applies func to each row, receiving the row as a Series",
+      "Applies func element-wise to every cell",
+      "Applies func once to the whole DataFrame"
+    ],
+    "answer": "Applies func to each row, receiving the row as a Series",
+    "explanation": "With `axis=1`, `apply` invokes the function once per row, passing that row as a Series whose elements are accessible by name. `axis=0` (the default) applies down each column.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 28,
+    "question": "What does `df.assign(bmi=weight / height ** 2)` do?",
+    "options": [
+      "Modifies df in place, overwriting any existing bmi column",
+      "Returns a new DataFrame with a bmi column added, leaving df unchanged",
+      "Creates a standalone Series named bmi",
+      "Replaces all columns with the computed bmi values"
+    ],
+    "answer": "Returns a new DataFrame with a bmi column added, leaving df unchanged",
+    "explanation": "`assign` creates new (or overwrites existing) columns and returns a new DataFrame; the original is not modified. It supports method chaining without intermediate variables.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 29,
+    "question": "What does `df.query('age > 30 and city == \"NY\"')` do?",
+    "options": [
+      "Executes an SQL query against a database",
+      "Filters rows using a string expression evaluated as a boolean mask",
+      "Sorts rows by age and then by city",
+      "Returns only the age and city columns"
+    ],
+    "answer": "Filters rows using a string expression evaluated as a boolean mask",
+    "explanation": "`query` evaluates the expression string against DataFrame columns and returns rows where it is True. It is an alternative to writing `df[(df['age'] > 30) & (df['city'] == 'NY')]`.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 30,
+    "question": "What does `df[df['city'].isin(['NY', 'LA'])]` do?",
+    "options": [
+      "Removes rows where the city is NY or LA",
+      "Keeps rows whose city value is either NY or LA",
+      "Creates two new columns named NY and LA",
+      "Counts occurrences of NY and LA in the column"
+    ],
+    "answer": "Keeps rows whose city value is either NY or LA",
+    "explanation": "`isin` returns a boolean Series that is True where the value is a member of the supplied list; the boolean mask filters the DataFrame accordingly. It is a concise multi-value membership test.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 31,
+    "question": "What does `df['score'] = df['score'].astype(float)` do?",
+    "options": [
+      "Rounds score values to the nearest float precision",
+      "Casts the score column's dtype to float",
+      "Converts score values to strings",
+      "Filters out rows where score is not a float"
+    ],
+    "answer": "Casts the score column's dtype to float",
+    "explanation": "`astype` converts a Series to the specified dtype, here float. It is commonly used after cleaning so numeric columns stored as object dtype can support arithmetic.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 32,
+    "question": "What type does `df['city']` return, compared to `df[['city']]`?",
+    "options": [
+      "Both return a DataFrame",
+      "Both return a Series",
+      "`df['city']` returns a Series; `df[['city']]` returns a DataFrame",
+      "`df['city']` returns a DataFrame; `df[['city']]` returns a Series"
+    ],
+    "answer": "`df['city']` returns a Series; `df[['city']]` returns a DataFrame",
+    "explanation": "A single bracket with one key selects a one-dimensional Series, while a list of keys selects a DataFrame even if the list has only one element. This distinction matters for method availability and output formatting.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 33,
+    "question": "What does `df.isna()` return?",
+    "options": [
+      "A DataFrame of the same shape with boolean values marking missing entries",
+      "The total count of missing values as a single integer",
+      "A DataFrame with missing values removed",
+      "A list of column names that contain missing values"
+    ],
+    "answer": "A DataFrame of the same shape with boolean values marking missing entries",
+    "explanation": "`isna` (alias of `isnull`) produces an element-wise boolean mask of the same shape. Summing it with `.sum()` yields per-column missing counts.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 34,
+    "question": "What does `df[df['age'] > 30]` return?",
+    "options": [
+      "A new DataFrame containing only rows where the age condition is True",
+      "A boolean Series indicating which ages exceed 30",
+      "Only the age column for rows over 30",
+      "The row at integer position 30"
+    ],
+    "answer": "A new DataFrame containing only rows where the age condition is True",
+    "explanation": "The inner expression produces a boolean mask, and placing it in brackets filters the DataFrame's rows. This boolean indexing is the standard approach for conditional row selection.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 35,
+    "question": "According to pandas performance best practices, which approach should be preferred for column-wise arithmetic?",
+    "options": [
+      "`df.apply(lambda row: row['a'] + row['b'], axis=1)`",
+      "Vectorized operations such as `df['a'] + df['b']`",
+      "Iterating over rows with a Python for loop and appending results",
+      "Converting the DataFrame to a list of dictionaries first"
+    ],
+    "answer": "Vectorized operations such as `df['a'] + df['b']`",
+    "explanation": "`apply` executes a Python-level loop under the hood, which can be orders of magnitude slower than vectorized operations implemented in optimized native code. Vectorized expressions operate on whole columns at once and should be used whenever they exist.",
+    "difficulty": "Beginner"
+  },
+  {
+    "id": 36,
+    "question": "Which statement accurately distinguishes df.loc from df.iloc?",
+    "options": [
+      "df.loc uses label-based indexing (slice end inclusive); df.iloc uses integer positions (slice end exclusive)",
+      "df.loc uses integer positions; df.iloc uses label-based indexing",
+      "Both methods accept only integer positions and are interchangeable",
+      "df.loc works only on columns, while df.iloc works only on rows"
+    ],
+    "answer": "df.loc uses label-based indexing (slice end inclusive); df.iloc uses integer positions (slice end exclusive)",
+    "explanation": "df.loc selects data by index and column labels, and a slice like df.loc[0:3] includes the end label. df.iloc selects by zero-based integer position, and its slices exclude the end position, matching standard Python slicing.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 37,
+    "question": "What does pd.merge(df1, df2, on='id', how='left') return?",
+    "options": [
+      "Only rows whose 'id' values appear in both DataFrames",
+      "All rows from df1, with df2 columns filled with NaN where no match exists",
+      "All rows from df2, with df1 columns filled with NaN where no match exists",
+      "The Cartesian product of all rows from df1 and df2"
+    ],
+    "answer": "All rows from df1, with df2 columns filled with NaN where no match exists",
+    "explanation": "A left join preserves every row of the left DataFrame. Rows with no matching key in df2 receive NaN in the columns contributed by df2.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 38,
+    "question": "What is the effect of passing validate='one_to_one' to pd.merge when a merge key is duplicated in one DataFrame?",
+    "options": [
+      "A MergeError is raised instead of producing a merge result",
+      "Duplicate keys are silently dropped from the result",
+      "The merge proceeds as many-to-many without any check",
+      "The duplicate keys are replaced with NaN"
+    ],
+    "answer": "A MergeError is raised instead of producing a merge result",
+    "explanation": "The validate argument checks that the merge matches the declared cardinality and raises MergeError when the key is not unique on the required side. This guards against accidental row explosion before a costly incorrect merge completes.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 39,
+    "question": "What does pd.concat([df1, df2], ignore_index=True) do?",
+    "options": [
+      "Stacks the DataFrames row-wise (default axis=0) and replaces the inherited labels with a fresh sequential RangeIndex",
+      "Removes the index column from both DataFrames before stacking",
+      "Aligns rows by index label and fills unmatched positions with NaN",
+      "Sorts the combined result by the original index values"
+    ],
+    "answer": "Stacks the DataFrames row-wise (default axis=0) and replaces the inherited labels with a fresh sequential RangeIndex",
+    "explanation": "By default concat preserves original index labels, which can create duplicates when stacking vertically. ignore_index=True discards them and builds a clean 0, 1, 2... RangeIndex on the result.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 40,
+    "question": "Why choose groupby(...)['col'].transform('mean') over .agg('mean') when flagging rows against their group average?",
+    "options": [
+      "transform returns a Series with the same index and length as the original data, so it can be assigned directly back as a column",
+      "transform returns one row per group like agg, but faster",
+      "transform automatically filters out rows below the group mean",
+      "transform can apply several different aggregations to several columns at once"
+    ],
+    "answer": "transform returns a Series with the same index and length as the original data, so it can be assigned directly back as a column",
+    "explanation": "agg collapses each group to one row, while transform broadcasts each group's result back to every member row. This index-preserving shape is exactly what is needed for df['group_avg'] = df.groupby('city')['salary'].transform('mean').",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 41,
+    "question": "A DataFrame contains duplicate (index, columns) pairs. What is the difference between pivot and pivot_table here?",
+    "options": [
+      "pivot raises a ValueError on duplicate entries; pivot_table resolves them by aggregating with aggfunc",
+      "pivot_table raises an error; pivot automatically averages duplicates",
+      "Both silently keep the first occurrence of each duplicate pair",
+      "Both require dropping duplicates before they can reshape data"
+    ],
+    "answer": "pivot raises a ValueError on duplicate entries; pivot_table resolves them by aggregating with aggfunc",
+    "explanation": "pivot performs a pure reshaping and cannot handle multiple values for one (index, column) cell, raising a ValueError. pivot_table is pivot plus aggregation: duplicates in the same cell are combined via aggfunc (mean by default).",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 42,
+    "question": "What does df['city'].value_counts(normalize=True) return?",
+    "options": [
+      "Relative frequencies (proportions) of each unique value, summing to 1, computed over non-NaN entries",
+      "Absolute counts of each unique value, including NaN",
+      "A cumulative percentage ordered by descending count",
+      "The percentage of columns in which each city appears"
+    ],
+    "answer": "Relative frequencies (proportions) of each unique value, summing to 1, computed over non-NaN entries",
+    "explanation": "normalize=True divides each count by the total number of valid (non-NaN) entries, yielding proportions. NaN values are excluded by default (dropna=True).",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 43,
+    "question": "What does pd.melt(df, id_vars=['id']) do?",
+    "options": [
+      "Converts wide format to long format: 'id' stays fixed, remaining columns become 'variable'/'value' rows",
+      "Converts long format to wide format, spreading values across columns",
+      "Transposes the DataFrame so rows become columns",
+      "Reshapes only the index into a MultiIndex"
+    ],
+    "answer": "Converts wide format to long format: 'id' stays fixed, remaining columns become 'variable'/'value' rows",
+    "explanation": "melt unpivots a DataFrame into tidy long form: id_vars are repeated for each measurement column, and the column names and values land in variable/value columns (customizable via var_name and value_name).",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 44,
+    "question": "What does df.dropna(subset=['age']) do?",
+    "options": [
+      "Drops only rows in which 'age' is NaN, ignoring NaNs in other columns",
+      "Drops every row that contains a NaN in any column",
+      "Drops the 'age' column from the DataFrame",
+      "Replaces NaN values in 'age' with zero"
+    ],
+    "answer": "Drops only rows in which 'age' is NaN, ignoring NaNs in other columns",
+    "explanation": "The subset parameter restricts the NaN check to the named columns. Without it, dropna() removes any row containing a NaN in any column.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 45,
+    "question": "What does df.ffill() do on a time-ordered DataFrame?",
+    "options": [
+      "Propagates the last valid observation forward to fill subsequent NaN gaps",
+      "Fills NaN values with the column mean",
+      "Back-fills NaN values with the next valid observation",
+      "Interpolates linearly between surrounding values"
+    ],
+    "answer": "Propagates the last valid observation forward to fill subsequent NaN gaps",
+    "explanation": "ffill (forward-fill, formerly fillna(method='ffill')) replaces each NaN with the most recent valid value above it. bfill is the reverse operation, and interpolation requires an explicit call to interpolate().",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 46,
+    "question": "Which prerequisite must be satisfied before calling df.resample('W')?",
+    "options": [
+      "The object's index must be a datetime-like index (e.g., DatetimeIndex)",
+      "The DataFrame must contain no missing values",
+      "The index must be sorted alphabetically",
+      "The DataFrame must contain exactly one numeric column"
+    ],
+    "answer": "The object's index must be a datetime-like index (e.g., DatetimeIndex)",
+    "explanation": "resample is a time-based groupby that buckets rows by a frequency rule such as 'W' or 'D'. It requires a DatetimeIndex, PeriodIndex, or TimedeltaIndex, typically produced via pd.to_datetime and set_index.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 47,
+    "question": "For a 10-row Series, what does s.rolling(3).mean() return?",
+    "options": [
+      "A 10-element Series whose first two entries are NaN because the window is not yet full",
+      "An 8-element Series beginning at the third row",
+      "A single scalar equal to the mean of all ten values",
+      "A 10-element Series with the first two entries filled with zero"
+    ],
+    "answer": "A 10-element Series whose first two entries are NaN because the window is not yet full",
+    "explanation": "rolling(3) computes over a moving window of the previous 3 values, and min_periods defaults to the window size. The first two positions lack 3 observations, so they yield NaN while the output keeps the original length.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 48,
+    "question": "Why is df['a'] + df['b'] strongly preferred over df.apply(lambda r: r['a'] + r['b'], axis=1)?",
+    "options": [
+      "Vectorized addition executes in optimized C loops, while apply iterates rows in Python, often making it orders of magnitude slower",
+      "apply cannot access multiple columns within one call",
+      "Vectorized operations automatically drop NaN rows",
+      "apply returns a DataFrame instead of a Series"
+    ],
+    "answer": "Vectorized addition executes in optimized C loops, while apply iterates rows in Python, often making it orders of magnitude slower",
+    "explanation": "apply with axis=1 is effectively a Python-level loop calling the function once per row. NumPy-backed vectorized operations run in compiled code and can be 100x faster, so they should always be used when an equivalent exists.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 49,
+    "question": "When s.map(mapping) is given a dict, what happens to values of s that are not keys in mapping?",
+    "options": [
+      "They are replaced by NaN in the resulting Series",
+      "They trigger a KeyError immediately",
+      "They pass through unchanged",
+      "They are removed from the resulting Series"
+    ],
+    "answer": "They are replaced by NaN in the resulting Series",
+    "explanation": "Series.map with a dict substitutes matching values and writes NaN where the lookup misses. Values can also be mapped via a function, which receives each element and returns its replacement.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 50,
+    "question": "What does df.apply(func, axis=1) do?",
+    "options": [
+      "Calls func once per row, passing each row as a Series, and assembles one result per row",
+      "Calls func once per column, passing each column as a Series",
+      "Calls func on every individual cell element-wise",
+      "Calls func only on numeric columns"
+    ],
+    "answer": "Calls func once per row, passing each row as a Series, and assembles one result per row",
+    "explanation": "With axis=1 (alias axis='columns'), func receives each row as a Series whose index is the column names, enabling logic like row['a'] + row['b']. The default axis=0 applies func column-wise instead.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 51,
+    "question": "Which method applies a function to every individual cell of a DataFrame?",
+    "options": [
+      "DataFrame.map (renamed from applymap in pandas 2.1)",
+      "DataFrame.apply with axis=0",
+      "DataFrame.agg with func=None",
+      "DataFrame.transform with axis=1"
+    ],
+    "answer": "DataFrame.map (renamed from applymap in pandas 2.1)",
+    "explanation": "DataFrame.map is the element-wise counterpart of Series.map; it was introduced in pandas 2.1 to replace the deprecated DataFrame.applymap. apply and agg operate on whole rows or columns, not individual cells.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 52,
+    "question": "What is a defining behavior of df.assign(new_col=expr)?",
+    "options": [
+      "It returns a new DataFrame containing the extra column, leaving the original object untouched",
+      "It inserts the column in place and returns None",
+      "It raises an error if 'new_col' already exists",
+      "It only accepts expressions referencing a single column"
+    ],
+    "answer": "It returns a new DataFrame containing the extra column, leaving the original object untouched",
+    "explanation": "assign never mutates the caller; it returns a copy with the computed columns added, which makes it ideal for method chaining. Multiple keyword arguments can create several columns, and they can reference each other.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 53,
+    "question": "Which call uses named aggregation to compute two statistics per group?",
+    "options": [
+      "df.groupby('city').agg(avg_salary=('salary', 'mean'), n=('id', 'count'))",
+      "df.groupby('city').agg({'salary': 'mean', 'id': 'count'})",
+      "df.groupby('city')['salary'].agg(['mean', 'count'])",
+      "df.groupby('city').describe()"
+    ],
+    "answer": "df.groupby('city').agg(avg_salary=('salary', 'mean'), n=('id', 'count'))",
+    "explanation": "Named aggregation uses keyword arguments mapped to (column, aggfunc) tuples, producing clean output column names like avg_salary. The dictionary form keeps original column names (or MultiIndex columns), and the list form applies all functions to one Series.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 54,
+    "question": "What does pd.crosstab(df['city'], df['level']) compute?",
+    "options": [
+      "A frequency table counting occurrences of each city-level combination, with cities as rows and levels as columns",
+      "A table of mean values per city-level pair",
+      "A long-format Series listing every city-level pair once",
+      "A correlation matrix between the two columns"
+    ],
+    "answer": "A frequency table counting occurrences of each city-level combination, with cities as rows and levels as columns",
+    "explanation": "crosstab builds a contingency table of co-occurrence counts for two (or more) categorical columns. To aggregate values other than counts, pivot_table with a custom aggfunc is the appropriate tool.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 55,
+    "question": "What happens when two Series with different index labels are added together (s1 + s2)?",
+    "options": [
+      "The result's index is the union of both indices, and labels missing from either operand produce NaN",
+      "The result's index is the intersection, and unmatched labels are dropped",
+      "An error is raised because the indices differ",
+      "The result adopts the index of the left operand only"
+    ],
+    "answer": "The result's index is the union of both indices, and labels missing from either operand produce NaN",
+    "explanation": "Pandas aligns Series on their index labels before an arithmetic operation. Any label present in only one operand has no counterpart, so the operation yields NaN there — a common silent source of missing data.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 56,
+    "question": "Which statement about the call df.query(\"age > 30 and city == 'NY'\") is correct?",
+    "options": [
+      "It evaluates the string expression against each row, combining the conditions with boolean logic, and can use numexpr for speed when installed",
+      "It only supports a single condition per query call",
+      "It deletes rows that fail the condition from the original DataFrame",
+      "It returns the column labels satisfying the condition"
+    ],
+    "answer": "It evaluates the string expression against each row, combining the conditions with boolean logic, and can use numexpr for speed when installed",
+    "explanation": "query filters rows using an expressive string syntax equivalent to a boolean mask like (df['age'] > 30) & (df['city'] == 'NY'). It is non-mutating and, when numexpr is available, can evaluate large queries faster than the explicit mask.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 57,
+    "question": "What does df[df['city'].isin(['NY', 'LA'])] return?",
+    "options": [
+      "The rows of df where 'city' equals any value in the supplied list",
+      "The rows of df where 'city' contains 'NY' or 'LA' as substrings",
+      "The rows of df where 'city' equals neither value in the list",
+      "A boolean Series aligned with df's index"
+    ],
+    "answer": "The rows of df where 'city' equals any value in the supplied list",
+    "explanation": "isin performs set-membership testing: it returns a boolean Series that the outer df[...] uses to keep matching rows. Substring matching is done with .str.contains, not isin.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 58,
+    "question": "What does df.drop_duplicates(subset=['id'], keep='last') do?",
+    "options": [
+      "Scans from the end and retains the final row for each duplicated 'id', dropping earlier duplicates",
+      "Retains the first row for each duplicated 'id'",
+      "Keeps every row but adds a boolean 'duplicate' column",
+      "Raises an error whenever 'id' contains duplicates"
+    ],
+    "answer": "Scans from the end and retains the final row for each duplicated 'id', dropping earlier duplicates",
+    "explanation": "keep='last' keeps the last occurrence of each duplicate key group; the default keep='first' keeps the earliest. subset limits duplicate detection to the listed columns, and keep=False would drop all duplicates entirely.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 59,
+    "question": "What is the effect of df['city'].astype('category')?",
+    "options": [
+      "It stores the column as integer codes plus a separate category list, cutting memory usage for low-cardinality repeated strings",
+      "It one-hot encodes the column into dummy variables",
+      "It converts the column to the object dtype",
+      "It sorts the column and returns a sorted copy"
+    ],
+    "answer": "It stores the column as integer codes plus a separate category list, cutting memory usage for low-cardinality repeated strings",
+    "explanation": "The category dtype represents each value as an integer code referencing a fixed set of categories, which saves memory and speeds up grouping for columns with few unique values. One-hot encoding is done by pd.get_dummies, not astype.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 60,
+    "question": "By default, what does DataFrame.describe() include for a mixed-type DataFrame?",
+    "options": [
+      "Descriptive statistics for numeric columns only (count, mean, std, min, quartiles, max)",
+      "Statistics for all columns including object and datetime columns",
+      "Statistics only for columns that contain no missing values",
+      "Statistics for categorical columns only"
+    ],
+    "answer": "Descriptive statistics for numeric columns only (count, mean, std, min, quartiles, max)",
+    "explanation": "With no include/exclude arguments, describe() summarizes only numeric columns. Passing include='all' (or include='object') extends the output to categorical and datetime columns with type-appropriate statistics.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 61,
+    "question": "What does pd.to_datetime(s, errors='coerce') do with values it cannot parse?",
+    "options": [
+      "It converts unparseable entries to NaT rather than raising an exception",
+      "It drops the rows containing unparseable entries",
+      "It leaves unparseable entries as the original strings",
+      "It raises ValueError listing the failed indices"
+    ],
+    "answer": "It converts unparseable entries to NaT rather than raising an exception",
+    "explanation": "errors='coerce' forces bad parses to NaT (the datetime missing-value marker), letting cleaning proceed on the rest of the data. The default errors='raise' would halt with an exception, and 'ignore' (deprecated) would return the input unchanged.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 62,
+    "question": "What must be true before accessing s.dt.year?",
+    "options": [
+      "s must have a datetime-like dtype (datetime64, timedelta64, or period)",
+      "s must be sorted in chronological order",
+      "s must be free of NaT values",
+      "s must first be converted to the object dtype"
+    ],
+    "answer": "s must have a datetime-like dtype (datetime64, timedelta64, or period)",
+    "explanation": "The .dt accessor only exists on Series with datetime64, timedelta64, or period dtype; using it on strings raises AttributeError. A typical workflow is s = pd.to_datetime(s) before calling s.dt.year.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 63,
+    "question": "In pd.merge(df1, df2, on='key') where 'key' is unique in df1 but repeats in df2, what does the result look like?",
+    "options": [
+      "Each df1 row is replicated once for every matching df2 row (one-to-many)",
+      "df2 is deduplicated to one row per key before merging",
+      "Only the first matching df2 row is joined to each df1 row",
+      "The merge fails unless how='many' is specified"
+    ],
+    "answer": "Each df1 row is replicated once for every matching df2 row (one-to-many)",
+    "explanation": "In a one-to-many merge, each left key matches every right row carrying that key, so left rows appear once per match and the output can be longer than either input. validate='one_to_one' would raise MergeError for this data.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 64,
+    "question": "What does Copy-on-Write (CoW), the default in pandas 3, change?",
+    "options": [
+      "Any object derived from another is lazily copied only when it is modified, eliminating chained-assignment side effects and the SettingWithCopyWarning",
+      "Every indexing operation immediately deep-copies the full DataFrame",
+      "Writes to CSV are cached until the interpreter exits",
+      "Chained assignment still updates the parent but emits a warning"
+    ],
+    "answer": "Any object derived from another is lazily copied only when it is modified, eliminating chained-assignment side effects and the SettingWithCopyWarning",
+    "explanation": "Under CoW, views share data until a write occurs, at which point the written object gets its own copy. This makes chained assignment (df[df.a > 0]['b'] = 1) never propagate to the parent, so the SettingWithCopyWarning is no longer needed and has been removed.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 65,
+    "question": "What are the three phases of a groupby operation?",
+    "options": [
+      "Split the data by key into groups, apply a function to each group, combine the results into a single output object",
+      "Sort the rows, apply filters, and export the groups",
+      "Load the data, transform the dtypes, and write the results",
+      "Index the rows, stack the levels, and unstack the columns"
+    ],
+    "answer": "Split the data by key into groups, apply a function to each group, combine the results into a single output object",
+    "explanation": "The split-apply-combine model describes groupby: rows are split into groups by key, an aggregation/transformation is applied per group, and results are combined into a Series or DataFrame. Aggregations yield one row per group; transforms preserve original shape.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 66,
+    "question": "By default, what rows does df[df['age'].between(25, 40)] select?",
+    "options": [
+      "Rows where age is greater than or equal to 25 and less than or equal to 40 (inclusive on both ends)",
+      "Rows where age is strictly greater than 25 and strictly less than 40",
+      "Rows where age equals exactly 25 or exactly 40",
+      "Rows at integer positions 25 through 40 of the DataFrame"
+    ],
+    "answer": "Rows where age is greater than or equal to 25 and less than or equal to 40 (inclusive on both ends)",
+    "explanation": "between is a concise replacement for (df['age'] >= 25) & (df['age'] <= 40), with both bounds inclusive by default (inclusive='both'). It can be made one-sided or exclusive via the inclusive parameter.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 67,
+    "question": "What does unstack() do to a DataFrame whose index is a MultiIndex?",
+    "options": [
+      "It pivots the innermost index level into the columns, producing a wider DataFrame",
+      "It pivots the innermost column level into the index, producing longer rows",
+      "It discards the MultiIndex and resets to a default integer index",
+      "It splits the DataFrame into one object per index level"
+    ],
+    "answer": "It pivots the innermost index level into the columns, producing a wider DataFrame",
+    "explanation": "unstack moves the innermost index level into the columns, creating one column per level value; stack is its inverse, moving innermost columns into the index. reset_index is what flattens an index to integers.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 68,
+    "question": "When merging two DataFrames that each contain a 'name' column, what does pd.merge do by default?",
+    "options": [
+      "It adds the default suffixes '_x' and '_y' to the overlapping column names",
+      "It raises a MergeError because of the overlapping columns",
+      "It keeps only the left DataFrame's 'name' column",
+      "It concatenates both 'name' columns into a single list-valued column"
+    ],
+    "answer": "It adds the default suffixes '_x' and '_y' to the overlapping column names",
+    "explanation": "Non-key columns with identical names are disambiguated as 'name_x' and 'name_y' unless custom labels are supplied via the suffixes parameter. Passing suffixes=False instead raises an error on overlap.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 69,
+    "question": "What does df.groupby('city', as_index=False).mean() change about the output?",
+    "options": [
+      "Group keys are returned as ordinary columns instead of forming the result's index",
+      "Group keys are sorted in descending order",
+      "Only float columns are aggregated",
+      "The grouping is performed on the index rather than the column"
+    ],
+    "answer": "Group keys are returned as ordinary columns instead of forming the result's index",
+    "explanation": "By default groupby places the group keys in the result's index; as_index=False keeps 'city' as a regular column, which is convenient for downstream merges or exports. Group sorting is controlled separately by the sort parameter.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 70,
+    "question": "What does df.set_index('date').resample('D')['sales'].sum() compute?",
+    "options": [
+      "The total of 'sales' within each calendar-day bucket defined by the datetime index",
+      "A running cumulative sum of 'sales' across consecutive days",
+      "The last recorded 'sales' value of each day",
+      "A single overall sum of 'sales' labeled with the first date"
+    ],
+    "answer": "The total of 'sales' within each calendar-day bucket defined by the datetime index",
+    "explanation": "resample('D') groups the data into daily time buckets and .sum() aggregates 'sales' within each bucket. A cumulative sum would require cumsum(), and taking each day's last value would use .last().",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 71,
+    "question": "In a DataFrame with columns 'customer' and 'order_date', you want a boolean flag marking each customer's first order, aligned to every original row. Which expression is correct?",
+    "options": [
+      "df.groupby('customer')['order_date'].transform('min') == df['order_date']",
+      "df.groupby('customer')['order_date'].agg('min') == df['order_date']",
+      "df.groupby('customer')['order_date'].mean() == df['order_date']",
+      "df['order_date'].value_counts() == df['order_date']"
+    ],
+    "answer": "df.groupby('customer')['order_date'].transform('min') == df['order_date']",
+    "explanation": "transform returns a result with the same shape and index as the original frame, broadcasting each group's minimum back to its member rows. agg returns one value per group indexed by the group key, so comparing it to a RangeIndex-aligned column misaligns and yields False/NaN.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 72,
+    "question": "What does pd.merge(df1, df2, on='id', validate='one_to_one') do if 'id' contains duplicates in df2?",
+    "options": [
+      "It raises pandas.errors.MergeError before any rows are joined",
+      "It proceeds as a many-to-many merge and emits a warning",
+      "It deduplicates the merge keys of the offending side and continues",
+      "It raises a ValueError reporting a dtype mismatch on 'id'"
+    ],
+    "answer": "It raises pandas.errors.MergeError before any rows are joined",
+    "explanation": "The validate parameter asserts the expected merge cardinality (e.g., '1:1', '1:m', 'm:1') and raises MergeError when the actual key structure violates it. This is the recommended guard against accidental key explosion.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 73,
+    "question": "Adding indicator=True to a pd.merge call introduces which column in the result?",
+    "options": [
+      "A '_merge' column of categorical dtype with values 'left_only', 'right_only', 'both'",
+      "A '_join' column of booleans indicating matched rows",
+      "An '_indicator' column of integers: 0, 1, 2",
+      "A '_source' column naming the DataFrame each row came from"
+    ],
+    "answer": "A '_merge' column of categorical dtype with values 'left_only', 'right_only', 'both'",
+    "explanation": "indicator=True adds a categorical column named '_merge' tracking each row's provenance. It is commonly combined with value_counts() to audit join coverage.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 74,
+    "question": "Which statement accurately describes Copy-on-Write (CoW) as enabled by default in pandas 3.0?",
+    "options": [
+      "Methods that derive a new object defer the physical copy until modification, so the parent DataFrame can never be mutated through its descendants",
+      "pandas returns NumPy views for every selection operation to minimize memory usage",
+      "Every operation eagerly deep-copies the entire DataFrame to guarantee isolation",
+      "CoW applies only to columns of object dtype containing strings"
+    ],
+    "answer": "Methods that derive a new object defer the physical copy until modification, so the parent DataFrame can never be mutated through its descendants",
+    "explanation": "CoW uses lazy (deferred) copies: child objects share data until written to, at which point the writer gets its own copy. This removes the unpredictable view-or-copy behavior of legacy pandas and eliminates SettingWithCopyWarning.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 75,
+    "question": "With Copy-on-Write enabled, what does the chained assignment df['a'].iloc[0] = 100 do?",
+    "options": [
+      "It never modifies df — the assignment targets a temporary copy, and pandas flags it as invalid chained assignment",
+      "It modifies df in place and additionally emits SettingWithCopyWarning",
+      "It silently creates a new column 'a' in df",
+      "It raises a KeyError because iloc cannot be used for assignment"
+    ],
+    "answer": "It never modifies df — the assignment targets a temporary copy, and pandas flags it as invalid chained assignment",
+    "explanation": "Under CoW, df['a'] returns an independent object, so in-place edits on it cannot reach the parent; recent pandas versions raise ChainedAssignmentError. The correct pattern is single-step assignment such as df.loc[0, 'a'] = 100.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 76,
+    "question": "Given s1 = pd.Series([1, 2], index=['a', 'b']) and s2 = pd.Series([10, 20], index=['b', 'c']), what does s1 + s2 produce?",
+    "options": [
+      "Index ['a', 'b', 'c'] with values a=NaN, b=12, c=NaN",
+      "Index ['b'] with value b=12",
+      "Index ['a', 'b', 'c'] with values a=1, b=12, c=20",
+      "Index ['b', 'c'] with values b=12, c=20"
+    ],
+    "answer": "Index ['a', 'b', 'c'] with values a=NaN, b=12, c=NaN",
+    "explanation": "Series arithmetic aligns on the union of index labels; labels present in only one operand yield NaN. Passing fill_value to the method form (s1.add(s2, fill_value=0)) changes this behavior.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 77,
+    "question": "df1 has index [0, 1] and df2 has index [1, 2]. What is the result of pd.concat([df1, df2], axis=1) with default arguments?",
+    "options": [
+      "3 rows with index [0, 1, 2]; cells missing on either side are NaN",
+      "1 row with index [1] — only overlapping labels are kept",
+      "2 rows with index [0, 1] — df2's label 2 is dropped",
+      "ValueError, because the indexes are not identical"
+    ],
+    "answer": "3 rows with index [0, 1, 2]; cells missing on either side are NaN",
+    "explanation": "The default join='outer' takes the union of indexes along the concatenation axis, aligning columns and filling absent labels with NaN. Passing join='inner' would keep only the intersection, row 1.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 78,
+    "question": "What happens when df.pivot(index='date', columns='ticker', values='price') encounters a ('date', 'ticker') pair that appears more than once?",
+    "options": [
+      "It raises ValueError: 'Index contains duplicate entries, cannot reshape'",
+      "It silently aggregates duplicates using the mean, like pivot_table",
+      "It keeps only the first occurrence of each duplicate pair",
+      "It returns a DataFrame with a MultiIndex holding both duplicate rows"
+    ],
+    "answer": "It raises ValueError: 'Index contains duplicate entries, cannot reshape'",
+    "explanation": "pivot is a strict reshape with no aggregation and refuses duplicate index/column combinations. pivot_table should be used instead because it aggregates duplicates via aggfunc.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 79,
+    "question": "Regarding pd.pivot_table, which statement about aggfunc is correct?",
+    "options": [
+      "The default aggfunc is 'mean'; passing a list of functions produces MultiIndex columns with one sub-column per function",
+      "The default aggfunc is 'count'; a list of functions is applied only to the margins",
+      "The default aggfunc is 'sum'; a list of functions raises a TypeError",
+      "The default aggfunc is 'first'; a list of functions creates separate pivot tables"
+    ],
+    "answer": "The default aggfunc is 'mean'; passing a list of functions produces MultiIndex columns with one sub-column per function",
+    "explanation": "pivot_table defaults to averaging the values, and non-numeric columns are excluded. Supplying a list such as aggfunc=['mean', 'sum'] yields hierarchical columns keyed by function name.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 80,
+    "question": "What are the default column names of the two output columns produced by df.melt() for the variable labels and the values?",
+    "options": [
+      "'variable' and 'value'",
+      "'key' and 'value'",
+      "'id_var' and 'value_var'",
+      "'column' and 'data'"
+    ],
+    "answer": "'variable' and 'value'",
+    "explanation": "By default melt labels the melted column names as 'variable' and the cell contents as 'value'; these are renamed via the var_name and value_name parameters.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 81,
+    "question": "A DataFrame has a MultiIndex (region, quarter) on its rows. What does df.unstack() do?",
+    "options": [
+      "It pivots the innermost row level (quarter) into the columns, leaving region as the index",
+      "It pivots the outermost row level (region) into the columns",
+      "It stacks all columns into the index to produce a long frame",
+      "It resets the MultiIndex to a flat RangeIndex"
+    ],
+    "answer": "It pivots the innermost row level (quarter) into the columns, leaving region as the index",
+    "explanation": "unstack moves the innermost index level (level=-1) into the columns; the level parameter selects a different one. stack is its inverse, and missing combinations become NaN.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 82,
+    "question": "What is the essential difference between pd.cut(x, 4) and pd.qcut(x, 4)?",
+    "options": [
+      "cut creates equal-width bins across the data range; qcut creates bins by quantiles, yielding approximately equal element counts",
+      "cut creates bins by quantiles; qcut creates equal-width bins",
+      "cut works only on integer data; qcut works only on float data",
+      "cut returns a DataFrame; qcut returns a Series"
+    ],
+    "answer": "cut creates equal-width bins across the data range; qcut creates bins by quantiles, yielding approximately equal element counts",
+    "explanation": "cut divides the min-to-max range into equal-width intervals regardless of density, while qcut uses sample quantiles so each bin holds roughly the same number of observations. Both return a categorical Series of bin labels.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 83,
+    "question": "In pandas 2.2 and later, which frequency alias should be used for month-end resampling such as df.resample(...)?",
+    "options": [
+      "'ME' — 'M' was deprecated in pandas 2.2 and raises in pandas 3.0",
+      "'M' — the traditional month-end alias, unchanged across versions",
+      "'MS' — month-end and month-start share the same alias",
+      "'MON' — a three-letter alias introduced in pandas 2.0"
+    ],
+    "answer": "'ME' — 'M' was deprecated in pandas 2.2 and raises in pandas 3.0",
+    "explanation": "pandas 2.2 deprecated the single-letter 'M', 'Q', 'Y' aliases in favor of unambiguous 'ME', 'QE', 'YE' suffix forms. 'MS' denotes month-start, not month-end.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 84,
+    "question": "When using an offset-based window such as df.rolling('3D'), which endpoint convention applies by default?",
+    "options": [
+      "closed='left' — the window includes the left boundary and excludes the right boundary",
+      "closed='right' — identical to fixed-size integer windows",
+      "closed='both' — all boundary points are included",
+      "closed='neither' — boundary points are always excluded"
+    ],
+    "answer": "closed='left' — the window includes the left boundary and excludes the right boundary",
+    "explanation": "Offset (time-based) windows default to closed='left', whereas fixed-size integer windows default to closed='right'. The closed parameter makes the convention explicit in either case.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 85,
+    "question": "Which statement correctly describes the requirements and default behavior of pd.merge_asof?",
+    "options": [
+      "Both frames must be sorted by the merge key; the default direction='backward' matches the most recent right key that is less than or equal to each left key",
+      "Keys must be unique in both frames; duplicated keys raise MergeError",
+      "Rows are matched by nearest absolute distance in either direction by default",
+      "It requires a DatetimeIndex on both frames and tolerates unsorted data"
+    ],
+    "answer": "Both frames must be sorted by the merge key; the default direction='backward' matches the most recent right key that is less than or equal to each left key",
+    "explanation": "merge_asof performs a nearest-key join on sorted numeric or datetime keys and is ideal for as-of (last known value) time-series alignment. direction='nearest' and 'forward' exist but are not the default, and tolerance can bound the match distance.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 86,
+    "question": "When grouping by a categorical column, what does observed=True control?",
+    "options": [
+      "Only categories that actually appear in the data become group keys; unobserved categories are omitted from the result",
+      "NaN values are dropped from the group keys",
+      "Group keys are returned as plain object dtype instead of categorical",
+      "The groups are sorted by category order rather than alphabetically"
+    ],
+    "answer": "Only categories that actually appear in the data become group keys; unobserved categories are omitted from the result",
+    "explanation": "With observed=False, pandas materializes every defined category as a group, producing empty (NaN-filled) rows for unused ones — costly for high-cardinality categoricals. NaN key dropping is governed separately by dropna.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 87,
+    "question": "Why does converting a low-cardinality string column with astype('category') reduce memory usage?",
+    "options": [
+      "Row values are stored as fixed-width integer codes referencing the category array, so memory depends on row count and category count but not string length",
+      "Each row stores a pointer to a shared string object in a hash table",
+      "The column is compressed with run-length encoding and decompressed on every access",
+      "Categories are stored separately per chunk of 10,000 rows"
+    ],
+    "answer": "Row values are stored as fixed-width integer codes referencing the category array, so memory depends on row count and category count but not string length",
+    "explanation": "The categorical dtype stores each observation as a small integer code (e.g., int8/int32) plus one array of unique categories. Gains vanish for high-cardinality columns since the codes grow toward larger integer widths.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 88,
+    "question": "How does df.query('a > 0 and b < 5') achieve its performance advantage on large DataFrames?",
+    "options": [
+      "It evaluates the expression via the numexpr backend (when installed and the frame is large enough), falling back to a pure-Python engine",
+      "It JIT-compiles the expression with Numba on first call",
+      "It delegates evaluation to the SQLite query planner",
+      "It parallelizes evaluation across all CPU threads by default"
+    ],
+    "answer": "It evaluates the expression via the numexpr backend (when installed and the frame is large enough), falling back to a pure-Python engine",
+    "explanation": "query and eval dispatch to numexpr, which evaluates compound elementwise expressions in a single pass without allocating intermediate arrays. The engine parameter can force 'python' or 'numexpr'.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 89,
+    "question": "On a DatetimeIndex DataFrame, which rows does df.loc['2024-01-01':'2024-01-03'] select?",
+    "options": [
+      "Rows from 2024-01-01 through 2024-01-03 inclusive — label-based slices include the right endpoint",
+      "Rows from 2024-01-01 up to but excluding 2024-01-03 — identical to iloc semantics",
+      "Only 2024-01-01, because DatetimeIndex slicing requires exact timestamps",
+      "All rows in the frame — DatetimeIndex slices ignore string bounds"
+    ],
+    "answer": "Rows from 2024-01-01 through 2024-01-03 inclusive — label-based slices include the right endpoint",
+    "explanation": ".loc slicing is endpoint-inclusive for all label types, unlike position-based .iloc. DatetimeIndex slicing additionally supports partial string indexing, e.g., df.loc['2024-01'] selects the entire month.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 90,
+    "question": "What is the purpose of the df.at[] accessor?",
+    "options": [
+      "A label-based scalar accessor that is faster than .loc for single values and rejects slices, arrays, and boolean masks",
+      "A position-based scalar accessor equivalent to .iat",
+      "A vectorized accessor that returns every matching row for a label",
+      "A deprecated alias for .loc kept only for backward compatibility"
+    ],
+    "answer": "A label-based scalar accessor that is faster than .loc for single values and rejects slices, arrays, and boolean masks",
+    "explanation": "at is the optimized label-based counterpart of loc restricted to getting/setting a single value; iat is the position-based equivalent. Using it for bulk updates in a loop is still slow compared to vectorized operations.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 91,
+    "question": "A column contains [1, None, 3] as float64 with NaN. What distinguishes astype('Int64') from astype('int64')?",
+    "options": [
+      "'Int64' is the nullable integer extension dtype that preserves <NA>; 'int64' raises because NumPy integers cannot represent missing values",
+      "Both succeed; 'Int64' is merely an alias for 'int64'",
+      "'int64' succeeds by coercing NaN to 0, while 'Int64' raises",
+      "'Int64' stores missing values as the smallest integer in the dtype range"
+    ],
+    "answer": "'Int64' is the nullable integer extension dtype that preserves <NA>; 'int64' raises because NumPy integers cannot represent missing values",
+    "explanation": "The capital-I 'Int64' extension dtype uses a validity mask alongside the values, so missing data is representable. The lowercase NumPy dtype has no NA slot, so conversion of NaN raises an error.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 92,
+    "question": "What does the expression pd.NA == 5 evaluate to?",
+    "options": [
+      "pd.NA — missing values propagate through comparisons instead of evaluating to False",
+      "False — like np.nan, any comparison with a missing value is False",
+      "True — pd.NA compares equal to every value",
+      "It raises a TypeError; pd.NA only supports arithmetic operations"
+    ],
+    "answer": "pd.NA — missing values propagate through comparisons instead of evaluating to False",
+    "explanation": "pd.NA propagates through comparisons and most operations, signaling 'unknown'; boolean operations with it follow three-valued Kleene logic. By contrast, np.nan == 5 evaluates to False.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 93,
+    "question": "What are the default NaN semantics of df.sum(), including the effect of min_count?",
+    "options": [
+      "NaNs are excluded (skipna=True); a fully NaN column sums to 0, or to NaN when min_count=1 is passed",
+      "NaNs propagate by default; skipna must be enabled explicitly",
+      "Rows containing NaN are dropped from the entire DataFrame before summation",
+      "NaNs are treated as 0 and min_count cannot change this behavior"
+    ],
+    "answer": "NaNs are excluded (skipna=True); a fully NaN column sums to 0, or to NaN when min_count=1 is passed",
+    "explanation": "skipna=True is the default for aggregations, so NaNs are ignored and an all-NaN column yields 0 for sum. min_count sets the minimum number of valid values required for a non-NaN result.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 94,
+    "question": "What does pd.merge(df1, df2, how='cross') produce?",
+    "options": [
+      "It produces the Cartesian product of all rows from both frames without requiring an 'on' key",
+      "It joins on the index of both frames",
+      "It performs an inner join on all shared columns",
+      "It raises an error unless both frames have identical column sets"
+    ],
+    "answer": "It produces the Cartesian product of all rows from both frames without requiring an 'on' key",
+    "explanation": "how='cross' pairs every left row with every right row (N x M output) and disallows on/left_on keys. Overlapping non-key column names are disambiguated with the usual suffixes.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 95,
+    "question": "In pd.merge, how are identically named non-key columns from both frames handled by default?",
+    "options": [
+      "They receive suffixes '_x' (left) and '_y' (right)",
+      "They receive suffixes '_left' and '_right'",
+      "The right frame's columns silently overwrite the left frame's",
+      "All columns, including the key columns, receive suffixes"
+    ],
+    "answer": "They receive suffixes '_x' (left) and '_y' (right)",
+    "explanation": "The suffixes parameter defaults to ('_x', '_y') and applies only to overlapping non-key columns; explicit suffixes=None raises an error on any collision. Renaming before merging is best practice for readability.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 96,
+    "question": "What does the keys parameter do in pd.concat([df1, df2], keys=['a', 'b'])?",
+    "options": [
+      "It prepends a MultiIndex level built from the keys, tagging each source frame's rows",
+      "It adds a regular column named 'key' labeling the source of each row",
+      "It renames each frame's columns to the provided keys",
+      "It raises a ValueError because the keys must already exist as columns"
+    ],
+    "answer": "It prepends a MultiIndex level built from the keys, tagging each source frame's rows",
+    "explanation": "keys construct an outer index level identifying the origin of each concatenated row, with the original indexes preserved as the inner level. This is the canonical way to keep traceability when stacking frames.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 97,
+    "question": "What is the principal technical drawback of iterating with df.iterrows() on a mixed-dtype DataFrame?",
+    "options": [
+      "Each row is materialized as a Series with one common dtype, upcasting mixed-type rows (often to object) and making iteration slow",
+      "It returns raw NumPy arrays without the index labels",
+      "It mutates the DataFrame in place as it iterates, requiring a copy first",
+      "It only supports frames with a RangeIndex"
+    ],
+    "answer": "Each row is materialized as a Series with one common dtype, upcasting mixed-type rows (often to object) and making iteration slow",
+    "explanation": "A Series has a single dtype, so each row's values are coerced to a common dtype, which can alter values and destroys per-column dtypes. df.itertuples() is faster and dtype-preserving, but vectorization should be preferred.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 98,
+    "question": "What does df.groupby('city').agg(avg=('salary', 'mean'), n=('id', 'size')) produce?",
+    "options": [
+      "It performs named aggregation: the output has columns 'avg' and 'n' instead of a MultiIndex",
+      "It raises a TypeError because tuples are not valid aggfunc specifications",
+      "It produces MultiIndex columns like ('salary', 'mean') and ('id', 'size')",
+      "It requires explicitly wrapping each pair in pd.NamedAgg to work"
+    ],
+    "answer": "It performs named aggregation: the output has columns 'avg' and 'n' instead of a MultiIndex",
+    "explanation": "Keyword arguments whose values are (column, function) tuples are converted internally to pd.NamedAgg, producing flat, meaningfully named result columns. This avoids the MultiIndex columns of dict-based agg on multiple columns.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 99,
+    "question": "What is the behavior of df.explode('tags') on a column containing Python lists?",
+    "options": [
+      "Each list element becomes its own row (index values duplicated), scalars pass through unchanged, and empty lists become NaN",
+      "It flattens list columns into separate columns, one per element",
+      "It removes rows whose lists contain duplicate values",
+      "It raises a TypeError on any row that is not a Python list"
+    ],
+    "answer": "Each list element becomes its own row (index values duplicated), scalars pass through unchanged, and empty lists become NaN",
+    "explanation": "explode transforms list-like entries into separate rows while leaving scalar values as-is; the row labels are duplicated for expanded rows unless ignore_index=True. Empty lists yield a row with NaN.",
+    "difficulty": "Advanced"
+  },
+  {
+    "id": 100,
+    "question": "In df.query('salary > @threshold'), what is the role of the '@' symbol?",
+    "options": [
+      "'@' refers to variables defined in the calling Python scope, e.g. a local variable 'threshold'",
+      "'$' is the required prefix for external variables; '@' refers to columns",
+      "query can only reference column names and never outside variables",
+      "External variables must be interpolated via f-strings or the query fails"
+    ],
+    "answer": "'@' refers to variables defined in the calling Python scope, e.g. a local variable 'threshold'",
+    "explanation": "The '@' prefix distinguishes local/enclosing-scope variables from DataFrame column names inside query and eval expressions. Bare names are always resolved against the frame's columns first.",
+    "difficulty": "Advanced"
+  }
+]
